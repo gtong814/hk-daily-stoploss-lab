@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-31 13:02:02 HKT",
+  "updated_at_hkt": "2026-12-31 13:19:46 HKT",
   "count": 79,
   "skipped_count": 1,
   "skipped": [
@@ -62275,11 +62275,11 @@
     {
       "code": "02563",
       "ticker": "2563.HK",
-      "name": "樂動機器人",
+      "name": "華昊中天醫藥-B",
       "groups": [
         "robotics"
       ],
-      "sector": "機械人本體",
+      "sector": "醫療保健業",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
       "close": 5.29,
