@@ -95,6 +95,10 @@
           <th>20D%</th>
           <th>50D%</th>
           <th>ATR20</th>
+          <th>距52W高%</th>
+          <th>VCP比率</th>
+          <th>量縮</th>
+          <th>Stage2</th>
           <th>Kullamägi(LOD)</th>
           <th>Brandt(3D)</th>
           <th>Dennis(2ATR)</th>
@@ -177,6 +181,9 @@
 
     async function init() {
       const res = await fetch("./data/latest.json?t=" + Date.now());
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} (${res.url})`);
+      }
       const data = await res.json();
       allStocks = data.stocks || [];
       document.getElementById("meta").textContent =
@@ -193,6 +200,10 @@
           <td class="${cls(s.ret_20d)}">${fmt(s.ret_20d, "%")}</td>
           <td class="${cls(s.ret_50d)}">${fmt(s.ret_50d, "%")}</td>
           <td>${fmt(s.atr20)}</td>
+          <td class="${s.dist_52w_pct !== null && s.dist_52w_pct <= 20 ? "up" : ""}">${fmt(s.dist_52w_pct, "%")}</td>
+          <td class="${s.vcp_ratio !== null && s.vcp_ratio <= 0.65 ? "up" : ""}">${fmt(s.vcp_ratio)}</td>
+          <td class="${s.vol_dry_up ? "up" : "down"}">${s.vol_dry_up ? "✓" : "-"}</td>
+          <td class="${s.stage2 ? "up" : ""}">${s.stage2 ? "S2" : "-"}</td>
           <td>${fmt(s.stops?.kullamagi_lod)}</td>
           <td>${fmt(s.stops?.brandt_3d)}</td>
           <td>${fmt(s.stops?.dennis_2atr)}</td>
