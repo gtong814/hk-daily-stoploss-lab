@@ -84,7 +84,7 @@ def load_universe() -> list[dict]:
             if reader.fieldnames:
                 reader.fieldnames = [h.strip() for h in reader.fieldnames]
             for row in reader:
-                clean_row = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
+                clean_row = {(k or "").strip(): (",".join(str(x).strip() for x in v if x is not None) if isinstance(v, list) else (v or "").strip()) for k, v in row.items()}
                 raw_code = (
                     clean_row.get("code_5")
                     or clean_row.get("code_4")
