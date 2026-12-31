@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 from datetime import datetime, timezone, timedelta
@@ -8,7 +9,7 @@ import yfinance as yf
 
 HKT = timezone(timedelta(hours=8))
 
-WATCHLIST = [
+CORE_WATCHLIST = [
     ("01177", "中國生物製藥"),
     ("00697", "首程控股"),
     ("02318", "中國平安"),
@@ -23,10 +24,61 @@ WATCHLIST = [
     ("01651", "津上機床中國"),
 ]
 
+HSBIO_CSV_PATH = "hsbio_constituents_20261130.csv"
+
+
+def norm_code5(code: str) -> str:
+    digits = "".join(ch for ch in str(code) if ch.isdigit())
+    return f"{int(digits):05d}" if digits else ""
+
 
 def to_hk_ticker(code: str) -> str:
     digits = "".join(ch for ch in str(code) if ch.isdigit())
     return f"{int(digits):04d}.HK"
+
+
+def load_universe() -> list[dict]:
+    universe = {}
+
+    for code, name in CORE_WATCHLIST:
+        c5 = norm_code5(code)
+        universe[c5] = {
+            "code": c5,
+            "name": name,
+            "groups": ["core"],
+            "hsbio_weight_pct": None,
+        }
+
+    if os.path.exists(HSBIO_CSV_PATH):
+        with open(HSBIO_CSV_PATH, "r", encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                raw_code = row.get("code_5") or row.get("code_4") or row.get("yf_ticker") or ""
+                c5 = norm_code5(raw_code)
+                if not c5:
+                    continue
+                name = (row.get("name") or c5).strip()
+                weight_raw = row.get("weight_pct", "")
+                try:
+                    weight_val = float(weight_raw) if weight_raw not in ("", None) else None
+                except ValueError:
+                    weight_val = None
+
+                if c5 in universe:
+                    if "hsbio" not in universe[c5]["groups"]:
+                        universe[c5]["groups"].append("hsbio")
+                    universe[c5]["hsbio_weight_pct"] = weight_val
+                    if name:
+                        universe[c5]["name"] = name
+                else:
+                    universe[c5] = {
+                        "code": c5,
+                        "name": name,
+                        "groups": ["hsbio"],
+                        "hsbio_weight_pct": weight_val,
+                    }
+
+    return list(universe.values())
 
 
 def normalize_df(raw: pd.DataFrame) -> pd.DataFrame:
@@ -70,7 +122,6 @@ def build_trader_comments(
     buy_score = 0
     sell_score = 0
 
-    # 1. Minervini
     if stage2 and vcp_ratio is not None and vcp_ratio <= 0.65 and vol_dry_up:
         comments.append({"trader": "Minervini", "status": "買入觀察", "note": "Stage 2 + VCP收縮 + 量縮，可等突破樞紐位分批試單"})
         buy_score += 2
@@ -80,7 +131,6 @@ def build_trader_comments(
     else:
         comments.append({"trader": "Minervini", "status": "持有防守", "note": "結構尚可但未出現理想收縮，設緊硬性止損"})
 
-    # 2. O'Neil
     if dist_52w_pct is not None and dist_52w_pct <= 15.0 and stage2:
         comments.append({"trader": "O'Neil", "status": "偏買入", "note": f"距52W高點僅 {dist_52w_pct:.1f}%，強者恆強，虧損嚴守7%"})
         buy_score += 1
@@ -90,7 +140,6 @@ def build_trader_comments(
     else:
         comments.append({"trader": "O'Neil", "status": "中性觀察", "note": "等待接近新高區或放量突破再作決定"})
 
-    # 3. Kullamägi
     if sma20 is not None and close > sma20 and ret_5d is not None and ret_5d > 0:
         comments.append({"trader": "Kullamägi", "status": "持有/短炒", "note": f"企穩20日線且短線動能向上，以當日低點 {low_today:.3f} 作防守"})
         buy_score += 1
@@ -98,21 +147,18 @@ def build_trader_comments(
         comments.append({"trader": "Kullamägi", "status": "觀望/離場", "note": f"短線動能未啟動，若跌破當日低點 {low_today:.3f} 應快速止損"})
         sell_score += 1
 
-    # 4. Brandt
     if close > low_3d and (sma20 is None or close >= sma20):
         comments.append({"trader": "Brandt", "status": "持有防守", "note": f"守住3日低點 {low_3d:.3f}，可續抱並隨低點上移追蹤"})
     else:
         comments.append({"trader": "Brandt", "status": "偏賣出", "note": f"貼近或失守3日低點 {low_3d:.3f}，注意短線轉弱"})
         sell_score += 1
 
-    # 5. Raschke
     if close > low_10d and (sma20 is not None and close > sma20):
         comments.append({"trader": "Raschke", "status": "持有/低吸", "note": f"波段結構完整，回調不破10日低點 {low_10d:.3f} 仍偏多"})
     else:
         comments.append({"trader": "Raschke", "status": "謹慎/賣出", "note": f"若有效跌破10日回調低點 {low_10d:.3f} 代表波段轉弱"})
         sell_score += 1
 
-    # 6. Darvas
     if dist_52w_pct is not None and dist_52w_pct <= 10.0:
         comments.append({"trader": "Darvas", "status": "偏買入", "note": f"貼近高位箱頂，以20日箱底 {low_20d:.3f} 作防守"})
         buy_score += 1
@@ -122,7 +168,6 @@ def build_trader_comments(
     else:
         comments.append({"trader": "Darvas", "status": "箱體觀察", "note": f"處於20日箱體內震盪，防守位 {low_20d:.3f}"})
 
-    # 7. Dennis (2xATR)
     if atr20:
         atr_stop = close - 2.0 * atr20
         atr_pct = (atr20 / close) * 100.0
@@ -130,7 +175,6 @@ def build_trader_comments(
     else:
         comments.append({"trader": "Dennis", "status": "資料不足", "note": "ATR 計算樣本不足"})
 
-    # 8. Jones (時間止損)
     if ret_20d is not None and -3.0 <= ret_20d <= 3.0 and (not vol_dry_up):
         comments.append({"trader": "Jones", "status": "時間警戒", "note": "近20日原地踏步且未見收縮，留意資金機會成本"})
     elif ret_20d is not None and ret_20d > 5.0:
@@ -138,21 +182,18 @@ def build_trader_comments(
     else:
         comments.append({"trader": "Jones", "status": "觀察", "note": "若短期內未見動能突破，考慮換股"})
 
-    # 9. Kovner (技術位)
     if sma50 is not None and close > sma50:
         comments.append({"trader": "Kovner", "status": "偏多防守", "note": f"守於關鍵技術位 SMA50 ({sma50:.3f}) 之上"})
     else:
         comments.append({"trader": "Kovner", "status": "偏空/離場", "note": "關鍵均線技術位失守，等待重上再議"})
         sell_score += 1
 
-    # 10. Livermore (關鍵點)
     if dist_52w_pct is not None and dist_52w_pct <= 5.0 and vol_dry_up is False:
         comments.append({"trader": "Livermore", "status": "突破試單", "note": "逼近關鍵高點且成交活躍，確認放量突破後順勢跟進"})
         buy_score += 1
     else:
         comments.append({"trader": "Livermore", "status": "耐心等待", "note": "未到關鍵樞紐確認點，不輕易提前重倉"})
 
-    # 綜合標籤
     if buy_score >= 4 and sell_score <= 1:
         overall = "偏買入"
     elif sell_score >= 4:
@@ -308,9 +349,12 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
 
 def main():
     os.makedirs("data", exist_ok=True)
+    universe = load_universe()
     items = []
 
-    for code5, name in WATCHLIST:
+    for item in universe:
+        code5 = item["code"]
+        name = item["name"]
         ticker = to_hk_ticker(code5)
         try:
             raw = yf.download(
@@ -331,6 +375,8 @@ def main():
                     "code": code5,
                     "ticker": ticker,
                     "name": name,
+                    "groups": item["groups"],
+                    "hsbio_weight_pct": item["hsbio_weight_pct"],
                     **metrics,
                 }
             )
