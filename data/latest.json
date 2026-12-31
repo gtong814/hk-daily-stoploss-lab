@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-31 09:39:28 HKT",
+  "updated_at_hkt": "2026-12-31 09:45:06 HKT",
   "count": 12,
   "stocks": [
     {
@@ -10,22 +10,22 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "close": 6.15,
-      "ret_1d": 2.24,
-      "ret_5d": -2.69,
-      "ret_20d": 3.97,
-      "ret_50d": 13.89,
-      "volume": 88438280,
-      "sma20": 6.115,
-      "sma50": 5.614,
+      "ret_1d": 0.0,
+      "ret_5d": -2.84,
+      "ret_20d": 0.41,
+      "ret_50d": 14.95,
+      "volume": 6000,
+      "sma20": 6.116,
+      "sma50": 5.63,
       "sma200": 5.4,
-      "deduct_50": 5.4,
-      "atr20": 0.183,
+      "deduct_50": 5.35,
+      "atr20": 0.171,
       "above_sma50": true,
       "high_52w": 7.29,
       "dist_52w_pct": 15.64,
-      "vcp_ratio": 0.36,
+      "vcp_ratio": 0.29,
       "vol_dry_up": true,
       "stage2": true,
       "vcp_pass": true,
@@ -44,7 +44,7 @@
         {
           "trader": "Kullamägi",
           "status": "觀望/離場",
-          "note": "短線動能未啟動，若跌破當日低點 5.910 應快速止損"
+          "note": "短線動能未啟動，若跌破當日低點 6.100 應快速止損"
         },
         {
           "trader": "Brandt",
@@ -54,7 +54,7 @@
         {
           "trader": "Raschke",
           "status": "持有/低吸",
-          "note": "波段結構完整，回調不破10日低點 5.800 仍偏多"
+          "note": "波段結構完整，回調不破10日低點 5.910 仍偏多"
         },
         {
           "trader": "Darvas",
@@ -64,7 +64,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.0%，2倍ATR止損約 5.785"
+          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 5.808"
         },
         {
           "trader": "Jones",
@@ -74,7 +74,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (5.614) 之上"
+          "note": "守於關鍵技術位 SMA50 (5.630) 之上"
         },
         {
           "trader": "Livermore",
@@ -83,25 +83,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 5.91,
+        "kullamagi_lod": 6.1,
         "brandt_3d": 5.91,
-        "raschke_10d_swing": 5.8,
+        "raschke_10d_swing": 5.91,
         "darvas_20d_box": 5.8,
         "oneil_7pct": 5.72,
-        "dennis_2atr": 5.785,
+        "dennis_2atr": 5.808,
         "minervini_5pct": 5.843
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 5.2,
-          "high": 5.37,
-          "low": 5.07,
-          "close": 5.16,
-          "volume": 163946383,
-          "sma20": 4.672,
-          "sma50": 4.954
-        },
         {
           "date": "2026-07-14",
           "open": 5.18,
@@ -1291,6 +1281,16 @@
           "volume": 88438280,
           "sma20": 6.115,
           "sma50": 5.614
+        },
+        {
+          "date": "2026-12-31",
+          "open": 6.155,
+          "high": 6.155,
+          "low": 6.1,
+          "close": 6.15,
+          "volume": 6000,
+          "sma20": 6.116,
+          "sma50": 5.63
         }
       ]
     },
@@ -1302,22 +1302,22 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 1.395,
-      "ret_1d": 0.72,
-      "ret_5d": 0.0,
-      "ret_20d": 12.96,
-      "ret_50d": 11.6,
-      "volume": 12994400,
-      "sma20": 1.334,
-      "sma50": 1.258,
-      "sma200": 1.51,
+      "date": "2026-12-31",
+      "close": 1.385,
+      "ret_1d": -0.72,
+      "ret_5d": 3.36,
+      "ret_20d": 12.6,
+      "ret_50d": 10.8,
+      "volume": 268000,
+      "sma20": 1.342,
+      "sma50": 1.261,
+      "sma200": 1.508,
       "deduct_50": 1.25,
-      "atr20": 0.044,
+      "atr20": 0.042,
       "above_sma50": true,
       "high_52w": 2.43,
-      "dist_52w_pct": 42.59,
-      "vcp_ratio": 0.26,
+      "dist_52w_pct": 43.0,
+      "vcp_ratio": 0.25,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
@@ -1335,13 +1335,13 @@
         },
         {
           "trader": "Kullamägi",
-          "status": "觀望/離場",
-          "note": "短線動能未啟動，若跌破當日低點 1.380 應快速止損"
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 1.385 作防守"
         },
         {
           "trader": "Brandt",
           "status": "持有防守",
-          "note": "守住3日低點 1.320，可續抱並隨低點上移追蹤"
+          "note": "守住3日低點 1.335，可續抱並隨低點上移追蹤"
         },
         {
           "trader": "Raschke",
@@ -1351,12 +1351,12 @@
         {
           "trader": "Darvas",
           "status": "箱體觀察",
-          "note": "處於20日箱體內震盪，防守位 1.200"
+          "note": "處於20日箱體內震盪，防守位 1.225"
         },
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.2%，2倍ATR止損約 1.307"
+          "note": "ATR20 佔股價 3.0%，2倍ATR止損約 1.301"
         },
         {
           "trader": "Jones",
@@ -1366,7 +1366,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (1.258) 之上"
+          "note": "守於關鍵技術位 SMA50 (1.261) 之上"
         },
         {
           "trader": "Livermore",
@@ -1375,25 +1375,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 1.38,
-        "brandt_3d": 1.32,
+        "kullamagi_lod": 1.385,
+        "brandt_3d": 1.335,
         "raschke_10d_swing": 1.32,
-        "darvas_20d_box": 1.2,
-        "oneil_7pct": 1.297,
-        "dennis_2atr": 1.307,
-        "minervini_5pct": 1.325
+        "darvas_20d_box": 1.225,
+        "oneil_7pct": 1.288,
+        "dennis_2atr": 1.301,
+        "minervini_5pct": 1.316
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 1.5,
-          "high": 1.5,
-          "low": 1.42,
-          "close": 1.48,
-          "volume": 70160400,
-          "sma20": 1.617,
-          "sma50": 1.671
-        },
         {
           "date": "2026-07-14",
           "open": 1.48,
@@ -2583,6 +2573,16 @@
           "volume": 12994400,
           "sma20": 1.334,
           "sma50": 1.258
+        },
+        {
+          "date": "2026-12-31",
+          "open": 1.395,
+          "high": 1.395,
+          "low": 1.385,
+          "close": 1.385,
+          "volume": 268000,
+          "sma20": 1.342,
+          "sma50": 1.261
         }
       ]
     },
@@ -2594,22 +2594,22 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 52.6,
-      "ret_1d": 1.45,
-      "ret_5d": 5.5,
-      "ret_20d": -1.77,
-      "ret_50d": 6.91,
-      "volume": 30688385,
-      "sma20": 51.08,
-      "sma50": 50.98,
-      "sma200": 55.632,
-      "deduct_50": 49.2,
-      "atr20": 0.884,
+      "date": "2026-12-31",
+      "close": 52.3,
+      "ret_1d": -0.57,
+      "ret_5d": 2.85,
+      "ret_20d": -1.51,
+      "ret_50d": 6.34,
+      "volume": 303000,
+      "sma20": 51.04,
+      "sma50": 51.043,
+      "sma200": 55.579,
+      "deduct_50": 49.18,
+      "atr20": 0.859,
       "above_sma50": true,
       "high_52w": 74.7,
-      "dist_52w_pct": 29.59,
-      "vcp_ratio": 0.53,
+      "dist_52w_pct": 29.99,
+      "vcp_ratio": 0.51,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
@@ -2628,17 +2628,17 @@
         {
           "trader": "Kullamägi",
           "status": "持有/短炒",
-          "note": "企穩20日線且短線動能向上，以當日低點 51.450 作防守"
+          "note": "企穩20日線且短線動能向上，以當日低點 52.100 作防守"
         },
         {
           "trader": "Brandt",
           "status": "持有防守",
-          "note": "守住3日低點 51.100，可續抱並隨低點上移追蹤"
+          "note": "守住3日低點 51.450，可續抱並隨低點上移追蹤"
         },
         {
           "trader": "Raschke",
           "status": "持有/低吸",
-          "note": "波段結構完整，回調不破10日低點 49.080 仍偏多"
+          "note": "波段結構完整，回調不破10日低點 49.260 仍偏多"
         },
         {
           "trader": "Darvas",
@@ -2648,7 +2648,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 1.7%，2倍ATR止損約 50.831"
+          "note": "ATR20 佔股價 1.6%，2倍ATR止損約 50.581"
         },
         {
           "trader": "Jones",
@@ -2658,7 +2658,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (50.980) 之上"
+          "note": "守於關鍵技術位 SMA50 (51.043) 之上"
         },
         {
           "trader": "Livermore",
@@ -2667,25 +2667,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 51.45,
-        "brandt_3d": 51.1,
-        "raschke_10d_swing": 49.08,
+        "kullamagi_lod": 52.1,
+        "brandt_3d": 51.45,
+        "raschke_10d_swing": 49.26,
         "darvas_20d_box": 49.08,
-        "oneil_7pct": 48.918,
-        "dennis_2atr": 50.831,
-        "minervini_5pct": 49.97
+        "oneil_7pct": 48.639,
+        "dennis_2atr": 50.581,
+        "minervini_5pct": 49.685
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 52.8,
-          "high": 53.75,
-          "low": 52.8,
-          "close": 53.25,
-          "volume": 27226276,
-          "sma20": 53.545,
-          "sma50": 58.09
-        },
         {
           "date": "2026-07-14",
           "open": 53.25,
@@ -3875,6 +3865,16 @@
           "volume": 30688385,
           "sma20": 51.08,
           "sma50": 50.98
+        },
+        {
+          "date": "2026-12-31",
+          "open": 52.1,
+          "high": 52.35,
+          "low": 52.1,
+          "close": 52.3,
+          "volume": 303000,
+          "sma20": 51.04,
+          "sma50": 51.043
         }
       ]
     },
@@ -3886,21 +3886,21 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 28.94,
-      "ret_1d": -0.34,
-      "ret_5d": -6.04,
-      "ret_20d": -8.24,
-      "ret_50d": -13.87,
-      "volume": 2409240,
-      "sma20": 32.032,
-      "sma50": 30.976,
-      "sma200": 34.353,
-      "deduct_50": 33.6,
-      "atr20": 1.713,
+      "date": "2026-12-31",
+      "close": 28.4,
+      "ret_1d": -1.87,
+      "ret_5d": -6.39,
+      "ret_20d": -10.01,
+      "ret_50d": -13.15,
+      "volume": 18400,
+      "sma20": 31.874,
+      "sma50": 30.89,
+      "sma200": 34.277,
+      "deduct_50": 32.7,
+      "atr20": 1.676,
       "above_sma50": false,
       "high_52w": 49.9,
-      "dist_52w_pct": 42.0,
+      "dist_52w_pct": 43.09,
       "vcp_ratio": 0.54,
       "vol_dry_up": true,
       "stage2": false,
@@ -3915,12 +3915,12 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -8.2% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -10.0% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
           "status": "觀望/離場",
-          "note": "短線動能未啟動，若跌破當日低點 28.220 應快速止損"
+          "note": "短線動能未啟動，若跌破當日低點 28.400 應快速止損"
         },
         {
           "trader": "Brandt",
@@ -3934,13 +3934,13 @@
         },
         {
           "trader": "Darvas",
-          "status": "箱體觀察",
-          "note": "處於20日箱體內震盪，防守位 28.220"
+          "status": "賣出警示",
+          "note": "迫近或跌破20日箱體下沿 28.220，箱體突破失敗"
         },
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.9%，2倍ATR止損約 25.514"
+          "note": "ATR20 佔股價 5.9%，2倍ATR止損約 25.048"
         },
         {
           "trader": "Jones",
@@ -3959,25 +3959,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 28.22,
+        "kullamagi_lod": 28.4,
         "brandt_3d": 28.22,
         "raschke_10d_swing": 28.22,
         "darvas_20d_box": 28.22,
-        "oneil_7pct": 26.914,
-        "dennis_2atr": 25.514,
-        "minervini_5pct": 27.493
+        "oneil_7pct": 26.412,
+        "dennis_2atr": 25.048,
+        "minervini_5pct": 26.98
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 27.2,
-          "high": 28.44,
-          "low": 27.2,
-          "close": 27.76,
-          "volume": 4074850,
-          "sma20": 26.755,
-          "sma50": 31.372
-        },
         {
           "date": "2026-07-14",
           "open": 27.2,
@@ -5167,6 +5157,16 @@
           "volume": 2409240,
           "sma20": 32.032,
           "sma50": 30.976
+        },
+        {
+          "date": "2026-12-31",
+          "open": 28.6,
+          "high": 28.6,
+          "low": 28.4,
+          "close": 28.4,
+          "volume": 18400,
+          "sma20": 31.874,
+          "sma50": 30.89
         }
       ]
     },
@@ -5178,26 +5178,26 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 352.8,
-      "ret_1d": 1.32,
-      "ret_5d": 2.38,
-      "ret_20d": 0.8,
-      "ret_50d": -14.04,
-      "volume": 17828244,
-      "sma20": 347.11,
-      "sma50": 367.08,
-      "sma200": 436.858,
-      "deduct_50": 410.4,
-      "atr20": 9.82,
+      "date": "2026-12-31",
+      "close": 348.8,
+      "ret_1d": -1.13,
+      "ret_5d": -3.27,
+      "ret_20d": 1.1,
+      "ret_50d": -11.43,
+      "volume": 390528,
+      "sma20": 347.3,
+      "sma50": 366.18,
+      "sma200": 435.869,
+      "deduct_50": 393.8,
+      "atr20": 9.4,
       "above_sma50": false,
       "high_52w": 639.0,
-      "dist_52w_pct": 44.79,
+      "dist_52w_pct": 45.41,
       "vcp_ratio": 0.31,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
-      "overall_signal": "觀望",
+      "overall_signal": "偏賣出",
       "trader_comments": [
         {
           "trader": "Minervini",
@@ -5211,8 +5211,8 @@
         },
         {
           "trader": "Kullamägi",
-          "status": "持有/短炒",
-          "note": "企穩20日線且短線動能向上，以當日低點 345.800 作防守"
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 348.800 應快速止損"
         },
         {
           "trader": "Brandt",
@@ -5232,7 +5232,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 333.160"
+          "note": "ATR20 佔股價 2.7%，2倍ATR止損約 330.000"
         },
         {
           "trader": "Jones",
@@ -5251,25 +5251,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 345.8,
+        "kullamagi_lod": 348.8,
         "brandt_3d": 345.8,
         "raschke_10d_swing": 337.6,
         "darvas_20d_box": 334.2,
-        "oneil_7pct": 328.104,
-        "dennis_2atr": 333.16,
-        "minervini_5pct": 335.16
+        "oneil_7pct": 324.384,
+        "dennis_2atr": 330.0,
+        "minervini_5pct": 331.36
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 463.2,
-          "high": 473.8,
-          "low": 456.2,
-          "close": 457.6,
-          "volume": 24291842,
-          "sma20": 442.84,
-          "sma50": 451.012
-        },
         {
           "date": "2026-07-14",
           "open": 457.6,
@@ -6459,6 +6449,16 @@
           "volume": 17828244,
           "sma20": 347.11,
           "sma50": 367.08
+        },
+        {
+          "date": "2026-12-31",
+          "open": 350.0,
+          "high": 350.4,
+          "low": 348.8,
+          "close": 348.8,
+          "volume": 390528,
+          "sma20": 347.3,
+          "sma50": 366.18
         }
       ]
     },
@@ -6470,21 +6470,21 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 68.55,
-      "ret_1d": -4.19,
-      "ret_5d": -10.45,
-      "ret_20d": 6.94,
-      "ret_50d": 0.15,
-      "volume": 9582588,
-      "sma20": 68.965,
-      "sma50": 67.015,
-      "sma200": 86.941,
-      "deduct_50": 68.45,
-      "atr20": 4.648,
+      "date": "2026-12-31",
+      "close": 68.5,
+      "ret_1d": -0.07,
+      "ret_5d": -6.61,
+      "ret_20d": 6.2,
+      "ret_50d": 1.71,
+      "volume": 21400,
+      "sma20": 69.165,
+      "sma50": 67.038,
+      "sma200": 86.744,
+      "deduct_50": 67.35,
+      "atr20": 4.475,
       "above_sma50": true,
       "high_52w": 156.4,
-      "dist_52w_pct": 56.17,
+      "dist_52w_pct": 56.2,
       "vcp_ratio": 0.38,
       "vol_dry_up": true,
       "stage2": false,
@@ -6504,17 +6504,17 @@
         {
           "trader": "Kullamägi",
           "status": "觀望/離場",
-          "note": "短線動能未啟動，若跌破當日低點 68.250 應快速止損"
+          "note": "短線動能未啟動，若跌破當日低點 68.100 應快速止損"
         },
         {
           "trader": "Brandt",
           "status": "偏賣出",
-          "note": "貼近或失守3日低點 68.250，注意短線轉弱"
+          "note": "貼近或失守3日低點 68.100，注意短線轉弱"
         },
         {
           "trader": "Raschke",
           "status": "謹慎/賣出",
-          "note": "若有效跌破10日回調低點 68.250 代表波段轉弱"
+          "note": "若有效跌破10日回調低點 68.100 代表波段轉弱"
         },
         {
           "trader": "Darvas",
@@ -6524,7 +6524,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.8%，2倍ATR止損約 59.255"
+          "note": "ATR20 佔股價 6.5%，2倍ATR止損約 59.550"
         },
         {
           "trader": "Jones",
@@ -6534,7 +6534,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (67.015) 之上"
+          "note": "守於關鍵技術位 SMA50 (67.038) 之上"
         },
         {
           "trader": "Livermore",
@@ -6543,25 +6543,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 68.25,
-        "brandt_3d": 68.25,
-        "raschke_10d_swing": 68.25,
+        "kullamagi_lod": 68.1,
+        "brandt_3d": 68.1,
+        "raschke_10d_swing": 68.1,
         "darvas_20d_box": 58.45,
-        "oneil_7pct": 63.752,
-        "dennis_2atr": 59.255,
-        "minervini_5pct": 65.123
+        "oneil_7pct": 63.705,
+        "dennis_2atr": 59.55,
+        "minervini_5pct": 65.075
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 83.6,
-          "high": 86.15,
-          "low": 80.55,
-          "close": 82.85,
-          "volume": 9509354,
-          "sma20": 98.098,
-          "sma50": 105.923
-        },
         {
           "date": "2026-07-14",
           "open": 81.2,
@@ -7751,6 +7741,16 @@
           "volume": 9582588,
           "sma20": 68.965,
           "sma50": 67.015
+        },
+        {
+          "date": "2026-12-31",
+          "open": 68.1,
+          "high": 68.5,
+          "low": 68.1,
+          "close": 68.5,
+          "volume": 21400,
+          "sma20": 69.165,
+          "sma50": 67.038
         }
       ]
     },
@@ -7762,21 +7762,21 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 34.5,
-      "ret_1d": 0.47,
-      "ret_5d": -12.21,
-      "ret_20d": 1.89,
-      "ret_50d": -5.89,
-      "volume": 1661672,
-      "sma20": 36.909,
-      "sma50": 35.818,
-      "sma200": 39.777,
-      "deduct_50": 36.66,
-      "atr20": 1.968,
+      "date": "2026-12-31",
+      "close": 34.62,
+      "ret_1d": 0.35,
+      "ret_5d": -11.23,
+      "ret_20d": 0.12,
+      "ret_50d": -7.04,
+      "volume": 300,
+      "sma20": 36.911,
+      "sma50": 35.766,
+      "sma200": 39.659,
+      "deduct_50": 37.24,
+      "atr20": 1.904,
       "above_sma50": false,
       "high_52w": 66.5,
-      "dist_52w_pct": 48.12,
+      "dist_52w_pct": 47.94,
       "vcp_ratio": 0.79,
       "vol_dry_up": true,
       "stage2": false,
@@ -7796,7 +7796,7 @@
         {
           "trader": "Kullamägi",
           "status": "觀望/離場",
-          "note": "短線動能未啟動，若跌破當日低點 33.020 應快速止損"
+          "note": "短線動能未啟動，若跌破當日低點 34.500 應快速止損"
         },
         {
           "trader": "Brandt",
@@ -7816,7 +7816,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 30.564"
+          "note": "ATR20 佔股價 5.5%，2倍ATR止損約 30.812"
         },
         {
           "trader": "Jones",
@@ -7835,25 +7835,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 33.02,
+        "kullamagi_lod": 34.5,
         "brandt_3d": 33.02,
         "raschke_10d_swing": 33.02,
         "darvas_20d_box": 33.02,
-        "oneil_7pct": 32.085,
-        "dennis_2atr": 30.564,
-        "minervini_5pct": 32.775
+        "oneil_7pct": 32.197,
+        "dennis_2atr": 30.812,
+        "minervini_5pct": 32.889
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 31.8,
-          "high": 31.92,
-          "low": 29.86,
-          "close": 30.38,
-          "volume": 1604300,
-          "sma20": 34.538,
-          "sma50": 40.219
-        },
         {
           "date": "2026-07-14",
           "open": 30.4,
@@ -9043,6 +9033,16 @@
           "volume": 1661672,
           "sma20": 36.909,
           "sma50": 35.818
+        },
+        {
+          "date": "2026-12-31",
+          "open": 34.5,
+          "high": 34.62,
+          "low": 34.5,
+          "close": 34.62,
+          "volume": 300,
+          "sma20": 36.911,
+          "sma50": 35.766
         }
       ]
     },
@@ -9054,21 +9054,21 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-29",
-      "close": 22.66,
-      "ret_1d": 0.53,
-      "ret_5d": 1.25,
-      "ret_20d": -1.48,
-      "ret_50d": -8.7,
-      "volume": 426311930,
-      "sma20": 22.534,
-      "sma50": 23.181,
-      "sma200": 24.941,
-      "deduct_50": 24.82,
-      "atr20": 0.309,
+      "date": "2026-12-31",
+      "close": 22.74,
+      "ret_1d": 0.35,
+      "ret_5d": 1.34,
+      "ret_20d": -0.96,
+      "ret_50d": -7.33,
+      "volume": 2789000,
+      "sma20": 22.523,
+      "sma50": 23.145,
+      "sma200": 24.925,
+      "deduct_50": 24.54,
+      "atr20": 0.299,
       "above_sma50": false,
       "high_52w": 28.32,
-      "dist_52w_pct": 19.99,
+      "dist_52w_pct": 19.7,
       "vcp_ratio": 0.38,
       "vol_dry_up": true,
       "stage2": false,
@@ -9088,7 +9088,7 @@
         {
           "trader": "Kullamägi",
           "status": "持有/短炒",
-          "note": "企穩20日線且短線動能向上，以當日低點 22.640 作防守"
+          "note": "企穩20日線且短線動能向上，以當日低點 22.700 作防守"
         },
         {
           "trader": "Brandt",
@@ -9108,7 +9108,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 1.4%，2倍ATR止損約 22.042"
+          "note": "ATR20 佔股價 1.3%，2倍ATR止損約 22.142"
         },
         {
           "trader": "Jones",
@@ -9127,25 +9127,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 22.64,
+        "kullamagi_lod": 22.7,
         "brandt_3d": 22.5,
         "raschke_10d_swing": 21.88,
         "darvas_20d_box": 21.88,
-        "oneil_7pct": 21.074,
-        "dennis_2atr": 22.042,
-        "minervini_5pct": 21.527
+        "oneil_7pct": 21.148,
+        "dennis_2atr": 22.142,
+        "minervini_5pct": 21.603
       },
       "klines": [
-        {
-          "date": "2026-07-10",
-          "open": 24.66,
-          "high": 24.96,
-          "low": 24.52,
-          "close": 24.62,
-          "volume": 858455991,
-          "sma20": 24.135,
-          "sma50": 25.187
-        },
         {
           "date": "2026-07-13",
           "open": 24.62,
@@ -10335,6 +10325,16 @@
           "volume": 426311930,
           "sma20": 22.534,
           "sma50": 23.181
+        },
+        {
+          "date": "2026-12-31",
+          "open": 22.7,
+          "high": 22.76,
+          "low": 22.7,
+          "close": 22.74,
+          "volume": 2789000,
+          "sma20": 22.523,
+          "sma50": 23.145
         }
       ]
     },
@@ -10346,21 +10346,21 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-29",
-      "close": 3.442,
-      "ret_1d": 0.53,
-      "ret_5d": -3.04,
-      "ret_20d": -4.18,
-      "ret_50d": -14.55,
-      "volume": 2589075679,
-      "sma20": 3.481,
-      "sma50": 3.627,
-      "sma200": 4.358,
-      "deduct_50": 4.028,
-      "atr20": 0.088,
+      "date": "2026-12-31",
+      "close": 3.418,
+      "ret_1d": -0.7,
+      "ret_5d": -2.01,
+      "ret_20d": -2.73,
+      "ret_50d": -14.08,
+      "volume": 7512600,
+      "sma20": 3.476,
+      "sma50": 3.616,
+      "sma200": 4.35,
+      "deduct_50": 3.978,
+      "atr20": 0.085,
       "above_sma50": false,
       "high_52w": 5.88,
-      "dist_52w_pct": 41.46,
+      "dist_52w_pct": 41.87,
       "vcp_ratio": 0.2,
       "vol_dry_up": true,
       "stage2": false,
@@ -10380,7 +10380,7 @@
         {
           "trader": "Kullamägi",
           "status": "觀望/離場",
-          "note": "短線動能未啟動，若跌破當日低點 3.436 應快速止損"
+          "note": "短線動能未啟動，若跌破當日低點 3.412 應快速止損"
         },
         {
           "trader": "Brandt",
@@ -10400,7 +10400,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.6%，2倍ATR止損約 3.266"
+          "note": "ATR20 佔股價 2.5%，2倍ATR止損約 3.249"
         },
         {
           "trader": "Jones",
@@ -10419,25 +10419,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 3.436,
+        "kullamagi_lod": 3.412,
         "brandt_3d": 3.41,
         "raschke_10d_swing": 3.41,
         "darvas_20d_box": 3.364,
-        "oneil_7pct": 3.201,
-        "dennis_2atr": 3.266,
-        "minervini_5pct": 3.27
+        "oneil_7pct": 3.179,
+        "dennis_2atr": 3.249,
+        "minervini_5pct": 3.247
       },
       "klines": [
-        {
-          "date": "2026-07-10",
-          "open": 4.688,
-          "high": 4.77,
-          "low": 4.62,
-          "close": 4.634,
-          "volume": 2550745070,
-          "sma20": 4.472,
-          "sma50": 4.69
-        },
         {
           "date": "2026-07-13",
           "open": 4.632,
@@ -11627,6 +11617,16 @@
           "volume": 2589075679,
           "sma20": 3.481,
           "sma50": 3.627
+        },
+        {
+          "date": "2026-12-31",
+          "open": 3.42,
+          "high": 3.424,
+          "low": 3.412,
+          "close": 3.418,
+          "volume": 7512600,
+          "sma20": 3.476,
+          "sma50": 3.616
         }
       ]
     },
@@ -12930,22 +12930,22 @@
         "core"
       ],
       "hsbio_weight_pct": null,
-      "date": "2026-12-30",
-      "close": 5.59,
-      "ret_1d": 2.38,
-      "ret_5d": 9.61,
-      "ret_20d": 6.48,
-      "ret_50d": 15.38,
-      "volume": 38814983,
-      "sma20": 5.108,
-      "sma50": 5.094,
-      "sma200": 5.34,
-      "deduct_50": 4.845,
-      "atr20": 0.125,
+      "date": "2026-12-31",
+      "close": 5.575,
+      "ret_1d": -0.27,
+      "ret_5d": 7.42,
+      "ret_20d": 8.46,
+      "ret_50d": 14.01,
+      "volume": 26000,
+      "sma20": 5.129,
+      "sma50": 5.108,
+      "sma200": 5.337,
+      "deduct_50": 4.89,
+      "atr20": 0.117,
       "above_sma50": true,
       "high_52w": 7.63,
-      "dist_52w_pct": 26.74,
-      "vcp_ratio": 0.83,
+      "dist_52w_pct": 26.93,
+      "vcp_ratio": 0.87,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
@@ -12964,12 +12964,12 @@
         {
           "trader": "Kullamägi",
           "status": "持有/短炒",
-          "note": "企穩20日線且短線動能向上，以當日低點 5.445 作防守"
+          "note": "企穩20日線且短線動能向上，以當日低點 5.575 作防守"
         },
         {
           "trader": "Brandt",
           "status": "持有防守",
-          "note": "守住3日低點 5.235，可續抱並隨低點上移追蹤"
+          "note": "守住3日低點 5.365，可續抱並隨低點上移追蹤"
         },
         {
           "trader": "Raschke",
@@ -12984,7 +12984,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.2%，2倍ATR止損約 5.341"
+          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 5.341"
         },
         {
           "trader": "Jones",
@@ -12994,7 +12994,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (5.094) 之上"
+          "note": "守於關鍵技術位 SMA50 (5.108) 之上"
         },
         {
           "trader": "Livermore",
@@ -13003,25 +13003,15 @@
         }
       ],
       "stops": {
-        "kullamagi_lod": 5.445,
-        "brandt_3d": 5.235,
+        "kullamagi_lod": 5.575,
+        "brandt_3d": 5.365,
         "raschke_10d_swing": 4.905,
         "darvas_20d_box": 4.905,
-        "oneil_7pct": 5.199,
+        "oneil_7pct": 5.185,
         "dennis_2atr": 5.341,
-        "minervini_5pct": 5.311
+        "minervini_5pct": 5.296
       },
       "klines": [
-        {
-          "date": "2026-07-13",
-          "open": 5.0,
-          "high": 5.0,
-          "low": 4.87,
-          "close": 4.91,
-          "volume": 30169381,
-          "sma20": 5.051,
-          "sma50": 5.223
-        },
         {
           "date": "2026-07-14",
           "open": 4.94,
@@ -14211,6 +14201,16 @@
           "volume": 38814983,
           "sma20": 5.108,
           "sma50": 5.094
+        },
+        {
+          "date": "2026-12-31",
+          "open": 5.59,
+          "high": 5.59,
+          "low": 5.575,
+          "close": 5.575,
+          "volume": 26000,
+          "sma20": 5.129,
+          "sma50": 5.108
         }
       ]
     },
