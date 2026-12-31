@@ -83,6 +83,21 @@
     .badge.buy { color: #4ade80; border-color: rgba(74,222,128,.4); }
     .badge.sell { color: #f87171; border-color: rgba(248,113,113,.4); }
     .badge.hold { color: #fbbf24; border-color: rgba(251,191,36,.4); }
+    .tag {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      vertical-align: middle;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--panel-2);
+    }
+    .tag.core { color: #38bdf8; border-color: rgba(56,189,248,.4); }
+    .tag.hsbio { color: #c084fc; border-color: rgba(192,132,252,.4); }
+    .tag.robotics { color: #34d399; border-color: rgba(52,211,153,.4); }
+    .tag.combo { color: #fbbf24; border-color: rgba(251,191,36,.5); }
     .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
@@ -136,6 +151,8 @@
     let sortKey = "code";
     let sortAsc = true;
 
+    const GROUP_LABEL = { core: "核心", hsbio: "HSBio", robotics: "機械人" };
+
     const fmtPct = (v) => {
       if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
       const n = Number(v);
@@ -151,6 +168,14 @@
       return `<span class="badge ${cls}">${s}</span>`;
     };
 
+    function groupTags(groups) {
+      const gs = Array.isArray(groups) ? groups : [];
+      if (!gs.length) return "";
+      const tags = gs.map(g => `<span class="tag ${g}">${GROUP_LABEL[g] || g}</span>`);
+      if (gs.length >= 2) tags.push(`<span class="tag combo">交集×${gs.length}</span>`);
+      return tags.join("");
+    }
+
     function populateSectors() {
       const sel = document.getElementById("sectorFilter");
       const sectors = [...new Set(allStocks.map(x => x.sector).filter(Boolean))].sort();
@@ -161,17 +186,24 @@
       const thWeight = document.getElementById("thWeight");
       if (!thWeight) return;
       if (currentGroup === "robotics") {
-        thWeight.textContent = "板塊權重/備註";
+        thWeight.textContent = "成交額(M) / 量比";
+        thWeight.dataset.key = "turnover_m";
       } else {
         thWeight.textContent = "HSBio權重%";
+        thWeight.dataset.key = "hsbio_weight_pct";
       }
     }
 
     function formatWeightCell(r) {
-      const hasBio = r.hsbio_weight_pct !== null && r.hsbio_weight_pct !== undefined && !Number.isNaN(Number(r.hsbio_weight_pct));
       if (currentGroup === "robotics") {
-        return hasBio ? `${Number(r.hsbio_weight_pct).toFixed(2)}% (Bio)` : "-";
+        const hasTurn = r.turnover_m !== null && r.turnover_m !== undefined && !Number.isNaN(Number(r.turnover_m));
+        const hasRatio = r.vol_ratio !== null && r.vol_ratio !== undefined && !Number.isNaN(Number(r.vol_ratio));
+        if (hasTurn && hasRatio) return `${Number(r.turnover_m).toFixed(1)}M (${Number(r.vol_ratio).toFixed(2)}x)`;
+        if (hasTurn) return `${Number(r.turnover_m).toFixed(1)}M`;
+        if (hasRatio) return `${Number(r.vol_ratio).toFixed(2)}x`;
+        return "-";
       }
+      const hasBio = r.hsbio_weight_pct !== null && r.hsbio_weight_pct !== undefined && !Number.isNaN(Number(r.hsbio_weight_pct));
       return hasBio ? `${Number(r.hsbio_weight_pct).toFixed(2)}%` : "-";
     }
 
@@ -206,7 +238,7 @@
       document.getElementById("tbody").innerHTML = rows.map(r => `
         <tr>
           <td>${r.code || "-"}</td>
-          <td>${r.name || "-"}</td>
+          <td>${r.name || "-"}${groupTags(r.groups)}</td>
           <td>${r.sector || "-"}</td>
           <td>${signalBadge(r.overall_signal)}</td>
           <td>${formatWeightCell(r)}</td>
@@ -230,6 +262,8 @@
       document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
       btn.classList.add("active");
       currentGroup = btn.dataset.group;
+      if (currentGroup === "robotics" && sortKey === "hsbio_weight_pct") sortKey = "turnover_m";
+      if (currentGroup !== "robotics" && sortKey === "turnover_m") sortKey = "hsbio_weight_pct";
       render();
     });
 
@@ -252,8 +286,9 @@
         allStocks = Array.isArray(data.stocks) ? data.stocks : [];
         const robCount = allStocks.filter(x => (x.groups || []).includes("robotics")).length;
         const bioCount = allStocks.filter(x => (x.groups || []).includes("hsbio")).length;
+        const comboCount = allStocks.filter(x => (x.groups || []).length >= 2).length;
         document.getElementById("metaLine").textContent =
-          `更新時間：${data.updated_at_hkt || "-"} ｜ 總數：${allStocks.length} ｜ HSBio：${bioCount} ｜ 機械人/AI：${robCount}`;
+          `更新時間：${data.updated_at_hkt || "-"} ｜ 總數：${allStocks.length} ｜ HSBio：${bioCount} ｜ 機械人/AI：${robCount} ｜ 交集：${comboCount}`;
         populateSectors();
         render();
       })
