@@ -2,7 +2,7 @@ name: Update HK Daily Stoploss Dashboard
 
 on:
   schedule:
-    - cron: "40 8 * * 1-5"  # 港股收市後（香港時間 16:40）
+    - cron: "40 8 * * 1-5"
   workflow_dispatch:
 
 permissions:
