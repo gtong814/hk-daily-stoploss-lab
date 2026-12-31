@@ -1,179 +1,129 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
+<!doctype html>
+<html lang="zh-HK">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>港股日線與止損風控儀表板</title>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HK Daily Stoploss & Resonance Dashboard</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --up: #26a69a;    /* 綠升 */
-      --down: #ef5350;  /* 紅跌 */
+      --bg: #0b1017;
+      --panel: #131b26;
+      --panel-2: #192433;
+      --text: #e6edf5;
+      --muted: #8ea0b5;
+      --line: #273549;
+      --up: #16a34a;      /* 綠升 */
+      --down: #ef4444;    /* 紅跌 */
+      --accent: #38bdf8;
       --warn: #f59e0b;
-      --border: #334155;
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", sans-serif;
       background: var(--bg);
       color: var(--text);
       padding: 16px;
     }
-    header {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 8px;
+      margin-bottom: 14px;
     }
-    h1 { margin: 0; font-size: 20px; }
-    .meta { color: var(--muted); font-size: 13px; }
-    .card {
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab, select, input, button {
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-    }
-    .btn {
-      background: #0f172a;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
       cursor: pointer;
     }
-    .btn.active {
-      background: var(--up);
-      color: #06221f;
-      border-color: var(--up);
+    .tab.active {
+      background: var(--accent);
+      color: #061018;
+      border-color: var(--accent);
       font-weight: 700;
     }
-    #chart { width: 100%; height: 420px; }
-    .table-wrap { overflow-x: auto; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
       padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
       text-align: right;
       white-space: nowrap;
     }
-    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
-    th { color: var(--muted); font-weight: 600; }
-    tr.stock-row { cursor: pointer; }
-    tr.stock-row:hover { background: #263449; }
-    tr.stock-row.active { background: #1d3557; }
+    th:nth-child(1), td:nth-child(1),
+    th:nth-child(2), td:nth-child(2),
+    th:nth-child(3), td:nth-child(3),
+    th:nth-child(4), td:nth-child(4) { text-align: left; }
+    th { background: var(--panel-2); color: var(--muted); position: sticky; top: 0; cursor: pointer; }
+    tr:hover { background: rgba(56, 189, 248, 0.08); }
     .up { color: var(--up); font-weight: 600; }
     .down { color: var(--down); font-weight: 600; }
-    .warn { color: var(--warn); font-weight: 600; }
     .badge {
       display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
+      padding: 2px 7px;
+      border-radius: 6px;
       font-size: 12px;
-      font-weight: 700;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
     }
-    .badge-buy { background: rgba(38,166,154,0.2); color: var(--up); }
-    .badge-sell { background: rgba(239,83,80,0.2); color: var(--down); }
-    .badge-hold { background: rgba(245,158,11,0.2); color: var(--warn); }
-    .stops-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .stop-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-    }
-    .stop-box .label { font-size: 12px; color: var(--muted); }
-    .stop-box .val { font-size: 16px; font-weight: 700; margin-top: 4px; }
-    .comments-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .comment-box {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-    .comment-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .comment-note { font-size: 12px; color: #cbd5e1; line-height: 1.45; }
+    .badge.buy { color: #4ade80; border-color: rgba(74,222,128,.4); }
+    .badge.sell { color: #f87171; border-color: rgba(248,113,113,.4); }
+    .badge.hold { color: #fbbf24; border-color: rgba(251,191,36,.4); }
+    .chk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <header>
-    <h1>港股日線與止損風控儀表板（綠升紅跌）</h1>
-    <div class="meta" id="meta">載入中...</div>
-  </header>
-
-  <div class="card">
-    <div id="chartTitle" style="font-weight:700;margin-bottom:8px;">請選擇股票</div>
-    <div id="chart"></div>
-    <div class="stops-grid" id="stopsGrid"></div>
-  </div>
-
-  <div class="card">
-    <div style="font-weight:700;margin-bottom:4px;">10 位著名交易員買入／賣出狀況評論</div>
-    <div class="comments-grid" id="commentsGrid"></div>
-  </div>
-
-  <div class="card table-wrap">
-    <div class="toolbar">
-      <button class="btn active" data-filter="all">全部</button>
-      <button class="btn" data-filter="core">核心觀察</button>
-      <button class="btn" data-filter="hsbio">HSBio 成份股</button>
-      <label style="font-size:13px;color:#cbd5e1;margin-left:6px;">
-        <input type="checkbox" id="onlyVcp" /> 只顯示 VCP/Stage2
-      </label>
+  <div class="topbar">
+    <div class="tabs" id="groupTabs">
+      <button class="tab active" data-group="all">全部</button>
+      <button class="tab" data-group="core">核心觀察</button>
+      <button class="tab" data-group="hsbio">HSBio 成份股</button>
+      <button class="tab" data-group="robotics">機械人 / AI</button>
     </div>
+    <div class="controls">
+      <select id="sectorFilter">
+        <option value="">全部細分板塊</option>
+      </select>
+      <input id="searchInput" type="text" placeholder="搜尋代碼 / 名稱..." />
+      <label class="chk"><input id="vcpOnly" type="checkbox" /> 只顯示 VCP/Stage2</label>
+    </div>
+  </div>
+
+  <div class="meta" id="metaLine">載入中...</div>
+
+  <div class="table-wrap">
     <table>
       <thead>
         <tr>
-          <th>代碼</th>
-          <th>名稱</th>
-          <th>HSBio權重%</th>
-          <th>綜合狀況</th>
-          <th>收市價</th>
-          <th>1D%</th>
-          <th>5D%</th>
-          <th>20D%</th>
-          <th>50D%</th>
-          <th>ATR20</th>
-          <th>距52W高%</th>
-          <th>VCP比率</th>
-          <th>量縮</th>
-          <th>Stage2</th>
-          <th>Kullamägi(LOD)</th>
-          <th>Brandt(3D)</th>
-          <th>Dennis(2ATR)</th>
-          <th>O'Neil(7%)</th>
-          <th>日期</th>
+          <th data-key="code">代碼</th>
+          <th data-key="name">名稱</th>
+          <th data-key="sector">板塊</th>
+          <th data-key="overall_signal">綜合狀況</th>
+          <th data-key="hsbio_weight_pct">HSBio權重%</th>
+          <th data-key="close">收市價</th>
+          <th data-key="ret_1d">1D%</th>
+          <th data-key="ret_5d">5D%</th>
+          <th data-key="ret_20d">20D%</th>
+          <th data-key="ret_50d">50D%</th>
+          <th data-key="atr20">ATR20</th>
+          <th data-key="dist_52w_pct">距52W高%</th>
+          <th data-key="vcp_ratio">VCP比率</th>
+          <th data-key="vol_dry_up">量縮</th>
+          <th data-key="stage2">Stage2</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -181,168 +131,115 @@
   </div>
 
   <script>
-    const chart = echarts.init(document.getElementById("chart"));
     let allStocks = [];
-    let currentFilter = "all";
-    let onlyVcp = false;
+    let currentGroup = "all";
+    let sortKey = "code";
+    let sortAsc = true;
 
-    const fmt = (v, suffix = "") => (v === null || v === undefined ? "-" : `${v}${suffix}`);
-    const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
-    const sigClass = (s) => {
-      if (!s) return "badge-hold";
-      if (s.includes("買入") || s.includes("突破")) return "badge-buy";
-      if (s.includes("賣出") || s.includes("離場") || s.includes("偏空") || s.includes("警示")) return "badge-sell";
-      return "badge-hold";
+    const fmtPct = (v) => {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "-";
+      const n = Number(v);
+      const cls = n > 0 ? "up" : n < 0 ? "down" : "";
+      return `<span class="${cls}">${n > 0 ? "+" : ""}${n.toFixed(2)}%</span>`;
     };
 
-    function renderChart(stock) {
-      document.getElementById("chartTitle").textContent =
-        `${stock.code} ${stock.name} — 最新收市 ${stock.close} (${stock.date}) ｜ 綜合：${stock.overall_signal || "-"}`;
+    const fmtNum = (v, d = 3) => (v === null || v === undefined || Number.isNaN(Number(v)) ? "-" : Number(v).toFixed(d));
 
-      const dates = stock.klines.map(d => d.date);
-      const ohlc = stock.klines.map(d => [d.open, d.close, d.low, d.high]);
-      const sma20 = stock.klines.map(d => d.sma20);
-      const sma50 = stock.klines.map(d => d.sma50);
-      const vols = stock.klines.map(d => ({
-        value: d.volume,
-        itemStyle: { color: d.close >= d.open ? "#26a69a" : "#ef5350" }
-      }));
+    const signalBadge = (s) => {
+      if (!s) return "-";
+      const cls = s.includes("買") ? "buy" : s.includes("賣") ? "sell" : s.includes("持") ? "hold" : "";
+      return `<span class="badge ${cls}">${s}</span>`;
+    };
 
-      chart.setOption({
-        backgroundColor: "transparent",
-        tooltip: { trigger: "axis", axisPointer: { type: "cross" } },
-        legend: { data: ["K線", "SMA20", "SMA50"], textStyle: { color: "#cbd5e1" } },
-        grid: [
-          { left: 55, right: 20, top: 36, height: "58%" },
-          { left: 55, right: 20, top: "73%", height: "18%" }
-        ],
-        xAxis: [
-          { type: "category", data: dates, axisLine: { lineStyle: { color: "#475569" } } },
-          { type: "category", gridIndex: 1, data: dates, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#475569" } } }
-        ],
-        yAxis: [
-          { scale: true, splitLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8" } },
-          { gridIndex: 1, splitNumber: 2, axisLabel: { show: false }, splitLine: { show: false } }
-        ],
-        series: [
-          {
-            name: "K線",
-            type: "candlestick",
-            data: ohlc,
-            itemStyle: {
-              color: "#26a69a",
-              color0: "#ef5350",
-              borderColor: "#26a69a",
-              borderColor0: "#ef5350"
-            }
-          },
-          { name: "SMA20", type: "line", data: sma20, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: "#38bdf8" } },
-          { name: "SMA50", type: "line", data: sma50, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: "#f59e0b" } },
-          { name: "成交量", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: vols }
-        ]
-      });
-
-      const s = stock.stops || {};
-      const cards = [
-        ["Kullamägi（當日低點）", s.kullamagi_lod],
-        ["Brandt（3日低點）", s.brandt_3d],
-        ["Raschke（10日低點）", s.raschke_10d_swing],
-        ["Darvas（20日箱底）", s.darvas_20d_box],
-        ["Minervini（-5%）", s.minervini_5pct],
-        ["O'Neil（-7%）", s.oneil_7pct],
-        ["Dennis（2×ATR）", s.dennis_2atr],
-      ];
-      document.getElementById("stopsGrid").innerHTML = cards
-        .map(([k, v]) => `<div class="stop-box"><div class="label">${k}</div><div class="val">${fmt(v)}</div></div>`)
-        .join("");
-
-      const comments = stock.trader_comments || [];
-      document.getElementById("commentsGrid").innerHTML = comments.length
-        ? comments.map(c => `
-            <div class="comment-box">
-              <div class="comment-head">
-                <span>${c.trader}</span>
-                <span class="badge ${sigClass(c.status)}">${c.status}</span>
-              </div>
-              <div class="comment-note">${c.note}</div>
-            </div>
-          `).join("")
-        : `<div class="comment-note">尚未生成評論，請重跑 GitHub Actions。</div>`;
+    function populateSectors() {
+      const sel = document.getElementById("sectorFilter");
+      const sectors = [...new Set(allStocks.map(x => x.sector).filter(Boolean))].sort();
+      sel.innerHTML = '<option value="">全部細分板塊</option>' + sectors.map(s => `<option value="${s}">${s}</option>`).join("");
     }
 
-    function renderTable() {
-      const filtered = allStocks.filter(s => {
-        const matchGroup = currentFilter === "all" || (Array.isArray(s.groups) && s.groups.includes(currentFilter));
-        const matchVcp = !onlyVcp || (s.vcp_pass || s.stage2);
-        return matchGroup && matchVcp;
+    function render() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sector = document.getElementById("sectorFilter").value;
+      const vcpOnly = document.getElementById("vcpOnly").checked;
+
+      let rows = allStocks.filter(item => {
+        const groups = Array.isArray(item.groups) ? item.groups : [];
+        if (currentGroup !== "all" && !groups.includes(currentGroup)) return false;
+        if (sector && item.sector !== sector) return false;
+        if (vcpOnly && !(item.vcp_pass || item.stage2)) return false;
+        if (q) {
+          const hit = (item.code || "").toLowerCase().includes(q) || (item.name || "").toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
       });
 
-      const tbody = document.getElementById("tbody");
-      tbody.innerHTML = filtered.map((s, idx) => `
-        <tr class="stock-row ${idx === 0 ? "active" : ""}" data-code="${s.code}">
-          <td>${s.code}</td>
-          <td>${s.name}</td>
-          <td>${fmt(s.hsbio_weight_pct, "%")}</td>
-          <td><span class="badge ${sigClass(s.overall_signal)}">${s.overall_signal || "-"}</span></td>
-          <td>${fmt(s.close)}</td>
-          <td class="${cls(s.ret_1d)}">${fmt(s.ret_1d, "%")}</td>
-          <td class="${cls(s.ret_5d)}">${fmt(s.ret_5d, "%")}</td>
-          <td class="${cls(s.ret_20d)}">${fmt(s.ret_20d, "%")}</td>
-          <td class="${cls(s.ret_50d)}">${fmt(s.ret_50d, "%")}</td>
-          <td>${fmt(s.atr20)}</td>
-          <td class="${s.dist_52w_pct !== null && s.dist_52w_pct <= 20 ? "up" : ""}">${fmt(s.dist_52w_pct, "%")}</td>
-          <td class="${s.vcp_ratio !== null && s.vcp_ratio <= 0.65 ? "up" : ""}">${fmt(s.vcp_ratio)}</td>
-          <td class="${s.vol_dry_up ? "up" : "down"}">${s.vol_dry_up ? "✓" : "-"}</td>
-          <td class="${s.stage2 ? "up" : ""}">${s.stage2 ? "S2" : "-"}</td>
-          <td>${fmt(s.stops?.kullamagi_lod)}</td>
-          <td>${fmt(s.stops?.brandt_3d)}</td>
-          <td>${fmt(s.stops?.dennis_2atr)}</td>
-          <td>${fmt(s.stops?.oneil_7pct)}</td>
-          <td>${s.date}</td>
+      rows.sort((a, b) => {
+        const av = a[sortKey];
+        const bv = b[sortKey];
+        if (av === bv) return 0;
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        return sortAsc ? (av > bv ? 1 : -1) : (av < bv ? 1 : -1);
+      });
+
+      document.getElementById("tbody").innerHTML = rows.map(r => `
+        <tr>
+          <td>${r.code || "-"}</td>
+          <td>${r.name || "-"}</td>
+          <td>${r.sector || "-"}</td>
+          <td>${signalBadge(r.overall_signal)}</td>
+          <td>${r.hsbio_weight_pct != null ? Number(r.hsbio_weight_pct).toFixed(2) + "%" : "-"}</td>
+          <td>${fmtNum(r.close, 3)}</td>
+          <td>${fmtPct(r.ret_1d)}</td>
+          <td>${fmtPct(r.ret_5d)}</td>
+          <td>${fmtPct(r.ret_20d)}</td>
+          <td>${fmtPct(r.ret_50d)}</td>
+          <td>${fmtNum(r.atr20, 3)}</td>
+          <td>${r.dist_52w_pct != null ? Number(r.dist_52w_pct).toFixed(2) + "%" : "-"}</td>
+          <td>${fmtNum(r.vcp_ratio, 2)}</td>
+          <td>${r.vol_dry_up ? "✓" : "-"}</td>
+          <td>${r.stage2 ? "S2" : "-"}</td>
         </tr>
       `).join("");
-
-      tbody.querySelectorAll("tr.stock-row").forEach(tr => {
-        tr.addEventListener("click", () => {
-          tbody.querySelectorAll("tr.stock-row").forEach(r => r.classList.remove("active"));
-          tr.classList.add("active");
-          const found = filtered.find(x => x.code === tr.dataset.code);
-          if (found) renderChart(found);
-        });
-      });
-
-      if (filtered.length > 0) renderChart(filtered[0]);
     }
 
-    async function init() {
-      const res = await fetch("./data/latest.json?t=" + Date.now());
-      if (!res.ok) throw new Error(`HTTP ${res.status} (${res.url})`);
-      const data = await res.json();
-      allStocks = data.stocks || [];
-      document.getElementById("meta").textContent =
-        `更新時間：${data.updated_at_hkt} ｜ 股票數：${data.count}`;
-
-      document.querySelectorAll(".toolbar .btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".toolbar .btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentFilter = btn.dataset.filter;
-          renderTable();
-        });
-      });
-
-      document.getElementById("onlyVcp").addEventListener("change", (e) => {
-        onlyVcp = e.target.checked;
-        renderTable();
-      });
-
-      renderTable();
-      window.addEventListener("resize", () => chart.resize());
-    }
-
-    init().catch(err => {
-      document.getElementById("meta").textContent = "載入 data/latest.json 失敗：" + err;
+    document.getElementById("groupTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      currentGroup = btn.dataset.group;
+      render();
     });
+
+    document.getElementById("sectorFilter").addEventListener("change", render);
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("vcpOnly").addEventListener("change", render);
+
+    document.querySelectorAll("th[data-key]").forEach(th => {
+      th.addEventListener("click", () => {
+        const k = th.dataset.key;
+        if (sortKey === k) sortAsc = !sortAsc;
+        else { sortKey = k; sortAsc = false; }
+        render();
+      });
+    });
+
+    fetch("data/latest.json?t=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        allStocks = Array.isArray(data.stocks) ? data.stocks : [];
+        const robCount = allStocks.filter(x => (x.groups || []).includes("robotics")).length;
+        const bioCount = allStocks.filter(x => (x.groups || []).includes("hsbio")).length;
+        document.getElementById("metaLine").textContent =
+          `更新時間：${data.updated_at_hkt || "-"} ｜ 總數：${allStocks.length} ｜ HSBio：${bioCount} ｜ 機械人/AI：${robCount}`;
+        populateSectors();
+        render();
+      })
+      .catch(err => {
+        document.getElementById("metaLine").textContent = "載入 data/latest.json 失敗：" + err;
+      });
   </script>
 </body>
 </html>
