@@ -25,7 +25,7 @@ CORE_WATCHLIST = [
     ("01651", "津上機床中國"),
 ]
 
-# 43 隻機械人 / AI 生態股 (代碼, 名稱, 細分板塊)
+# 機械人 / AI 生態股 (已移除 02563，避免與華昊中天醫藥-B 混淆)
 ROBOTICS_WATCHLIST = [
     ("03952", "來福諧波", "核心零部件"),
     ("02590", "極智嘉-W", "機械人本體"),
@@ -71,6 +71,37 @@ ROBOTICS_WATCHLIST = [
     ("01392", "海清智元", "AI晶片與算法"),
 ]
 
+# 保險板塊 (22 隻，含 81299 / 82318 人民幣櫃台)
+INSURANCE_WATCHLIST = [
+    ("00376", "雲鋒金融", "保險"),
+    ("06060", "眾安在綫", "保險"),
+    ("02672", "白鴿在線", "保險"),
+    ("06963", "陽光保險", "保險"),
+    ("01828", "富衛集團", "保險"),
+    ("01339", "中國人民保險集團", "保險"),
+    ("00966", "中國太平", "保險"),
+    ("02328", "中國財險", "保險"),
+    ("02378", "保誠", "保險"),
+    ("02318", "中國平安", "保險"),
+    ("02628", "中國人壽", "保險"),
+    ("00662", "亞洲金融", "保險"),
+    ("01471", "眾淼控股", "保險"),
+    ("02601", "中國太保", "保險"),
+    ("01299", "友邦保險", "保險"),
+    ("81299", "友邦保險-R", "保險"),
+    ("82318", "中國平安-R", "保險"),
+    ("02621", "手回集團", "保險"),
+    ("01336", "新華保險", "保險"),
+    ("01508", "中國再保險", "保險"),
+    ("00945", "宏利金融-S", "保險"),
+    ("00222", "閩信集團", "保險"),
+]
+
+# 補充歸入 HSBio 的標的
+HSBIO_EXTRA_WATCHLIST = [
+    ("02563", "華昊中天醫藥-B", "醫療保健業"),
+]
+
 CSV_FILENAME = "hsbio_constituents_20261130.csv"
 
 
@@ -109,7 +140,7 @@ def find_csv_candidates() -> list[Path]:
             found.append(exact)
             seen.add(exact)
         for p in d.iterdir():
-            if p.is_file() and p.suffix.lower() == ".csv" and "hsbio" in p.name.lower():
+            if p.is_file() and p.suffix.lower() in {".csv", ".json"} and "hsbio" in p.name.lower():
                 rp = p.resolve()
                 if rp not in seen:
                     found.append(rp)
@@ -120,6 +151,7 @@ def find_csv_candidates() -> list[Path]:
 def load_universe() -> list[dict]:
     universe: dict[str, dict] = {}
 
+    # 1. 核心觀察股
     for code, name in CORE_WATCHLIST:
         c5 = norm_code5(code)
         universe[c5] = {
@@ -130,6 +162,7 @@ def load_universe() -> list[dict]:
             "hsbio_weight_pct": None,
         }
 
+    # 2. 機械人 / AI 板塊股
     for code, name, sector in ROBOTICS_WATCHLIST:
         c5 = norm_code5(code)
         if c5 in universe:
@@ -146,19 +179,38 @@ def load_universe() -> list[dict]:
                 "hsbio_weight_pct": None,
             }
 
+    # 3. 保險板塊股
+    for code, name, sector in INSURANCE_WATCHLIST:
+        c5 = norm_code5(code)
+        if c5 in universe:
+            if "insurance" not in universe[c5]["groups"]:
+                universe[c5]["groups"].append("insurance")
+            if not universe[c5]["sector"]:
+                universe[c5]["sector"] = sector
+        else:
+            universe[c5] = {
+                "code": c5,
+                "name": name,
+                "groups": ["insurance"],
+                "sector": sector,
+                "hsbio_weight_pct": None,
+            }
+
+    # 4. HSBio 成份股 (優先讀 data/hsbio_constituents_20261130.json，再回退候選檔)
     candidates = find_csv_candidates()
-    csv_path = candidates[0] if candidates else None
+    json_path = Path("data/hsbio_constituents_20261130.json")
+    src_path = json_path if json_path.is_file() else (candidates[0] if candidates else None)
     loaded_rows = 0
 
-    if csv_path is not None:
-        raw_text = csv_path.read_text(encoding="utf-8-sig").strip()
+    if src_path is not None:
+        raw_text = src_path.read_text(encoding="utf-8-sig").strip()
         rows: list[dict] = []
 
         if raw_text.startswith("{"):
             payload = json.loads(raw_text)
             rows = payload.get("constituents") or []
         else:
-            with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+            with src_path.open("r", encoding="utf-8-sig", newline="") as f:
                 reader = csv.DictReader(f)
                 if reader.fieldnames:
                     reader.fieldnames = [cell_to_str(h) for h in reader.fieldnames]
@@ -180,16 +232,18 @@ def load_universe() -> list[dict]:
             name = clean_row.get("name") or c5
             weight_raw = clean_row.get("weight_pct", "")
             try:
-                weight_val = float(weight_raw) if weight_raw != "" else None
+                weight_val = float(weight_raw) if weight_raw not in ("", "None", "null") else None
             except ValueError:
                 weight_val = None
+
+            sector = clean_row.get("sector") or "醫療保健業"
 
             if c5 in universe:
                 if "hsbio" not in universe[c5]["groups"]:
                     universe[c5]["groups"].append("hsbio")
                 universe[c5]["hsbio_weight_pct"] = weight_val
                 if not universe[c5]["sector"]:
-                    universe[c5]["sector"] = clean_row.get("sector") or "醫療保健業"
+                    universe[c5]["sector"] = sector
                 if name:
                     universe[c5]["name"] = name
             else:
@@ -197,12 +251,32 @@ def load_universe() -> list[dict]:
                     "code": c5,
                     "name": name,
                     "groups": ["hsbio"],
-                    "sector": clean_row.get("sector") or "醫療保健業",
+                    "sector": sector,
                     "hsbio_weight_pct": weight_val,
                 }
 
-    print(f"[CSV] candidates={[str(p) for p in candidates]}")
-    print(f"[CSV] used={csv_path} loaded_rows={loaded_rows} total_universe={len(universe)}")
+    # 5. 補充 HSBio 標的並移除誤掛 robotics 標籤
+    for code, name, sector in HSBIO_EXTRA_WATCHLIST:
+        c5 = norm_code5(code)
+        if c5 in universe:
+            if "hsbio" not in universe[c5]["groups"]:
+                universe[c5]["groups"].append("hsbio")
+            if "robotics" in universe[c5]["groups"]:
+                universe[c5]["groups"].remove("robotics")
+            universe[c5]["sector"] = sector
+            if name:
+                universe[c5]["name"] = name
+        else:
+            universe[c5] = {
+                "code": c5,
+                "name": name,
+                "groups": ["hsbio"],
+                "sector": sector,
+                "hsbio_weight_pct": None,
+            }
+
+    print(f"[HSBIO] candidates={[str(p) for p in candidates]}")
+    print(f"[HSBIO] used={src_path} loaded_rows={loaded_rows} total_universe={len(universe)}")
     return list(universe.values())
 
 
