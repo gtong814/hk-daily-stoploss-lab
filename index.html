@@ -113,7 +113,7 @@
           <th data-key="name">名稱</th>
           <th data-key="sector">板塊</th>
           <th data-key="overall_signal">綜合狀況</th>
-          <th data-key="hsbio_weight_pct">HSBio權重%</th>
+          <th id="thWeight" data-key="hsbio_weight_pct">HSBio權重%</th>
           <th data-key="close">收市價</th>
           <th data-key="ret_1d">1D%</th>
           <th data-key="ret_5d">5D%</th>
@@ -157,7 +157,27 @@
       sel.innerHTML = '<option value="">全部細分板塊</option>' + sectors.map(s => `<option value="${s}">${s}</option>`).join("");
     }
 
+    function updateWeightHeader() {
+      const thWeight = document.getElementById("thWeight");
+      if (!thWeight) return;
+      if (currentGroup === "robotics") {
+        thWeight.textContent = "板塊權重/備註";
+      } else {
+        thWeight.textContent = "HSBio權重%";
+      }
+    }
+
+    function formatWeightCell(r) {
+      const hasBio = r.hsbio_weight_pct !== null && r.hsbio_weight_pct !== undefined && !Number.isNaN(Number(r.hsbio_weight_pct));
+      if (currentGroup === "robotics") {
+        return hasBio ? `${Number(r.hsbio_weight_pct).toFixed(2)}% (Bio)` : "-";
+      }
+      return hasBio ? `${Number(r.hsbio_weight_pct).toFixed(2)}%` : "-";
+    }
+
     function render() {
+      updateWeightHeader();
+
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const sector = document.getElementById("sectorFilter").value;
       const vcpOnly = document.getElementById("vcpOnly").checked;
@@ -189,7 +209,7 @@
           <td>${r.name || "-"}</td>
           <td>${r.sector || "-"}</td>
           <td>${signalBadge(r.overall_signal)}</td>
-          <td>${r.hsbio_weight_pct != null ? Number(r.hsbio_weight_pct).toFixed(2) + "%" : "-"}</td>
+          <td>${formatWeightCell(r)}</td>
           <td>${fmtNum(r.close, 3)}</td>
           <td>${fmtPct(r.ret_1d)}</td>
           <td>${fmtPct(r.ret_5d)}</td>
