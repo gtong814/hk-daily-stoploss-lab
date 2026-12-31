@@ -50,16 +50,129 @@ def safe_round(val, digits=3):
     return round(float(val), digits)
 
 
+def build_trader_comments(
+    close: float,
+    sma20: float | None,
+    sma50: float | None,
+    dist_52w_pct: float | None,
+    vcp_ratio: float | None,
+    vol_dry_up: bool | None,
+    stage2: bool,
+    ret_5d: float | None,
+    ret_20d: float | None,
+    low_today: float,
+    low_3d: float,
+    low_10d: float,
+    low_20d: float,
+    atr20: float | None,
+) -> tuple[str, list[dict]]:
+    comments = []
+    buy_score = 0
+    sell_score = 0
+
+    # 1. Minervini
+    if stage2 and vcp_ratio is not None and vcp_ratio <= 0.65 and vol_dry_up:
+        comments.append({"trader": "Minervini", "status": "買入觀察", "note": "Stage 2 + VCP收縮 + 量縮，可等突破樞紐位分批試單"})
+        buy_score += 2
+    elif sma50 is not None and close < sma50:
+        comments.append({"trader": "Minervini", "status": "賣出/觀望", "note": "跌破 SMA50 失去強勢結構，不宜戀戰"})
+        sell_score += 2
+    else:
+        comments.append({"trader": "Minervini", "status": "持有防守", "note": "結構尚可但未出現理想收縮，設緊硬性止損"})
+
+    # 2. O'Neil
+    if dist_52w_pct is not None and dist_52w_pct <= 15.0 and stage2:
+        comments.append({"trader": "O'Neil", "status": "偏買入", "note": f"距52W高點僅 {dist_52w_pct:.1f}%，強者恆強，虧損嚴守7%"})
+        buy_score += 1
+    elif ret_20d is not None and ret_20d <= -7.0:
+        comments.append({"trader": "O'Neil", "status": "賣出警示", "note": f"近20日回撤 {ret_20d:.1f}% 已觸及固定比例風控警戒"})
+        sell_score += 2
+    else:
+        comments.append({"trader": "O'Neil", "status": "中性觀察", "note": "等待接近新高區或放量突破再作決定"})
+
+    # 3. Kullamägi
+    if sma20 is not None and close > sma20 and ret_5d is not None and ret_5d > 0:
+        comments.append({"trader": "Kullamägi", "status": "持有/短炒", "note": f"企穩20日線且短線動能向上，以當日低點 {low_today:.3f} 作防守"})
+        buy_score += 1
+    else:
+        comments.append({"trader": "Kullamägi", "status": "觀望/離場", "note": f"短線動能未啟動，若跌破當日低點 {low_today:.3f} 應快速止損"})
+        sell_score += 1
+
+    # 4. Brandt
+    if close > low_3d and (sma20 is None or close >= sma20):
+        comments.append({"trader": "Brandt", "status": "持有防守", "note": f"守住3日低點 {low_3d:.3f}，可續抱並隨低點上移追蹤"})
+    else:
+        comments.append({"trader": "Brandt", "status": "偏賣出", "note": f"貼近或失守3日低點 {low_3d:.3f}，注意短線轉弱"})
+        sell_score += 1
+
+    # 5. Raschke
+    if close > low_10d and (sma20 is not None and close > sma20):
+        comments.append({"trader": "Raschke", "status": "持有/低吸", "note": f"波段結構完整，回調不破10日低點 {low_10d:.3f} 仍偏多"})
+    else:
+        comments.append({"trader": "Raschke", "status": "謹慎/賣出", "note": f"若有效跌破10日回調低點 {low_10d:.3f} 代表波段轉弱"})
+        sell_score += 1
+
+    # 6. Darvas
+    if dist_52w_pct is not None and dist_52w_pct <= 10.0:
+        comments.append({"trader": "Darvas", "status": "偏買入", "note": f"貼近高位箱頂，以20日箱底 {low_20d:.3f} 作防守"})
+        buy_score += 1
+    elif close <= low_20d * 1.01:
+        comments.append({"trader": "Darvas", "status": "賣出警示", "note": f"迫近或跌破20日箱體下沿 {low_20d:.3f}，箱體突破失敗"})
+        sell_score += 1
+    else:
+        comments.append({"trader": "Darvas", "status": "箱體觀察", "note": f"處於20日箱體內震盪，防守位 {low_20d:.3f}"})
+
+    # 7. Dennis (2xATR)
+    if atr20:
+        atr_stop = close - 2.0 * atr20
+        atr_pct = (atr20 / close) * 100.0
+        comments.append({"trader": "Dennis", "status": "風控計算", "note": f"ATR20 佔股價 {atr_pct:.1f}%，2倍ATR止損約 {atr_stop:.3f}"})
+    else:
+        comments.append({"trader": "Dennis", "status": "資料不足", "note": "ATR 計算樣本不足"})
+
+    # 8. Jones (時間止損)
+    if ret_20d is not None and -3.0 <= ret_20d <= 3.0 and (not vol_dry_up):
+        comments.append({"trader": "Jones", "status": "時間警戒", "note": "近20日原地踏步且未見收縮，留意資金機會成本"})
+    elif ret_20d is not None and ret_20d > 5.0:
+        comments.append({"trader": "Jones", "status": "持有", "note": "近20日有明確推動力，符合趨勢資金效率"})
+    else:
+        comments.append({"trader": "Jones", "status": "觀察", "note": "若短期內未見動能突破，考慮換股"})
+
+    # 9. Kovner (技術位)
+    if sma50 is not None and close > sma50:
+        comments.append({"trader": "Kovner", "status": "偏多防守", "note": f"守於關鍵技術位 SMA50 ({sma50:.3f}) 之上"})
+    else:
+        comments.append({"trader": "Kovner", "status": "偏空/離場", "note": "關鍵均線技術位失守，等待重上再議"})
+        sell_score += 1
+
+    # 10. Livermore (關鍵點)
+    if dist_52w_pct is not None and dist_52w_pct <= 5.0 and vol_dry_up is False:
+        comments.append({"trader": "Livermore", "status": "突破試單", "note": "逼近關鍵高點且成交活躍，確認放量突破後順勢跟進"})
+        buy_score += 1
+    else:
+        comments.append({"trader": "Livermore", "status": "耐心等待", "note": "未到關鍵樞紐確認點，不輕易提前重倉"})
+
+    # 綜合標籤
+    if buy_score >= 4 and sell_score <= 1:
+        overall = "偏買入"
+    elif sell_score >= 4:
+        overall = "偏賣出"
+    elif buy_score >= 2 and sell_score <= 2:
+        overall = "持有觀察"
+    else:
+        overall = "觀望"
+
+    return overall, comments
+
+
 def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
     df = df.copy()
 
-    # 均線與扣底
     df["sma20"] = df["close"].rolling(20).mean()
     df["sma50"] = df["close"].rolling(50).mean()
     df["sma200"] = df["close"].rolling(200).mean()
     df["deduct_50"] = df["close"].shift(50)
 
-    # 20 日 ATR
     prev_close = df["close"].shift(1)
     tr = pd.concat(
         [
@@ -71,7 +184,6 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
     ).max(axis=1)
     df["atr20"] = tr.rolling(20).mean()
 
-    # 5D / 20D / 50D 回報
     for n in (5, 20, 50):
         df[f"ret_{n}d"] = df["close"].pct_change(n) * 100.0
 
@@ -80,11 +192,9 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
     low_today = float(last["low"])
     atr20 = float(last["atr20"]) if pd.notna(last["atr20"]) else None
 
-    # 52 週新高距離
     high_52w = float(df["high"].tail(252).max())
     dist_52w_pct = (high_52w - close) / high_52w * 100.0 if high_52w > 0 else None
 
-    # VCP 波幅收窄（近 10 日振幅 / 前 50 日基準振幅）
     short_df = df.tail(10)
     base_df = df.iloc[-60:-10] if len(df) >= 60 else df.iloc[:-10]
 
@@ -98,12 +208,11 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
             if base_range > 0:
                 vcp_ratio = short_range / base_range
 
-    # 量縮（5 日均量 < 50 日均量）
     vol_5 = float(df["volume"].tail(5).mean()) if len(df) >= 5 else None
     vol_50 = float(df["volume"].tail(50).mean()) if len(df) >= 50 else None
     vol_dry_up = (vol_5 < vol_50) if (vol_5 is not None and vol_50 is not None and vol_50 > 0) else None
 
-    # Stage 2（Close > SMA50 > SMA200 且 SMA200 近 5 日向上）
+    sma20_val = float(last["sma20"]) if pd.notna(last["sma20"]) else None
     sma50_val = float(last["sma50"]) if pd.notna(last["sma50"]) else None
     sma200_val = float(last["sma200"]) if pd.notna(last["sma200"]) else None
     sma200_prev5 = float(df["sma200"].iloc[-6]) if len(df) >= 205 and pd.notna(df["sma200"].iloc[-6]) else None
@@ -114,17 +223,35 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
         and (sma200_prev5 is None or sma200_val >= sma200_prev5)
     )
 
-    # 綜合 VCP 觀察標記
     vcp_pass = (
         dist_52w_pct is not None and dist_52w_pct <= 20.0
         and vcp_ratio is not None and vcp_ratio <= 0.65
         and bool(vol_dry_up)
     )
 
-    # 經典止損位參考
     low_3d = float(df["low"].tail(3).min())
     low_10d = float(df["low"].tail(10).min())
     low_20d = float(df["low"].tail(20).min())
+
+    ret_5d_val = float(last["ret_5d"]) if pd.notna(last["ret_5d"]) else None
+    ret_20d_val = float(last["ret_20d"]) if pd.notna(last["ret_20d"]) else None
+
+    overall_signal, trader_comments = build_trader_comments(
+        close=close,
+        sma20=sma20_val,
+        sma50=sma50_val,
+        dist_52w_pct=dist_52w_pct,
+        vcp_ratio=vcp_ratio,
+        vol_dry_up=vol_dry_up,
+        stage2=stage2,
+        ret_5d=ret_5d_val,
+        ret_20d=ret_20d_val,
+        low_today=low_today,
+        low_3d=low_3d,
+        low_10d=low_10d,
+        low_20d=low_20d,
+        atr20=atr20,
+    )
 
     stops = {
         "kullamagi_lod": safe_round(low_today),
@@ -160,18 +287,20 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
         "ret_20d": safe_round(last["ret_20d"], 2),
         "ret_50d": safe_round(last["ret_50d"], 2),
         "volume": int(last["volume"]) if pd.notna(last["volume"]) else 0,
-        "sma20": safe_round(last["sma20"]),
-        "sma50": safe_round(last["sma50"]),
-        "sma200": safe_round(last["sma200"]),
+        "sma20": safe_round(sma20_val),
+        "sma50": safe_round(sma50_val),
+        "sma200": safe_round(sma200_val),
         "deduct_50": safe_round(last["deduct_50"]),
         "atr20": safe_round(atr20),
-        "above_sma50": bool(close > last["sma50"]) if pd.notna(last["sma50"]) else None,
+        "above_sma50": bool(close > sma50_val) if sma50_val is not None else None,
         "high_52w": safe_round(high_52w),
         "dist_52w_pct": safe_round(dist_52w_pct, 2),
         "vcp_ratio": safe_round(vcp_ratio, 2),
         "vol_dry_up": vol_dry_up,
         "stage2": stage2,
         "vcp_pass": vcp_pass,
+        "overall_signal": overall_signal,
+        "trader_comments": trader_comments,
         "stops": stops,
         "klines": klines,
     }
@@ -205,7 +334,7 @@ def main():
                     **metrics,
                 }
             )
-            print(f"[OK] {code5} {name} close={metrics['close']} date={metrics['date']}")
+            print(f"[OK] {code5} {name} close={metrics['close']} signal={metrics['overall_signal']}")
         except Exception as e:
             print(f"[ERR] {code5} ({ticker}): {e}")
 
