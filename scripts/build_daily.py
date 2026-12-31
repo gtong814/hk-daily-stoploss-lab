@@ -132,13 +132,14 @@ def load_universe() -> list[dict]:
             "hsbio_weight_pct": None,
         }
 
-    # 2. 機械人 / AI 板塊股（與核心股重複者會自動合併標籤）
+    # 2. 機械人 / AI 板塊股（與核心股重複者會自動合併標籤；保留核心原有 sector）
     for code, name, sector in ROBOTICS_WATCHLIST:
         c5 = norm_code5(code)
         if c5 in universe:
             if "robotics" not in universe[c5]["groups"]:
                 universe[c5]["groups"].append("robotics")
-            universe[c5]["sector"] = sector
+            if not universe[c5]["sector"]:
+                universe[c5]["sector"] = sector
         else:
             universe[c5] = {
                 "code": c5,
@@ -191,6 +192,8 @@ def load_universe() -> list[dict]:
                 if "hsbio" not in universe[c5]["groups"]:
                     universe[c5]["groups"].append("hsbio")
                 universe[c5]["hsbio_weight_pct"] = weight_val
+                if not universe[c5]["sector"]:
+                    universe[c5]["sector"] = clean_row.get("sector") or "醫療保健業"
                 if name:
                     universe[c5]["name"] = name
             else:
@@ -198,7 +201,7 @@ def load_universe() -> list[dict]:
                     "code": c5,
                     "name": name,
                     "groups": ["hsbio"],
-                    "sector": "醫療保健業",
+                    "sector": clean_row.get("sector") or "醫療保健業",
                     "hsbio_weight_pct": weight_val,
                 }
 
@@ -375,9 +378,12 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
             if base_range > 0:
                 vcp_ratio = short_range / base_range
 
+    vol_last = float(df["volume"].iloc[-1]) if len(df) >= 1 and pd.notna(df["volume"].iloc[-1]) else None
     vol_5 = float(df["volume"].tail(5).mean()) if len(df) >= 5 else None
     vol_50 = float(df["volume"].tail(50).mean()) if len(df) >= 50 else None
     vol_dry_up = (vol_5 < vol_50) if (vol_5 is not None and vol_50 is not None and vol_50 > 0) else None
+    vol_ratio = (vol_last / vol_50) if (vol_last is not None and vol_50 is not None and vol_50 > 0) else None
+    turnover_m = (close * vol_last / 1_000_000.0) if vol_last is not None else None
 
     sma20_val = float(last["sma20"]) if pd.notna(last["sma20"]) else None
     sma50_val = float(last["sma50"]) if pd.notna(last["sma50"]) else None
@@ -454,6 +460,8 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
         "ret_20d": safe_round(last["ret_20d"], 2),
         "ret_50d": safe_round(last["ret_50d"], 2),
         "volume": int(last["volume"]) if pd.notna(last["volume"]) else 0,
+        "vol_ratio": safe_round(vol_ratio, 2),
+        "turnover_m": safe_round(turnover_m, 1),
         "sma20": safe_round(sma20_val),
         "sma50": safe_round(sma50_val),
         "sma200": safe_round(sma200_val),
@@ -477,6 +485,7 @@ def main() -> None:
     os.makedirs("data", exist_ok=True)
     universe = load_universe()
     items = []
+    skipped = []
 
     for item in universe:
         code5 = item["code"]
@@ -492,7 +501,9 @@ def main() -> None:
             )
             df = normalize_df(raw)
             if len(df) < 25:
-                print(f"[SKIP] {code5} ({ticker}): insufficient rows ({len(df)})")
+                msg = f"insufficient rows ({len(df)})"
+                print(f"[SKIP] {code5} ({ticker}): {msg}")
+                skipped.append({"code": code5, "ticker": ticker, "name": name, "reason": msg})
                 continue
 
             metrics = compute_indicators_and_stops(df)
@@ -510,17 +521,20 @@ def main() -> None:
             print(f"[OK] {code5} {name} close={metrics['close']} signal={metrics['overall_signal']}")
         except Exception as e:
             print(f"[ERR] {code5} ({ticker}): {e}")
+            skipped.append({"code": code5, "ticker": ticker, "name": name, "reason": str(e)})
 
     payload = {
         "updated_at_hkt": datetime.now(HKT).strftime("%Y-%m-%d %H:%M:%S HKT"),
         "count": len(items),
+        "skipped_count": len(skipped),
+        "skipped": skipped,
         "stocks": items,
     }
 
     with open("data/latest.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    print(f"Saved data/latest.json with {len(items)} stocks.")
+    print(f"Saved data/latest.json with {len(items)} stocks (skipped={len(skipped)}).")
 
 
 if __name__ == "__main__":
