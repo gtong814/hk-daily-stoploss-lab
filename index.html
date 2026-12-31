@@ -45,6 +45,7 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 12px;
+      align-items: center;
     }
     .btn {
       background: #0f172a;
@@ -147,6 +148,9 @@
       <button class="btn active" data-filter="all">全部</button>
       <button class="btn" data-filter="core">核心觀察</button>
       <button class="btn" data-filter="hsbio">HSBio 成份股</button>
+      <label style="font-size:13px;color:#cbd5e1;margin-left:6px;">
+        <input type="checkbox" id="onlyVcp" /> 只顯示 VCP/Stage2
+      </label>
     </div>
     <table>
       <thead>
@@ -180,6 +184,7 @@
     const chart = echarts.init(document.getElementById("chart"));
     let allStocks = [];
     let currentFilter = "all";
+    let onlyVcp = false;
 
     const fmt = (v, suffix = "") => (v === null || v === undefined ? "-" : `${v}${suffix}`);
     const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
@@ -267,8 +272,9 @@
 
     function renderTable() {
       const filtered = allStocks.filter(s => {
-        if (currentFilter === "all") return true;
-        return Array.isArray(s.groups) && s.groups.includes(currentFilter);
+        const matchGroup = currentFilter === "all" || (Array.isArray(s.groups) && s.groups.includes(currentFilter));
+        const matchVcp = !onlyVcp || (s.vcp_pass || s.stage2);
+        return matchGroup && matchVcp;
       });
 
       const tbody = document.getElementById("tbody");
@@ -323,6 +329,11 @@
           currentFilter = btn.dataset.filter;
           renderTable();
         });
+      });
+
+      document.getElementById("onlyVcp").addEventListener("change", (e) => {
+        onlyVcp = e.target.checked;
+        renderTable();
       });
 
       renderTable();
