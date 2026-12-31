@@ -24,7 +24,7 @@ CORE_WATCHLIST = [
     ("01651", "津上機床中國"),
 ]
 
-HSBIO_CSV_PATH = "hsbio_constituents_20261130.csv"
+CSV_FILENAME = "hsbio_constituents_20261130.csv"
 
 
 def norm_code5(code: str) -> str:
@@ -35,6 +35,31 @@ def norm_code5(code: str) -> str:
 def to_hk_ticker(code: str) -> str:
     digits = "".join(ch for ch in str(code) if ch.isdigit())
     return f"{int(digits):04d}.HK"
+
+
+def find_csv_candidates() -> list[str]:
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    repo_root = os.path.dirname(script_dir)
+    cwd = os.getcwd()
+
+    dirs = [repo_root, cwd, script_dir, os.path.join(repo_root, "data"), os.path.join(cwd, "data")]
+    found = []
+    seen = set()
+
+    for d in dirs:
+        if not d or not os.path.isdir(d):
+            continue
+        exact = os.path.join(d, CSV_FILENAME)
+        if os.path.isfile(exact) and exact not in seen:
+            found.append(exact)
+            seen.add(exact)
+        for name in os.listdir(d):
+            if name.lower().endswith(".csv") and "hsbio" in name.lower():
+                full = os.path.join(d, name)
+                if os.path.isfile(full) and full not in seen:
+                    found.append(full)
+                    seen.add(full)
+    return found
 
 
 def load_universe() -> list[dict]:
@@ -49,18 +74,31 @@ def load_universe() -> list[dict]:
             "hsbio_weight_pct": None,
         }
 
-    if os.path.exists(HSBIO_CSV_PATH):
-        with open(HSBIO_CSV_PATH, "r", encoding="utf-8-sig", newline="") as f:
+    candidates = find_csv_candidates()
+    csv_path = candidates[0] if candidates else None
+    loaded_rows = 0
+
+    if csv_path:
+        with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
             reader = csv.DictReader(f)
+            if reader.fieldnames:
+                reader.fieldnames = [h.strip() for h in reader.fieldnames]
             for row in reader:
-                raw_code = row.get("code_5") or row.get("code_4") or row.get("yf_ticker") or ""
+                clean_row = {(k or "").strip(): (v or "").strip() for k, v in row.items()}
+                raw_code = (
+                    clean_row.get("code_5")
+                    or clean_row.get("code_4")
+                    or clean_row.get("yf_ticker")
+                    or ""
+                )
                 c5 = norm_code5(raw_code)
                 if not c5:
                     continue
-                name = (row.get("name") or c5).strip()
-                weight_raw = row.get("weight_pct", "")
+                loaded_rows += 1
+                name = clean_row.get("name") or c5
+                weight_raw = clean_row.get("weight_pct", "")
                 try:
-                    weight_val = float(weight_raw) if weight_raw not in ("", None) else None
+                    weight_val = float(weight_raw) if weight_raw != "" else None
                 except ValueError:
                     weight_val = None
 
@@ -78,6 +116,8 @@ def load_universe() -> list[dict]:
                         "hsbio_weight_pct": weight_val,
                     }
 
+    print(f"[CSV] candidates={candidates}")
+    print(f"[CSV] used={csv_path} loaded_rows={loaded_rows} total_universe={len(universe)}")
     return list(universe.values())
 
 
