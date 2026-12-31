@@ -1,7 +1,8 @@
 import csv
 import json
 import os
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -27,8 +28,8 @@ CORE_WATCHLIST = [
 CSV_FILENAME = "hsbio_constituents_20261130.csv"
 
 
-def norm_code5(code: str) -> str:
-    digits = "".join(ch for ch in str(code) if ch.isdigit())
+def norm_code5(code: object) -> str:
+    digits = "".join(ch for ch in str(code or "") if ch.isdigit())
     return f"{int(digits):05d}" if digits else ""
 
 
@@ -37,33 +38,41 @@ def to_hk_ticker(code: str) -> str:
     return f"{int(digits):04d}.HK"
 
 
-def find_csv_candidates() -> list[str]:
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    repo_root = os.path.dirname(script_dir)
-    cwd = os.getcwd()
+def cell_to_str(val: object) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, list):
+        return ",".join(str(x).strip() for x in val if x is not None)
+    return str(val).strip()
 
-    dirs = [repo_root, cwd, script_dir, os.path.join(repo_root, "data"), os.path.join(cwd, "data")]
-    found = []
-    seen = set()
+
+def find_csv_candidates() -> list[Path]:
+    script_dir = Path(__file__).resolve().parent
+    repo_root = script_dir.parent
+    cwd = Path.cwd()
+
+    dirs = [repo_root, cwd, script_dir, repo_root / "data", cwd / "data"]
+    found: list[Path] = []
+    seen: set[Path] = set()
 
     for d in dirs:
-        if not d or not os.path.isdir(d):
+        if not d.is_dir():
             continue
-        exact = os.path.join(d, CSV_FILENAME)
-        if os.path.isfile(exact) and exact not in seen:
+        exact = (d / CSV_FILENAME).resolve()
+        if exact.is_file() and exact not in seen:
             found.append(exact)
             seen.add(exact)
-        for name in os.listdir(d):
-            if name.lower().endswith(".csv") and "hsbio" in name.lower():
-                full = os.path.join(d, name)
-                if os.path.isfile(full) and full not in seen:
-                    found.append(full)
-                    seen.add(full)
+        for p in d.iterdir():
+            if p.is_file() and p.suffix.lower() == ".csv" and "hsbio" in p.name.lower():
+                rp = p.resolve()
+                if rp not in seen:
+                    found.append(rp)
+                    seen.add(rp)
     return found
 
 
 def load_universe() -> list[dict]:
-    universe = {}
+    universe: dict[str, dict] = {}
 
     for code, name in CORE_WATCHLIST:
         c5 = norm_code5(code)
@@ -78,45 +87,55 @@ def load_universe() -> list[dict]:
     csv_path = candidates[0] if candidates else None
     loaded_rows = 0
 
-    if csv_path:
-        with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
-            reader = csv.DictReader(f)
-            if reader.fieldnames:
-                reader.fieldnames = [h.strip() for h in reader.fieldnames]
-            for row in reader:
-                clean_row = {(k or "").strip(): (",".join(str(x).strip() for x in v if x is not None) if isinstance(v, list) else (v or "").strip()) for k, v in row.items()}
-                raw_code = (
-                    clean_row.get("code_5")
-                    or clean_row.get("code_4")
-                    or clean_row.get("yf_ticker")
-                    or ""
-                )
-                c5 = norm_code5(raw_code)
-                if not c5:
-                    continue
-                loaded_rows += 1
-                name = clean_row.get("name") or c5
-                weight_raw = clean_row.get("weight_pct", "")
-                try:
-                    weight_val = float(weight_raw) if weight_raw != "" else None
-                except ValueError:
-                    weight_val = None
+    if csv_path is not None:
+        raw_text = csv_path.read_text(encoding="utf-8-sig").strip()
+        rows: list[dict] = []
 
-                if c5 in universe:
-                    if "hsbio" not in universe[c5]["groups"]:
-                        universe[c5]["groups"].append("hsbio")
-                    universe[c5]["hsbio_weight_pct"] = weight_val
-                    if name:
-                        universe[c5]["name"] = name
-                else:
-                    universe[c5] = {
-                        "code": c5,
-                        "name": name,
-                        "groups": ["hsbio"],
-                        "hsbio_weight_pct": weight_val,
-                    }
+        if raw_text.startswith("{"):
+            payload = json.loads(raw_text)
+            rows = payload.get("constituents") or []
+        else:
+            with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
+                reader = csv.DictReader(f)
+                if reader.fieldnames:
+                    reader.fieldnames = [cell_to_str(h) for h in reader.fieldnames]
+                rows = list(reader)
 
-    print(f"[CSV] candidates={candidates}")
+        for row in rows:
+            clean_row = {cell_to_str(k): cell_to_str(v) for k, v in (row or {}).items()}
+            raw_code = (
+                clean_row.get("code_5")
+                or clean_row.get("code_4")
+                or clean_row.get("yf_ticker")
+                or ""
+            )
+            c5 = norm_code5(raw_code)
+            if not c5:
+                continue
+
+            loaded_rows += 1
+            name = clean_row.get("name") or c5
+            weight_raw = clean_row.get("weight_pct", "")
+            try:
+                weight_val = float(weight_raw) if weight_raw != "" else None
+            except ValueError:
+                weight_val = None
+
+            if c5 in universe:
+                if "hsbio" not in universe[c5]["groups"]:
+                    universe[c5]["groups"].append("hsbio")
+                universe[c5]["hsbio_weight_pct"] = weight_val
+                if name:
+                    universe[c5]["name"] = name
+            else:
+                universe[c5] = {
+                    "code": c5,
+                    "name": name,
+                    "groups": ["hsbio"],
+                    "hsbio_weight_pct": weight_val,
+                }
+
+    print(f"[CSV] candidates={[str(p) for p in candidates]}")
     print(f"[CSV] used={csv_path} loaded_rows={loaded_rows} total_universe={len(universe)}")
     return list(universe.values())
 
@@ -136,8 +155,8 @@ def normalize_df(raw: pd.DataFrame) -> pd.DataFrame:
     return df.sort_index()
 
 
-def safe_round(val, digits=3):
-    if val is None or pd.isna(val) or not np.isfinite(val):
+def safe_round(val: object, digits: int = 3) -> float | None:
+    if val is None or pd.isna(val) or not np.isfinite(float(val)):
         return None
     return round(float(val), digits)
 
@@ -387,7 +406,7 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
     }
 
 
-def main():
+def main() -> None:
     os.makedirs("data", exist_ok=True)
     universe = load_universe()
     items = []
