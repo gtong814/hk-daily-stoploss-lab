@@ -108,6 +108,7 @@
       <button class="tab" data-group="core">核心觀察</button>
       <button class="tab" data-group="hsbio">HSBio 成份股</button>
       <button class="tab" data-group="robotics">機械人 / AI</button>
+      <button class="tab" data-group="combo">交集股</button>
     </div>
     <div class="controls">
       <select id="sectorFilter">
@@ -139,6 +140,7 @@
           <th data-key="vcp_ratio">VCP比率</th>
           <th data-key="vol_dry_up">量縮</th>
           <th data-key="stage2">Stage2</th>
+          <th data-key="rs_rating">RS</th>
         </tr>
       </thead>
       <tbody id="tbody"></tbody>
@@ -207,6 +209,14 @@
       return hasBio ? `${Number(r.hsbio_weight_pct).toFixed(2)}%` : "-";
     }
 
+    function formatRsCell(r) {
+      const rs = r.rs_rating;
+      if (rs === null || rs === undefined || Number.isNaN(Number(rs))) return "-";
+      const n = Number(rs);
+      const cls = n >= 80 ? "up" : n < 40 ? "down" : "";
+      return `<span class="${cls}">${n}</span>`;
+    }
+
     function render() {
       updateWeightHeader();
 
@@ -216,7 +226,8 @@
 
       let rows = allStocks.filter(item => {
         const groups = Array.isArray(item.groups) ? item.groups : [];
-        if (currentGroup !== "all" && !groups.includes(currentGroup)) return false;
+        if (currentGroup === "combo" && groups.length < 2) return false;
+        if (currentGroup !== "all" && currentGroup !== "combo" && !groups.includes(currentGroup)) return false;
         if (sector && item.sector !== sector) return false;
         if (vcpOnly && !(item.vcp_pass || item.stage2)) return false;
         if (q) {
@@ -252,6 +263,7 @@
           <td>${fmtNum(r.vcp_ratio, 2)}</td>
           <td>${r.vol_dry_up ? "✓" : "-"}</td>
           <td>${r.stage2 ? "S2" : "-"}</td>
+          <td>${formatRsCell(r)}</td>
         </tr>
       `).join("");
     }
@@ -287,8 +299,9 @@
         const robCount = allStocks.filter(x => (x.groups || []).includes("robotics")).length;
         const bioCount = allStocks.filter(x => (x.groups || []).includes("hsbio")).length;
         const comboCount = allStocks.filter(x => (x.groups || []).length >= 2).length;
+        const skippedCount = typeof data.skipped_count === "number" ? data.skipped_count : (Array.isArray(data.skipped) ? data.skipped.length : 0);
         document.getElementById("metaLine").textContent =
-          `更新時間：${data.updated_at_hkt || "-"} ｜ 總數：${allStocks.length} ｜ HSBio：${bioCount} ｜ 機械人/AI：${robCount} ｜ 交集：${comboCount}`;
+          `更新時間：${data.updated_at_hkt || "-"} ｜ 總數：${allStocks.length} ｜ HSBio：${bioCount} ｜ 機械人/AI：${robCount} ｜ 交集：${comboCount} ｜ 略過：${skippedCount}`;
         populateSectors();
         render();
       })
