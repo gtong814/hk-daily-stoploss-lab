@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>港股日線與止損風控儀表板</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --up: #26a69a;    /* 綠升 */
+      --down: #ef5350;  /* 紅跌 */
+      --border: #334155;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    #chart { width: 100%; height: 420px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    tr.stock-row { cursor: pointer; }
+    tr.stock-row:hover { background: #263449; }
+    tr.stock-row.active { background: #1d3557; }
+    .up { color: var(--up); font-weight: 600; }
+    .down { color: var(--down); font-weight: 600; }
+    .stops-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .stop-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .stop-box .label { font-size: 12px; color: var(--muted); }
+    .stop-box .val { font-size: 16px; font-weight: 700; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>港股日線與止損風控儀表板（綠升紅跌）</h1>
+    <div class="meta" id="meta">載入中...</div>
+  </header>
+
+  <div class="card">
+    <div id="chartTitle" style="font-weight:700;margin-bottom:8px;">請選擇股票</div>
+    <div id="chart"></div>
+    <div class="stops-grid" id="stopsGrid"></div>
+  </div>
+
+  <div class="card table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>代碼</th>
+          <th>名稱</th>
+          <th>收市價</th>
+          <th>1D%</th>
+          <th>5D%</th>
+          <th>20D%</th>
+          <th>50D%</th>
+          <th>ATR20</th>
+          <th>Kullamägi(LOD)</th>
+          <th>Brandt(3D)</th>
+          <th>Dennis(2ATR)</th>
+          <th>O'Neil(7%)</th>
+          <th>日期</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const chart = echarts.init(document.getElementById("chart"));
+    let allStocks = [];
+
+    const fmt = (v, suffix = "") => (v === null || v === undefined ? "-" : `${v}${suffix}`);
+    const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+
+    function renderChart(stock) {
+      document.getElementById("chartTitle").textContent =
+        `${stock.code} ${stock.name} — 最新收市 ${stock.close} (${stock.date})`;
+
+      const dates = stock.klines.map(d => d.date);
+      const ohlc = stock.klines.map(d => [d.open, d.close, d.low, d.high]);
+      const sma20 = stock.klines.map(d => d.sma20);
+      const sma50 = stock.klines.map(d => d.sma50);
+      const vols = stock.klines.map(d => ({
+        value: d.volume,
+        itemStyle: { color: d.close >= d.open ? "#26a69a" : "#ef5350" }
+      }));
+
+      chart.setOption({
+        backgroundColor: "transparent",
+        tooltip: { trigger: "axis", axisPointer: { type: "cross" } },
+        legend: { data: ["K線", "SMA20", "SMA50"], textStyle: { color: "#cbd5e1" } },
+        grid: [
+          { left: 55, right: 20, top: 36, height: "58%" },
+          { left: 55, right: 20, top: "73%", height: "18%" }
+        ],
+        xAxis: [
+          { type: "category", data: dates, axisLine: { lineStyle: { color: "#475569" } } },
+          { type: "category", gridIndex: 1, data: dates, axisLabel: { show: false }, axisLine: { lineStyle: { color: "#475569" } } }
+        ],
+        yAxis: [
+          { scale: true, splitLine: { lineStyle: { color: "#334155" } }, axisLabel: { color: "#94a3b8" } },
+          { gridIndex: 1, splitNumber: 2, axisLabel: { show: false }, splitLine: { show: false } }
+        ],
+        series: [
+          {
+            name: "K線",
+            type: "candlestick",
+            data: ohlc,
+            itemStyle: {
+              color: "#26a69a",
+              color0: "#ef5350",
+              borderColor: "#26a69a",
+              borderColor0: "#ef5350"
+            }
+          },
+          { name: "SMA20", type: "line", data: sma20, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: "#38bdf8" } },
+          { name: "SMA50", type: "line", data: sma50, smooth: true, showSymbol: false, lineStyle: { width: 1.5, color: "#f59e0b" } },
+          { name: "成交量", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: vols }
+        ]
+      });
+
+      const s = stock.stops || {};
+      const cards = [
+        ["Kullamägi（當日低點）", s.kullamagi_lod],
+        ["Brandt（3日低點）", s.brandt_3d],
+        ["Raschke（10日低點）", s.raschke_10d_swing],
+        ["Darvas（20日箱底）", s.darvas_20d_box],
+        ["Minervini（-5%）", s.minervini_5pct],
+        ["O'Neil（-7%）", s.oneil_7pct],
+        ["Dennis（2×ATR）", s.dennis_2atr],
+      ];
+      document.getElementById("stopsGrid").innerHTML = cards
+        .map(([k, v]) => `<div class="stop-box"><div class="label">${k}</div><div class="val">${fmt(v)}</div></div>`)
+        .join("");
+    }
+
+    async function init() {
+      const res = await fetch("./data/latest.json?t=" + Date.now());
+      const data = await res.json();
+      allStocks = data.stocks || [];
+      document.getElementById("meta").textContent =
+        `更新時間：${data.updated_at_hkt} ｜ 股票數：${data.count}`;
+
+      const tbody = document.getElementById("tbody");
+      tbody.innerHTML = allStocks.map((s, idx) => `
+        <tr class="stock-row ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+          <td>${s.code}</td>
+          <td>${s.name}</td>
+          <td>${fmt(s.close)}</td>
+          <td class="${cls(s.ret_1d)}">${fmt(s.ret_1d, "%")}</td>
+          <td class="${cls(s.ret_5d)}">${fmt(s.ret_5d, "%")}</td>
+          <td class="${cls(s.ret_20d)}">${fmt(s.ret_20d, "%")}</td>
+          <td class="${cls(s.ret_50d)}">${fmt(s.ret_50d, "%")}</td>
+          <td>${fmt(s.atr20)}</td>
+          <td>${fmt(s.stops?.kullamagi_lod)}</td>
+          <td>${fmt(s.stops?.brandt_3d)}</td>
+          <td>${fmt(s.stops?.dennis_2atr)}</td>
+          <td>${fmt(s.stops?.oneil_7pct)}</td>
+          <td>${s.date}</td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("tr.stock-row").forEach(tr => {
+        tr.addEventListener("click", () => {
+          tbody.querySelectorAll("tr.stock-row").forEach(r => r.classList.remove("active"));
+          tr.classList.add("active");
+          renderChart(allStocks[Number(tr.dataset.idx)]);
+        });
+      });
+
+      if (allStocks.length > 0) renderChart(allStocks[0]);
+      window.addEventListener("resize", () => chart.resize());
+    }
+
+    init().catch(err => {
+      document.getElementById("meta").textContent = "載入 data/latest.json 失敗：" + err;
+    });
+  </script>
+</body>
+</html>
