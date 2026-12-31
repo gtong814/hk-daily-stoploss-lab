@@ -1,6 +1,15 @@
 {
-  "updated_at_hkt": "2026-12-31 11:08:53 HKT",
+  "updated_at_hkt": "2026-12-31 11:31:15 HKT",
   "count": 79,
+  "skipped_count": 1,
+  "skipped": [
+    {
+      "code": "03275",
+      "ticker": "3275.HK",
+      "name": "微億智造",
+      "reason": "insufficient rows (19)"
+    }
+  ],
   "stocks": [
     {
       "code": "01177",
@@ -10,23 +19,25 @@
         "core",
         "hsbio"
       ],
-      "sector": null,
+      "sector": "醫療保健業",
       "hsbio_weight_pct": 6.13,
       "date": "2026-12-31",
-      "close": 6.18,
-      "ret_1d": 0.49,
-      "ret_5d": -2.37,
-      "ret_20d": 0.9,
-      "ret_50d": 15.51,
-      "volume": 13105045,
+      "close": 6.195,
+      "ret_1d": 0.73,
+      "ret_5d": -2.13,
+      "ret_20d": 1.14,
+      "ret_50d": 15.79,
+      "volume": 15929045,
+      "vol_ratio": 0.2,
+      "turnover_m": 98.7,
       "sma20": 6.118,
-      "sma50": 5.63,
-      "sma200": 5.4,
+      "sma50": 5.631,
+      "sma200": 5.401,
       "deduct_50": 5.35,
       "atr20": 0.175,
       "above_sma50": true,
       "high_52w": 7.29,
-      "dist_52w_pct": 15.23,
+      "dist_52w_pct": 15.02,
       "vcp_ratio": 0.29,
       "vol_dry_up": true,
       "stage2": true,
@@ -66,7 +77,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 5.830"
+          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 5.846"
         },
         {
           "trader": "Jones",
@@ -76,7 +87,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (5.630) 之上"
+          "note": "守於關鍵技術位 SMA50 (5.631) 之上"
         },
         {
           "trader": "Livermore",
@@ -89,9 +100,9 @@
         "brandt_3d": 5.91,
         "raschke_10d_swing": 5.91,
         "darvas_20d_box": 5.8,
-        "oneil_7pct": 5.747,
-        "dennis_2atr": 5.83,
-        "minervini_5pct": 5.871
+        "oneil_7pct": 5.761,
+        "dennis_2atr": 5.846,
+        "minervini_5pct": 5.885
       },
       "klines": [
         {
@@ -1289,10 +1300,10 @@
           "open": 6.155,
           "high": 6.225,
           "low": 6.1,
-          "close": 6.18,
-          "volume": 13105045,
+          "close": 6.195,
+          "volume": 15929045,
           "sma20": 6.118,
-          "sma50": 5.63
+          "sma50": 5.631
         }
       ]
     },
@@ -1312,7 +1323,9 @@
       "ret_5d": 2.61,
       "ret_20d": 11.79,
       "ret_50d": 10.0,
-      "volume": 2072000,
+      "volume": 2276000,
+      "vol_ratio": 0.14,
+      "turnover_m": 3.1,
       "sma20": 1.341,
       "sma50": 1.26,
       "sma200": 1.508,
@@ -2584,7 +2597,7 @@
           "high": 1.395,
           "low": 1.37,
           "close": 1.375,
-          "volume": 2072000,
+          "volume": 2276000,
           "sma20": 1.341,
           "sma50": 1.26
         }
@@ -2600,20 +2613,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 52.55,
-      "ret_1d": -0.1,
-      "ret_5d": 3.34,
-      "ret_20d": -1.04,
-      "ret_50d": 6.85,
-      "volume": 5171329,
-      "sma20": 51.052,
-      "sma50": 51.048,
-      "sma200": 55.581,
+      "close": 52.5,
+      "ret_1d": -0.19,
+      "ret_5d": 3.24,
+      "ret_20d": -1.13,
+      "ret_50d": 6.75,
+      "volume": 6624435,
+      "vol_ratio": 0.21,
+      "turnover_m": 347.8,
+      "sma20": 51.05,
+      "sma50": 51.047,
+      "sma200": 55.58,
       "deduct_50": 49.18,
       "atr20": 0.859,
       "above_sma50": true,
       "high_52w": 74.7,
-      "dist_52w_pct": 29.65,
+      "dist_52w_pct": 29.72,
       "vcp_ratio": 0.51,
       "vol_dry_up": true,
       "stage2": false,
@@ -2653,7 +2668,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 1.6%，2倍ATR止損約 50.831"
+          "note": "ATR20 佔股價 1.6%，2倍ATR止損約 50.781"
         },
         {
           "trader": "Jones",
@@ -2663,7 +2678,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (51.048) 之上"
+          "note": "守於關鍵技術位 SMA50 (51.047) 之上"
         },
         {
           "trader": "Livermore",
@@ -2676,9 +2691,9 @@
         "brandt_3d": 51.45,
         "raschke_10d_swing": 49.26,
         "darvas_20d_box": 49.08,
-        "oneil_7pct": 48.871,
-        "dennis_2atr": 50.831,
-        "minervini_5pct": 49.922
+        "oneil_7pct": 48.825,
+        "dennis_2atr": 50.781,
+        "minervini_5pct": 49.875
       },
       "klines": [
         {
@@ -3876,10 +3891,10 @@
           "open": 52.1,
           "high": 52.6,
           "low": 52.1,
-          "close": 52.55,
-          "volume": 5171329,
-          "sma20": 51.052,
-          "sma50": 51.048
+          "close": 52.5,
+          "volume": 6624435,
+          "sma20": 51.05,
+          "sma50": 51.047
         }
       ]
     },
@@ -3893,20 +3908,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 29.44,
-      "ret_1d": 1.73,
-      "ret_5d": -2.97,
-      "ret_20d": -6.72,
-      "ret_50d": -9.97,
-      "volume": 1523800,
-      "sma20": 31.926,
-      "sma50": 30.91,
-      "sma200": 34.282,
+      "close": 29.1,
+      "ret_1d": 0.55,
+      "ret_5d": -4.09,
+      "ret_20d": -7.79,
+      "ret_50d": -11.01,
+      "volume": 2470600,
+      "vol_ratio": 0.45,
+      "turnover_m": 71.9,
+      "sma20": 31.909,
+      "sma50": 30.904,
+      "sma200": 34.28,
       "deduct_50": 32.7,
-      "atr20": 1.707,
+      "atr20": 1.729,
       "above_sma50": false,
       "high_52w": 49.9,
-      "dist_52w_pct": 41.0,
+      "dist_52w_pct": 41.68,
       "vcp_ratio": 0.54,
       "vol_dry_up": true,
       "stage2": false,
@@ -3920,8 +3937,8 @@
         },
         {
           "trader": "O'Neil",
-          "status": "中性觀察",
-          "note": "等待接近新高區或放量突破再作決定"
+          "status": "賣出警示",
+          "note": "近20日回撤 -7.8% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -3946,7 +3963,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.8%，2倍ATR止損約 26.026"
+          "note": "ATR20 佔股價 5.9%，2倍ATR止損約 25.642"
         },
         {
           "trader": "Jones",
@@ -3969,9 +3986,9 @@
         "brandt_3d": 28.22,
         "raschke_10d_swing": 28.22,
         "darvas_20d_box": 28.22,
-        "oneil_7pct": 27.379,
-        "dennis_2atr": 26.026,
-        "minervini_5pct": 27.968
+        "oneil_7pct": 27.063,
+        "dennis_2atr": 25.642,
+        "minervini_5pct": 27.645
       },
       "klines": [
         {
@@ -5167,12 +5184,12 @@
         {
           "date": "2026-12-31",
           "open": 28.6,
-          "high": 29.46,
+          "high": 29.9,
           "low": 28.3,
-          "close": 29.44,
-          "volume": 1523800,
-          "sma20": 31.926,
-          "sma50": 30.91
+          "close": 29.1,
+          "volume": 2470600,
+          "sma20": 31.909,
+          "sma50": 30.904
         }
       ]
     },
@@ -5186,20 +5203,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 350.0,
-      "ret_1d": -0.79,
-      "ret_5d": -2.94,
-      "ret_20d": 1.45,
-      "ret_50d": -11.12,
-      "volume": 6601400,
-      "sma20": 347.36,
-      "sma50": 366.204,
-      "sma200": 435.875,
+      "close": 348.0,
+      "ret_1d": -1.36,
+      "ret_5d": -3.49,
+      "ret_20d": 0.87,
+      "ret_50d": -11.63,
+      "volume": 7583835,
+      "vol_ratio": 0.31,
+      "turnover_m": 2639.2,
+      "sma20": 347.26,
+      "sma50": 366.164,
+      "sma200": 435.865,
       "deduct_50": 393.8,
       "atr20": 9.6,
       "above_sma50": false,
       "high_52w": 639.0,
-      "dist_52w_pct": 45.23,
+      "dist_52w_pct": 45.54,
       "vcp_ratio": 0.31,
       "vol_dry_up": true,
       "stage2": false,
@@ -5239,7 +5258,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.7%，2倍ATR止損約 330.800"
+          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 328.800"
         },
         {
           "trader": "Jones",
@@ -5262,9 +5281,9 @@
         "brandt_3d": 345.8,
         "raschke_10d_swing": 337.6,
         "darvas_20d_box": 334.2,
-        "oneil_7pct": 325.5,
-        "dennis_2atr": 330.8,
-        "minervini_5pct": 332.5
+        "oneil_7pct": 323.64,
+        "dennis_2atr": 328.8,
+        "minervini_5pct": 330.6
       },
       "klines": [
         {
@@ -6462,10 +6481,10 @@
           "open": 350.0,
           "high": 354.4,
           "low": 346.4,
-          "close": 350.0,
-          "volume": 6601400,
-          "sma20": 347.36,
-          "sma50": 366.204
+          "close": 348.0,
+          "volume": 7583835,
+          "sma20": 347.26,
+          "sma50": 366.164
         }
       ]
     },
@@ -6480,20 +6499,22 @@
       "sector": "機械人本體",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 69.3,
-      "ret_1d": 1.09,
-      "ret_5d": -5.52,
-      "ret_20d": 7.44,
-      "ret_50d": 2.9,
-      "volume": 3840730,
-      "sma20": 69.205,
-      "sma50": 67.054,
-      "sma200": 86.748,
+      "close": 68.55,
+      "ret_1d": 0.0,
+      "ret_5d": -6.54,
+      "ret_20d": 6.28,
+      "ret_50d": 1.78,
+      "volume": 4811336,
+      "vol_ratio": 0.46,
+      "turnover_m": 329.8,
+      "sma20": 69.168,
+      "sma50": 67.039,
+      "sma200": 86.744,
       "deduct_50": 67.35,
       "atr20": 4.563,
       "above_sma50": true,
       "high_52w": 156.4,
-      "dist_52w_pct": 55.69,
+      "dist_52w_pct": 56.17,
       "vcp_ratio": 0.4,
       "vol_dry_up": true,
       "stage2": false,
@@ -6517,13 +6538,13 @@
         },
         {
           "trader": "Brandt",
-          "status": "持有防守",
-          "note": "守住3日低點 67.700，可續抱並隨低點上移追蹤"
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 67.700，注意短線轉弱"
         },
         {
           "trader": "Raschke",
-          "status": "持有/低吸",
-          "note": "波段結構完整，回調不破10日低點 67.700 仍偏多"
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 67.700 代表波段轉弱"
         },
         {
           "trader": "Darvas",
@@ -6533,7 +6554,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.6%，2倍ATR止損約 60.175"
+          "note": "ATR20 佔股價 6.7%，2倍ATR止損約 59.425"
         },
         {
           "trader": "Jones",
@@ -6543,7 +6564,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (67.054) 之上"
+          "note": "守於關鍵技術位 SMA50 (67.039) 之上"
         },
         {
           "trader": "Livermore",
@@ -6556,9 +6577,9 @@
         "brandt_3d": 67.7,
         "raschke_10d_swing": 67.7,
         "darvas_20d_box": 58.45,
-        "oneil_7pct": 64.449,
-        "dennis_2atr": 60.175,
-        "minervini_5pct": 65.835
+        "oneil_7pct": 63.752,
+        "dennis_2atr": 59.425,
+        "minervini_5pct": 65.123
       },
       "klines": [
         {
@@ -7756,10 +7777,10 @@
           "open": 68.1,
           "high": 69.9,
           "low": 67.7,
-          "close": 69.3,
-          "volume": 3840730,
-          "sma20": 69.205,
-          "sma50": 67.054
+          "close": 68.55,
+          "volume": 4811336,
+          "sma20": 69.168,
+          "sma50": 67.039
         }
       ]
     },
@@ -7773,20 +7794,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 35.78,
-      "ret_1d": 3.71,
-      "ret_5d": -8.26,
-      "ret_20d": 3.47,
-      "ret_50d": -3.92,
-      "volume": 1102000,
-      "sma20": 36.969,
-      "sma50": 35.789,
-      "sma200": 39.665,
+      "close": 35.56,
+      "ret_1d": 3.07,
+      "ret_5d": -8.82,
+      "ret_20d": 2.83,
+      "ret_50d": -4.51,
+      "volume": 1340000,
+      "vol_ratio": 0.87,
+      "turnover_m": 47.7,
+      "sma20": 36.958,
+      "sma50": 35.784,
+      "sma200": 39.664,
       "deduct_50": 37.24,
       "atr20": 2.021,
       "above_sma50": false,
       "high_52w": 66.5,
-      "dist_52w_pct": 46.2,
+      "dist_52w_pct": 46.53,
       "vcp_ratio": 0.79,
       "vol_dry_up": true,
       "stage2": false,
@@ -7826,7 +7849,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.6%，2倍ATR止損約 31.738"
+          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 31.518"
         },
         {
           "trader": "Jones",
@@ -7849,9 +7872,9 @@
         "brandt_3d": 33.02,
         "raschke_10d_swing": 33.02,
         "darvas_20d_box": 33.02,
-        "oneil_7pct": 33.275,
-        "dennis_2atr": 31.738,
-        "minervini_5pct": 33.991
+        "oneil_7pct": 33.071,
+        "dennis_2atr": 31.518,
+        "minervini_5pct": 33.782
       },
       "klines": [
         {
@@ -9049,10 +9072,10 @@
           "open": 34.5,
           "high": 36.96,
           "low": 34.5,
-          "close": 35.78,
-          "volume": 1102000,
-          "sma20": 36.969,
-          "sma50": 35.789
+          "close": 35.56,
+          "volume": 1340000,
+          "sma20": 36.958,
+          "sma50": 35.784
         }
       ]
     },
@@ -9066,20 +9089,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 22.9,
-      "ret_1d": 1.06,
-      "ret_5d": 2.05,
-      "ret_20d": -0.26,
-      "ret_50d": -6.68,
-      "volume": 148245454,
-      "sma20": 22.531,
-      "sma50": 23.149,
+      "close": 22.86,
+      "ret_1d": 0.88,
+      "ret_5d": 1.87,
+      "ret_20d": -0.44,
+      "ret_50d": -6.85,
+      "volume": 195300554,
+      "vol_ratio": 0.33,
+      "turnover_m": 4464.6,
+      "sma20": 22.529,
+      "sma50": 23.148,
       "sma200": 24.925,
       "deduct_50": 24.54,
       "atr20": 0.306,
       "above_sma50": false,
       "high_52w": 28.32,
-      "dist_52w_pct": 19.14,
+      "dist_52w_pct": 19.28,
       "vcp_ratio": 0.38,
       "vol_dry_up": true,
       "stage2": false,
@@ -9119,7 +9144,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 1.3%，2倍ATR止損約 22.288"
+          "note": "ATR20 佔股價 1.3%，2倍ATR止損約 22.248"
         },
         {
           "trader": "Jones",
@@ -9142,9 +9167,9 @@
         "brandt_3d": 22.5,
         "raschke_10d_swing": 21.88,
         "darvas_20d_box": 21.88,
-        "oneil_7pct": 21.297,
-        "dennis_2atr": 22.288,
-        "minervini_5pct": 21.755
+        "oneil_7pct": 21.26,
+        "dennis_2atr": 22.248,
+        "minervini_5pct": 21.717
       },
       "klines": [
         {
@@ -10342,10 +10367,10 @@
           "open": 22.7,
           "high": 22.9,
           "low": 22.7,
-          "close": 22.9,
-          "volume": 148245454,
-          "sma20": 22.531,
-          "sma50": 23.149
+          "close": 22.86,
+          "volume": 195300554,
+          "sma20": 22.529,
+          "sma50": 23.148
         }
       ]
     },
@@ -10359,20 +10384,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 3.458,
-      "ret_1d": 0.46,
-      "ret_5d": -0.86,
-      "ret_20d": -1.59,
-      "ret_50d": -13.07,
-      "volume": 977554168,
-      "sma20": 3.478,
-      "sma50": 3.617,
+      "close": 3.436,
+      "ret_1d": -0.17,
+      "ret_5d": -1.49,
+      "ret_20d": -2.22,
+      "ret_50d": -13.62,
+      "volume": 1170320217,
+      "vol_ratio": 0.42,
+      "turnover_m": 4021.2,
+      "sma20": 3.477,
+      "sma50": 3.616,
       "sma200": 4.351,
       "deduct_50": 3.978,
       "atr20": 0.085,
       "above_sma50": false,
       "high_52w": 5.88,
-      "dist_52w_pct": 41.19,
+      "dist_52w_pct": 41.56,
       "vcp_ratio": 0.2,
       "vol_dry_up": true,
       "stage2": false,
@@ -10412,7 +10439,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.5%，2倍ATR止損約 3.287"
+          "note": "ATR20 佔股價 2.5%，2倍ATR止損約 3.265"
         },
         {
           "trader": "Jones",
@@ -10435,9 +10462,9 @@
         "brandt_3d": 3.41,
         "raschke_10d_swing": 3.41,
         "darvas_20d_box": 3.364,
-        "oneil_7pct": 3.216,
-        "dennis_2atr": 3.287,
-        "minervini_5pct": 3.285
+        "oneil_7pct": 3.195,
+        "dennis_2atr": 3.265,
+        "minervini_5pct": 3.264
       },
       "klines": [
         {
@@ -11635,10 +11662,10 @@
           "open": 3.42,
           "high": 3.46,
           "low": 3.412,
-          "close": 3.458,
-          "volume": 977554168,
-          "sma20": 3.478,
-          "sma50": 3.617
+          "close": 3.436,
+          "volume": 1170320217,
+          "sma20": 3.477,
+          "sma50": 3.616
         }
       ]
     },
@@ -11657,7 +11684,9 @@
       "ret_5d": 3.91,
       "ret_20d": 2.58,
       "ret_50d": 0.0,
-      "volume": 991000,
+      "volume": 1180000,
+      "vol_ratio": 0.21,
+      "turnover_m": 1.4,
       "sma20": 1.152,
       "sma50": 1.165,
       "sma200": 1.257,
@@ -12929,7 +12958,7 @@
           "high": 1.2,
           "low": 1.185,
           "close": 1.195,
-          "volume": 991000,
+          "volume": 1180000,
           "sma20": 1.152,
           "sma50": 1.165
         }
@@ -12945,20 +12974,22 @@
       "sector": null,
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 5.595,
-      "ret_1d": 0.09,
-      "ret_5d": 7.8,
-      "ret_20d": 8.85,
-      "ret_50d": 14.42,
-      "volume": 6070436,
-      "sma20": 5.13,
+      "close": 5.615,
+      "ret_1d": 0.45,
+      "ret_5d": 8.19,
+      "ret_20d": 9.24,
+      "ret_50d": 14.83,
+      "volume": 7532436,
+      "vol_ratio": 0.23,
+      "turnover_m": 42.3,
+      "sma20": 5.131,
       "sma50": 5.108,
       "sma200": 5.337,
       "deduct_50": 4.89,
       "atr20": 0.12,
       "above_sma50": true,
       "high_52w": 7.63,
-      "dist_52w_pct": 26.67,
+      "dist_52w_pct": 26.41,
       "vcp_ratio": 0.87,
       "vol_dry_up": true,
       "stage2": false,
@@ -12998,7 +13029,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 5.355"
+          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 5.374"
         },
         {
           "trader": "Jones",
@@ -13021,9 +13052,9 @@
         "brandt_3d": 5.365,
         "raschke_10d_swing": 4.905,
         "darvas_20d_box": 4.905,
-        "oneil_7pct": 5.203,
-        "dennis_2atr": 5.355,
-        "minervini_5pct": 5.315
+        "oneil_7pct": 5.222,
+        "dennis_2atr": 5.374,
+        "minervini_5pct": 5.334
       },
       "klines": [
         {
@@ -14219,11 +14250,11 @@
         {
           "date": "2026-12-31",
           "open": 5.59,
-          "high": 5.605,
+          "high": 5.615,
           "low": 5.53,
-          "close": 5.595,
-          "volume": 6070436,
-          "sma20": 5.13,
+          "close": 5.615,
+          "volume": 7532436,
+          "sma20": 5.131,
           "sma50": 5.108
         }
       ]
@@ -14239,20 +14270,22 @@
       "sector": "工業自動化",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 41.7,
-      "ret_1d": 1.07,
-      "ret_5d": 4.15,
-      "ret_20d": 16.35,
-      "ret_50d": 6.76,
-      "volume": 518000,
-      "sma20": 37.665,
-      "sma50": 36.19,
-      "sma200": 47.768,
+      "close": 41.24,
+      "ret_1d": -0.05,
+      "ret_5d": 3.0,
+      "ret_20d": 15.07,
+      "ret_50d": 5.58,
+      "volume": 631500,
+      "vol_ratio": 0.4,
+      "turnover_m": 26.0,
+      "sma20": 37.642,
+      "sma50": 36.18,
+      "sma200": 47.765,
       "deduct_50": 39.06,
-      "atr20": 1.784,
+      "atr20": 1.786,
       "above_sma50": true,
       "high_52w": 74.15,
-      "dist_52w_pct": 43.76,
+      "dist_52w_pct": 44.38,
       "vcp_ratio": 0.27,
       "vol_dry_up": true,
       "stage2": false,
@@ -14292,7 +14325,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 38.132"
+          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 37.668"
         },
         {
           "trader": "Jones",
@@ -14302,7 +14335,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (36.190) 之上"
+          "note": "守於關鍵技術位 SMA50 (36.180) 之上"
         },
         {
           "trader": "Livermore",
@@ -14315,9 +14348,9 @@
         "brandt_3d": 40.66,
         "raschke_10d_swing": 36.28,
         "darvas_20d_box": 33.4,
-        "oneil_7pct": 38.781,
-        "dennis_2atr": 38.132,
-        "minervini_5pct": 39.615
+        "oneil_7pct": 38.353,
+        "dennis_2atr": 37.668,
+        "minervini_5pct": 39.178
       },
       "klines": [
         {
@@ -15513,12 +15546,12 @@
         {
           "date": "2026-12-31",
           "open": 41.26,
-          "high": 41.7,
+          "high": 41.74,
           "low": 40.66,
-          "close": 41.7,
-          "volume": 518000,
-          "sma20": 37.665,
-          "sma50": 36.19
+          "close": 41.24,
+          "volume": 631500,
+          "sma20": 37.642,
+          "sma50": 36.18
         }
       ]
     },
@@ -15532,20 +15565,22 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 30.44,
-      "ret_1d": 6.66,
-      "ret_5d": 0.59,
-      "ret_20d": 55.07,
-      "ret_50d": 4.18,
-      "volume": 125400,
-      "sma20": 25.869,
-      "sma50": 25.515,
+      "close": 29.64,
+      "ret_1d": 3.85,
+      "ret_5d": -2.05,
+      "ret_20d": 50.99,
+      "ret_50d": 1.44,
+      "volume": 158800,
+      "vol_ratio": 0.74,
+      "turnover_m": 4.7,
+      "sma20": 25.829,
+      "sma50": 25.499,
       "sma200": null,
       "deduct_50": 29.22,
-      "atr20": 3.342,
+      "atr20": 3.348,
       "above_sma50": true,
       "high_52w": 119.6,
-      "dist_52w_pct": 74.55,
+      "dist_52w_pct": 75.22,
       "vcp_ratio": 0.29,
       "vol_dry_up": false,
       "stage2": false,
@@ -15564,8 +15599,8 @@
         },
         {
           "trader": "Kullamägi",
-          "status": "持有/短炒",
-          "note": "企穩20日線且短線動能向上，以當日低點 28.320 作防守"
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 28.320 應快速止損"
         },
         {
           "trader": "Brandt",
@@ -15585,7 +15620,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 11.0%，2倍ATR止損約 23.756"
+          "note": "ATR20 佔股價 11.3%，2倍ATR止損約 22.944"
         },
         {
           "trader": "Jones",
@@ -15595,7 +15630,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (25.515) 之上"
+          "note": "守於關鍵技術位 SMA50 (25.499) 之上"
         },
         {
           "trader": "Livermore",
@@ -15608,9 +15643,9 @@
         "brandt_3d": 28.32,
         "raschke_10d_swing": 25.34,
         "darvas_20d_box": 19.03,
-        "oneil_7pct": 28.309,
-        "dennis_2atr": 23.756,
-        "minervini_5pct": 28.918
+        "oneil_7pct": 27.565,
+        "dennis_2atr": 22.944,
+        "minervini_5pct": 28.158
       },
       "klines": [
         {
@@ -16806,12 +16841,12 @@
         {
           "date": "2026-12-31",
           "open": 28.54,
-          "high": 31.06,
+          "high": 31.18,
           "low": 28.32,
-          "close": 30.44,
-          "volume": 125400,
-          "sma20": 25.869,
-          "sma50": 25.515
+          "close": 29.64,
+          "volume": 158800,
+          "sma20": 25.829,
+          "sma50": 25.499
         }
       ]
     },
@@ -16825,20 +16860,22 @@
       "sector": "機械人本體",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 5.96,
-      "ret_1d": 3.74,
-      "ret_5d": -0.75,
-      "ret_20d": 0.17,
-      "ret_50d": -7.95,
-      "volume": 2618000,
-      "sma20": 5.947,
-      "sma50": 6.063,
+      "close": 5.915,
+      "ret_1d": 2.96,
+      "ret_5d": -1.5,
+      "ret_20d": -0.59,
+      "ret_50d": -8.65,
+      "volume": 3351400,
+      "vol_ratio": 0.62,
+      "turnover_m": 19.8,
+      "sma20": 5.944,
+      "sma50": 6.062,
       "sma200": 11.082,
       "deduct_50": 6.475,
-      "atr20": 0.363,
+      "atr20": 0.364,
       "above_sma50": false,
       "high_52w": 33.5,
-      "dist_52w_pct": 82.21,
+      "dist_52w_pct": 82.34,
       "vcp_ratio": 0.34,
       "vol_dry_up": false,
       "stage2": false,
@@ -16862,13 +16899,13 @@
         },
         {
           "trader": "Brandt",
-          "status": "持有防守",
-          "note": "守住3日低點 5.675，可續抱並隨低點上移追蹤"
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 5.675，注意短線轉弱"
         },
         {
           "trader": "Raschke",
-          "status": "持有/低吸",
-          "note": "波段結構完整，回調不破10日低點 5.675 仍偏多"
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 5.675 代表波段轉弱"
         },
         {
           "trader": "Darvas",
@@ -16878,7 +16915,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.1%，2倍ATR止損約 5.234"
+          "note": "ATR20 佔股價 6.2%，2倍ATR止損約 5.187"
         },
         {
           "trader": "Jones",
@@ -16901,9 +16938,9 @@
         "brandt_3d": 5.675,
         "raschke_10d_swing": 5.675,
         "darvas_20d_box": 5.5,
-        "oneil_7pct": 5.543,
-        "dennis_2atr": 5.234,
-        "minervini_5pct": 5.662
+        "oneil_7pct": 5.501,
+        "dennis_2atr": 5.187,
+        "minervini_5pct": 5.619
       },
       "klines": [
         {
@@ -18099,12 +18136,12 @@
         {
           "date": "2026-12-31",
           "open": 5.745,
-          "high": 6.0,
+          "high": 6.02,
           "low": 5.675,
-          "close": 5.96,
-          "volume": 2618000,
-          "sma20": 5.947,
-          "sma50": 6.063
+          "close": 5.915,
+          "volume": 3351400,
+          "sma20": 5.944,
+          "sma50": 6.062
         }
       ]
     },
@@ -18118,20 +18155,22 @@
       "sector": "機械人本體",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 16.46,
-      "ret_1d": 2.17,
-      "ret_5d": -5.24,
-      "ret_20d": -1.32,
-      "ret_50d": -3.8,
-      "volume": 497400,
-      "sma20": 17.157,
-      "sma50": 16.846,
+      "close": 16.33,
+      "ret_1d": 1.37,
+      "ret_5d": -5.99,
+      "ret_20d": -2.1,
+      "ret_50d": -4.56,
+      "volume": 592500,
+      "vol_ratio": 0.14,
+      "turnover_m": 9.7,
+      "sma20": 17.151,
+      "sma50": 16.843,
       "sma200": 24.786,
       "deduct_50": 17.11,
-      "atr20": 1.096,
+      "atr20": 1.1,
       "above_sma50": false,
       "high_52w": 50.0,
-      "dist_52w_pct": 67.08,
+      "dist_52w_pct": 67.34,
       "vcp_ratio": 0.36,
       "vol_dry_up": true,
       "stage2": false,
@@ -18171,7 +18210,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.7%，2倍ATR止損約 14.268"
+          "note": "ATR20 佔股價 6.7%，2倍ATR止損約 14.131"
         },
         {
           "trader": "Jones",
@@ -18194,9 +18233,9 @@
         "brandt_3d": 16.04,
         "raschke_10d_swing": 16.04,
         "darvas_20d_box": 15.2,
-        "oneil_7pct": 15.308,
-        "dennis_2atr": 14.268,
-        "minervini_5pct": 15.637
+        "oneil_7pct": 15.187,
+        "dennis_2atr": 14.131,
+        "minervini_5pct": 15.513
       },
       "klines": [
         {
@@ -19392,12 +19431,12 @@
         {
           "date": "2026-12-31",
           "open": 16.2,
-          "high": 16.52,
+          "high": 16.59,
           "low": 16.04,
-          "close": 16.46,
-          "volume": 497400,
-          "sma20": 17.157,
-          "sma50": 16.846
+          "close": 16.33,
+          "volume": 592500,
+          "sma20": 17.151,
+          "sma50": 16.843
         }
       ]
     },
@@ -19411,20 +19450,22 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 13.88,
-      "ret_1d": 1.54,
-      "ret_5d": 3.04,
-      "ret_20d": 9.55,
-      "ret_50d": 2.59,
-      "volume": 537500,
-      "sma20": 12.971,
-      "sma50": 12.962,
+      "close": 13.8,
+      "ret_1d": 0.95,
+      "ret_5d": 2.45,
+      "ret_20d": 8.92,
+      "ret_50d": 2.0,
+      "volume": 601750,
+      "vol_ratio": 0.2,
+      "turnover_m": 8.3,
+      "sma20": 12.967,
+      "sma50": 12.96,
       "sma200": 19.288,
       "deduct_50": 13.53,
       "atr20": 0.613,
       "above_sma50": true,
       "high_52w": 32.24,
-      "dist_52w_pct": 56.95,
+      "dist_52w_pct": 57.2,
       "vcp_ratio": 0.22,
       "vol_dry_up": true,
       "stage2": false,
@@ -19464,7 +19505,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 12.653"
+          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 12.573"
         },
         {
           "trader": "Jones",
@@ -19474,7 +19515,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (12.962) 之上"
+          "note": "守於關鍵技術位 SMA50 (12.960) 之上"
         },
         {
           "trader": "Livermore",
@@ -19487,9 +19528,9 @@
         "brandt_3d": 13.43,
         "raschke_10d_swing": 12.61,
         "darvas_20d_box": 11.81,
-        "oneil_7pct": 12.908,
-        "dennis_2atr": 12.653,
-        "minervini_5pct": 13.186
+        "oneil_7pct": 12.834,
+        "dennis_2atr": 12.573,
+        "minervini_5pct": 13.11
       },
       "klines": [
         {
@@ -20687,10 +20728,10 @@
           "open": 13.61,
           "high": 13.94,
           "low": 13.55,
-          "close": 13.88,
-          "volume": 537500,
-          "sma20": 12.971,
-          "sma50": 12.962
+          "close": 13.8,
+          "volume": 601750,
+          "sma20": 12.967,
+          "sma50": 12.96
         }
       ]
     },
@@ -20704,20 +20745,22 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 22.64,
-      "ret_1d": 1.52,
-      "ret_5d": 2.63,
-      "ret_20d": 9.06,
-      "ret_50d": 0.62,
-      "volume": 1787100,
-      "sma20": 21.544,
-      "sma50": 21.606,
-      "sma200": 26.456,
+      "close": 22.46,
+      "ret_1d": 0.72,
+      "ret_5d": 1.81,
+      "ret_20d": 8.19,
+      "ret_50d": -0.18,
+      "volume": 2227000,
+      "vol_ratio": 0.3,
+      "turnover_m": 50.0,
+      "sma20": 21.535,
+      "sma50": 21.602,
+      "sma200": 26.455,
       "deduct_50": 22.5,
       "atr20": 0.988,
       "above_sma50": true,
       "high_52w": 41.36,
-      "dist_52w_pct": 45.26,
+      "dist_52w_pct": 45.7,
       "vcp_ratio": 0.27,
       "vol_dry_up": true,
       "stage2": false,
@@ -20757,7 +20800,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 20.665"
+          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 20.485"
         },
         {
           "trader": "Jones",
@@ -20767,7 +20810,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (21.606) 之上"
+          "note": "守於關鍵技術位 SMA50 (21.602) 之上"
         },
         {
           "trader": "Livermore",
@@ -20780,9 +20823,9 @@
         "brandt_3d": 22.0,
         "raschke_10d_swing": 21.88,
         "darvas_20d_box": 19.4,
-        "oneil_7pct": 21.055,
-        "dennis_2atr": 20.665,
-        "minervini_5pct": 21.508
+        "oneil_7pct": 20.888,
+        "dennis_2atr": 20.485,
+        "minervini_5pct": 21.337
       },
       "klines": [
         {
@@ -21980,10 +22023,10 @@
           "open": 22.3,
           "high": 22.76,
           "low": 22.14,
-          "close": 22.64,
-          "volume": 1787100,
-          "sma20": 21.544,
-          "sma50": 21.606
+          "close": 22.46,
+          "volume": 2227000,
+          "sma20": 21.535,
+          "sma50": 21.602
         }
       ]
     },
@@ -21997,20 +22040,22 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 36.3,
-      "ret_1d": 3.66,
-      "ret_5d": -0.82,
-      "ret_20d": 18.32,
-      "ret_50d": 28.81,
-      "volume": 1999300,
-      "sma20": 33.562,
-      "sma50": 31.82,
-      "sma200": 47.789,
+      "close": 35.7,
+      "ret_1d": 1.94,
+      "ret_5d": -2.46,
+      "ret_20d": 16.36,
+      "ret_50d": 26.69,
+      "volume": 2284900,
+      "vol_ratio": 0.53,
+      "turnover_m": 81.6,
+      "sma20": 33.532,
+      "sma50": 31.808,
+      "sma200": 47.786,
       "deduct_50": 28.18,
       "atr20": 3.582,
       "above_sma50": true,
       "high_52w": 94.8,
-      "dist_52w_pct": 61.71,
+      "dist_52w_pct": 62.34,
       "vcp_ratio": 0.42,
       "vol_dry_up": true,
       "stage2": false,
@@ -22050,7 +22095,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 9.9%，2倍ATR止損約 29.136"
+          "note": "ATR20 佔股價 10.0%，2倍ATR止損約 28.536"
         },
         {
           "trader": "Jones",
@@ -22060,7 +22105,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (31.820) 之上"
+          "note": "守於關鍵技術位 SMA50 (31.808) 之上"
         },
         {
           "trader": "Livermore",
@@ -22073,9 +22118,9 @@
         "brandt_3d": 34.6,
         "raschke_10d_swing": 34.6,
         "darvas_20d_box": 26.9,
-        "oneil_7pct": 33.759,
-        "dennis_2atr": 29.136,
-        "minervini_5pct": 34.485
+        "oneil_7pct": 33.201,
+        "dennis_2atr": 28.536,
+        "minervini_5pct": 33.915
       },
       "klines": [
         {
@@ -23273,10 +23318,10 @@
           "open": 35.1,
           "high": 36.9,
           "low": 34.64,
-          "close": 36.3,
-          "volume": 1999300,
-          "sma20": 33.562,
-          "sma50": 31.82
+          "close": 35.7,
+          "volume": 2284900,
+          "sma20": 33.532,
+          "sma50": 31.808
         }
       ]
     },
@@ -23295,7 +23340,9 @@
       "ret_5d": 10.81,
       "ret_20d": -0.61,
       "ret_50d": -25.45,
-      "volume": 112500,
+      "volume": 117500,
+      "vol_ratio": 0.1,
+      "turnover_m": 0.1,
       "sma20": 0.797,
       "sma50": 0.85,
       "sma200": 1.684,
@@ -24567,7 +24614,7 @@
           "high": 0.87,
           "low": 0.815,
           "close": 0.82,
-          "volume": 112500,
+          "volume": 117500,
           "sma20": 0.797,
           "sma50": 0.85
         }
@@ -24583,20 +24630,22 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 4.48,
-      "ret_1d": 1.82,
-      "ret_5d": 1.36,
-      "ret_20d": -10.4,
-      "ret_50d": -27.1,
-      "volume": 153000,
-      "sma20": 4.674,
-      "sma50": 4.992,
+      "close": 4.495,
+      "ret_1d": 2.16,
+      "ret_5d": 1.7,
+      "ret_20d": -10.1,
+      "ret_50d": -26.85,
+      "volume": 242000,
+      "vol_ratio": 0.08,
+      "turnover_m": 1.1,
+      "sma20": 4.675,
+      "sma50": 4.993,
       "sma200": 7.603,
       "deduct_50": 6.145,
-      "atr20": 0.239,
+      "atr20": 0.24,
       "above_sma50": false,
       "high_52w": 11.8,
-      "dist_52w_pct": 62.03,
+      "dist_52w_pct": 61.91,
       "vcp_ratio": 0.16,
       "vol_dry_up": true,
       "stage2": false,
@@ -24611,7 +24660,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -10.4% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -10.1% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -24636,7 +24685,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.3%，2倍ATR止損約 4.003"
+          "note": "ATR20 佔股價 5.3%，2倍ATR止損約 4.014"
         },
         {
           "trader": "Jones",
@@ -24659,9 +24708,9 @@
         "brandt_3d": 4.345,
         "raschke_10d_swing": 4.305,
         "darvas_20d_box": 4.305,
-        "oneil_7pct": 4.166,
-        "dennis_2atr": 4.003,
-        "minervini_5pct": 4.256
+        "oneil_7pct": 4.18,
+        "dennis_2atr": 4.014,
+        "minervini_5pct": 4.27
       },
       "klines": [
         {
@@ -25857,12 +25906,12 @@
         {
           "date": "2026-12-31",
           "open": 4.5,
-          "high": 4.51,
+          "high": 4.545,
           "low": 4.345,
-          "close": 4.48,
-          "volume": 153000,
-          "sma20": 4.674,
-          "sma50": 4.992
+          "close": 4.495,
+          "volume": 242000,
+          "sma20": 4.675,
+          "sma50": 4.993
         }
       ]
     },
@@ -25876,20 +25925,22 @@
       "sector": "感測器與視覺",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 17.39,
-      "ret_1d": 7.02,
-      "ret_5d": 1.22,
-      "ret_20d": 32.14,
-      "ret_50d": 30.16,
-      "volume": 8340220,
-      "sma20": 14.843,
-      "sma50": 13.773,
+      "close": 17.22,
+      "ret_1d": 5.97,
+      "ret_5d": 0.23,
+      "ret_20d": 30.85,
+      "ret_50d": 28.89,
+      "volume": 9990360,
+      "vol_ratio": 0.58,
+      "turnover_m": 172.0,
+      "sma20": 14.835,
+      "sma50": 13.77,
       "sma200": 17.211,
       "deduct_50": 13.36,
       "atr20": 0.946,
       "above_sma50": true,
       "high_52w": 28.85,
-      "dist_52w_pct": 39.72,
+      "dist_52w_pct": 40.31,
       "vcp_ratio": 0.64,
       "vol_dry_up": true,
       "stage2": false,
@@ -25929,7 +25980,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.4%，2倍ATR止損約 15.497"
+          "note": "ATR20 佔股價 5.5%，2倍ATR止損約 15.327"
         },
         {
           "trader": "Jones",
@@ -25939,7 +25990,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (13.773) 之上"
+          "note": "守於關鍵技術位 SMA50 (13.770) 之上"
         },
         {
           "trader": "Livermore",
@@ -25952,9 +26003,9 @@
         "brandt_3d": 15.95,
         "raschke_10d_swing": 14.06,
         "darvas_20d_box": 11.82,
-        "oneil_7pct": 16.173,
-        "dennis_2atr": 15.497,
-        "minervini_5pct": 16.52
+        "oneil_7pct": 16.015,
+        "dennis_2atr": 15.327,
+        "minervini_5pct": 16.359
       },
       "klines": [
         {
@@ -27152,10 +27203,10 @@
           "open": 16.25,
           "high": 17.91,
           "low": 16.23,
-          "close": 17.39,
-          "volume": 8340220,
-          "sma20": 14.843,
-          "sma50": 13.773
+          "close": 17.22,
+          "volume": 9990360,
+          "sma20": 14.835,
+          "sma50": 13.77
         }
       ]
     },
@@ -27169,20 +27220,22 @@
       "sector": "跨界生態與巨頭",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 19.55,
-      "ret_1d": 0.41,
-      "ret_5d": 7.89,
-      "ret_20d": 3.93,
-      "ret_50d": -24.81,
-      "volume": 14327235,
-      "sma20": 18.544,
-      "sma50": 18.943,
-      "sma200": 21.621,
+      "close": 19.42,
+      "ret_1d": -0.26,
+      "ret_5d": 7.17,
+      "ret_20d": 3.24,
+      "ret_50d": -25.31,
+      "volume": 16967235,
+      "vol_ratio": 0.15,
+      "turnover_m": 329.5,
+      "sma20": 18.538,
+      "sma50": 18.941,
+      "sma200": 21.62,
       "deduct_50": 26.0,
       "atr20": 0.927,
       "above_sma50": true,
       "high_52w": 37.88,
-      "dist_52w_pct": 48.39,
+      "dist_52w_pct": 48.73,
       "vcp_ratio": 0.08,
       "vol_dry_up": true,
       "stage2": false,
@@ -27222,7 +27275,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.7%，2倍ATR止損約 17.695"
+          "note": "ATR20 佔股價 4.8%，2倍ATR止損約 17.565"
         },
         {
           "trader": "Jones",
@@ -27232,7 +27285,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (18.943) 之上"
+          "note": "守於關鍵技術位 SMA50 (18.941) 之上"
         },
         {
           "trader": "Livermore",
@@ -27245,9 +27298,9 @@
         "brandt_3d": 18.85,
         "raschke_10d_swing": 17.97,
         "darvas_20d_box": 16.61,
-        "oneil_7pct": 18.181,
-        "dennis_2atr": 17.695,
-        "minervini_5pct": 18.572
+        "oneil_7pct": 18.061,
+        "dennis_2atr": 17.565,
+        "minervini_5pct": 18.449
       },
       "klines": [
         {
@@ -28445,10 +28498,10 @@
           "open": 19.47,
           "high": 19.64,
           "low": 19.24,
-          "close": 19.55,
-          "volume": 14327235,
-          "sma20": 18.544,
-          "sma50": 18.943
+          "close": 19.42,
+          "volume": 16967235,
+          "sma20": 18.538,
+          "sma50": 18.941
         }
       ]
     },
@@ -28462,20 +28515,22 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 2.965,
-      "ret_1d": 1.72,
-      "ret_5d": -6.61,
-      "ret_20d": -11.09,
-      "ret_50d": -4.05,
-      "volume": 8430500,
-      "sma20": 3.105,
-      "sma50": 3.138,
+      "close": 2.92,
+      "ret_1d": 0.17,
+      "ret_5d": -8.03,
+      "ret_20d": -12.44,
+      "ret_50d": -5.5,
+      "volume": 9681500,
+      "vol_ratio": 0.11,
+      "turnover_m": 28.3,
+      "sma20": 3.103,
+      "sma50": 3.137,
       "sma200": null,
       "deduct_50": 3.09,
       "atr20": 0.264,
       "above_sma50": false,
       "high_52w": 48.5,
-      "dist_52w_pct": 93.89,
+      "dist_52w_pct": 93.98,
       "vcp_ratio": 0.15,
       "vol_dry_up": true,
       "stage2": false,
@@ -28490,7 +28545,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -11.1% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -12.4% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -28515,7 +28570,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 8.9%，2倍ATR止損約 2.437"
+          "note": "ATR20 佔股價 9.0%，2倍ATR止損約 2.392"
         },
         {
           "trader": "Jones",
@@ -28538,9 +28593,9 @@
         "brandt_3d": 2.88,
         "raschke_10d_swing": 2.88,
         "darvas_20d_box": 2.76,
-        "oneil_7pct": 2.757,
-        "dennis_2atr": 2.437,
-        "minervini_5pct": 2.817
+        "oneil_7pct": 2.716,
+        "dennis_2atr": 2.392,
+        "minervini_5pct": 2.774
       },
       "klines": [
         {
@@ -29738,10 +29793,10 @@
           "open": 2.95,
           "high": 2.97,
           "low": 2.905,
-          "close": 2.965,
-          "volume": 8430500,
-          "sma20": 3.105,
-          "sma50": 3.138
+          "close": 2.92,
+          "volume": 9681500,
+          "sma20": 3.103,
+          "sma50": 3.137
         }
       ]
     },
@@ -29755,20 +29810,22 @@
       "sector": "感測器與視覺",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 35.82,
-      "ret_1d": 1.36,
-      "ret_5d": 1.99,
-      "ret_20d": 1.65,
-      "ret_50d": -1.16,
-      "volume": 733175,
-      "sma20": 34.702,
-      "sma50": 35.119,
-      "sma200": 38.863,
+      "close": 35.68,
+      "ret_1d": 0.96,
+      "ret_5d": 1.59,
+      "ret_20d": 1.25,
+      "ret_50d": -1.55,
+      "volume": 942180,
+      "vol_ratio": 0.17,
+      "turnover_m": 33.6,
+      "sma20": 34.695,
+      "sma50": 35.116,
+      "sma200": 38.862,
       "deduct_50": 36.24,
-      "atr20": 1.52,
+      "atr20": 1.522,
       "above_sma50": true,
       "high_52w": 50.35,
-      "dist_52w_pct": 28.86,
+      "dist_52w_pct": 29.14,
       "vcp_ratio": 0.43,
       "vol_dry_up": true,
       "stage2": false,
@@ -29808,7 +29865,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.2%，2倍ATR止損約 32.780"
+          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 32.636"
         },
         {
           "trader": "Jones",
@@ -29818,7 +29875,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (35.119) 之上"
+          "note": "守於關鍵技術位 SMA50 (35.116) 之上"
         },
         {
           "trader": "Livermore",
@@ -29831,9 +29888,9 @@
         "brandt_3d": 35.06,
         "raschke_10d_swing": 33.62,
         "darvas_20d_box": 32.2,
-        "oneil_7pct": 33.313,
-        "dennis_2atr": 32.78,
-        "minervini_5pct": 34.029
+        "oneil_7pct": 33.182,
+        "dennis_2atr": 32.636,
+        "minervini_5pct": 33.896
       },
       "klines": [
         {
@@ -31029,12 +31086,12 @@
         {
           "date": "2026-12-31",
           "open": 35.14,
-          "high": 35.94,
+          "high": 35.98,
           "low": 35.06,
-          "close": 35.82,
-          "volume": 733175,
-          "sma20": 34.702,
-          "sma50": 35.119
+          "close": 35.68,
+          "volume": 942180,
+          "sma20": 34.695,
+          "sma50": 35.116
         }
       ]
     },
@@ -31048,20 +31105,22 @@
       "sector": "機械人本體",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 13.91,
-      "ret_1d": 0.65,
-      "ret_5d": -54.51,
-      "ret_20d": -58.23,
-      "ret_50d": -67.61,
-      "volume": 7010100,
-      "sma20": 30.066,
-      "sma50": 38.243,
-      "sma200": 64.692,
+      "close": 13.62,
+      "ret_1d": -1.45,
+      "ret_5d": -55.46,
+      "ret_20d": -59.1,
+      "ret_50d": -68.28,
+      "volume": 7480200,
+      "vol_ratio": 4.05,
+      "turnover_m": 101.9,
+      "sma20": 30.052,
+      "sma50": 38.238,
+      "sma200": 64.69,
       "deduct_50": 42.94,
       "atr20": 3.344,
       "above_sma50": false,
       "high_52w": 201.6,
-      "dist_52w_pct": 93.1,
+      "dist_52w_pct": 93.24,
       "vcp_ratio": 1.94,
       "vol_dry_up": false,
       "stage2": false,
@@ -31076,7 +31135,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -58.2% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -59.1% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -31101,7 +31160,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 24.0%，2倍ATR止損約 7.221"
+          "note": "ATR20 佔股價 24.6%，2倍ATR止損約 6.931"
         },
         {
           "trader": "Jones",
@@ -31124,9 +31183,9 @@
         "brandt_3d": 13.0,
         "raschke_10d_swing": 13.0,
         "darvas_20d_box": 13.0,
-        "oneil_7pct": 12.936,
-        "dennis_2atr": 7.221,
-        "minervini_5pct": 13.214
+        "oneil_7pct": 12.667,
+        "dennis_2atr": 6.931,
+        "minervini_5pct": 12.939
       },
       "klines": [
         {
@@ -32324,10 +32383,10 @@
           "open": 14.0,
           "high": 14.82,
           "low": 13.0,
-          "close": 13.91,
-          "volume": 7010100,
-          "sma20": 30.066,
-          "sma50": 38.243
+          "close": 13.62,
+          "volume": 7480200,
+          "sma20": 30.052,
+          "sma50": 38.238
         }
       ]
     },
@@ -32341,22 +32400,24 @@
       "sector": "感測器與視覺",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 4.04,
-      "ret_1d": 4.8,
-      "ret_5d": 8.89,
-      "ret_20d": 5.35,
-      "ret_50d": -16.01,
-      "volume": 2730000,
-      "sma20": 3.638,
+      "close": 4.015,
+      "ret_1d": 4.15,
+      "ret_5d": 8.22,
+      "ret_20d": 4.69,
+      "ret_50d": -16.53,
+      "volume": 3462000,
+      "vol_ratio": 0.78,
+      "turnover_m": 13.9,
+      "sma20": 3.637,
       "sma50": 3.944,
       "sma200": 6.406,
       "deduct_50": 4.81,
-      "atr20": 0.168,
+      "atr20": 0.17,
       "above_sma50": true,
       "high_52w": 10.5,
-      "dist_52w_pct": 61.52,
-      "vcp_ratio": 0.42,
-      "vol_dry_up": true,
+      "dist_52w_pct": 61.76,
+      "vcp_ratio": 0.44,
+      "vol_dry_up": false,
       "stage2": false,
       "vcp_pass": false,
       "overall_signal": "觀望",
@@ -32394,12 +32455,12 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.2%，2倍ATR止損約 3.703"
+          "note": "ATR20 佔股價 4.2%，2倍ATR止損約 3.675"
         },
         {
           "trader": "Jones",
-          "status": "持有",
-          "note": "近20日有明確推動力，符合趨勢資金效率"
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
         },
         {
           "trader": "Kovner",
@@ -32417,9 +32478,9 @@
         "brandt_3d": 3.84,
         "raschke_10d_swing": 3.315,
         "darvas_20d_box": 3.315,
-        "oneil_7pct": 3.757,
-        "dennis_2atr": 3.703,
-        "minervini_5pct": 3.838
+        "oneil_7pct": 3.734,
+        "dennis_2atr": 3.675,
+        "minervini_5pct": 3.814
       },
       "klines": [
         {
@@ -33615,11 +33676,11 @@
         {
           "date": "2026-12-31",
           "open": 3.9,
-          "high": 4.04,
+          "high": 4.07,
           "low": 3.855,
-          "close": 4.04,
-          "volume": 2730000,
-          "sma20": 3.638,
+          "close": 4.015,
+          "volume": 3462000,
+          "sma20": 3.637,
           "sma50": 3.944
         }
       ]
@@ -33634,20 +33695,22 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 287.6,
-      "ret_1d": 0.0,
-      "ret_5d": -1.51,
-      "ret_20d": 82.37,
-      "ret_50d": 395.86,
-      "volume": 30100,
-      "sma20": 299.11,
-      "sma50": 175.478,
+      "close": 282.6,
+      "ret_1d": -1.74,
+      "ret_5d": -3.22,
+      "ret_20d": 79.2,
+      "ret_50d": 387.24,
+      "volume": 49400,
+      "vol_ratio": 0.08,
+      "turnover_m": 14.0,
+      "sma20": 298.86,
+      "sma50": 175.378,
       "sma200": null,
       "deduct_50": 58.0,
       "atr20": 36.605,
       "above_sma50": true,
       "high_52w": 413.2,
-      "dist_52w_pct": 30.4,
+      "dist_52w_pct": 31.61,
       "vcp_ratio": 0.1,
       "vol_dry_up": true,
       "stage2": false,
@@ -33687,7 +33750,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 12.7%，2倍ATR止損約 214.390"
+          "note": "ATR20 佔股價 13.0%，2倍ATR止損約 209.390"
         },
         {
           "trader": "Jones",
@@ -33697,7 +33760,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (175.478) 之上"
+          "note": "守於關鍵技術位 SMA50 (175.378) 之上"
         },
         {
           "trader": "Livermore",
@@ -33710,9 +33773,9 @@
         "brandt_3d": 263.4,
         "raschke_10d_swing": 263.4,
         "darvas_20d_box": 151.4,
-        "oneil_7pct": 267.468,
-        "dennis_2atr": 214.39,
-        "minervini_5pct": 273.22
+        "oneil_7pct": 262.818,
+        "dennis_2atr": 209.39,
+        "minervini_5pct": 268.47
       },
       "klines": [
         {
@@ -34910,10 +34973,10 @@
           "open": 293.0,
           "high": 293.0,
           "low": 278.4,
-          "close": 287.6,
-          "volume": 30100,
-          "sma20": 299.11,
-          "sma50": 175.478
+          "close": 282.6,
+          "volume": 49400,
+          "sma20": 298.86,
+          "sma50": 175.378
         }
       ]
     },
@@ -34927,12 +34990,14 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 5.085,
-      "ret_1d": 2.21,
-      "ret_5d": 2.52,
-      "ret_20d": 9.0,
-      "ret_50d": 19.37,
-      "volume": 788000,
+      "close": 5.08,
+      "ret_1d": 2.11,
+      "ret_5d": 2.42,
+      "ret_20d": 8.9,
+      "ret_50d": 19.25,
+      "volume": 923000,
+      "vol_ratio": 0.15,
+      "turnover_m": 4.7,
       "sma20": 4.777,
       "sma50": 4.554,
       "sma200": 4.718,
@@ -34940,7 +35005,7 @@
       "atr20": 0.189,
       "above_sma50": true,
       "high_52w": 8.25,
-      "dist_52w_pct": 38.36,
+      "dist_52w_pct": 38.42,
       "vcp_ratio": 0.5,
       "vol_dry_up": true,
       "stage2": false,
@@ -34980,7 +35045,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 4.708"
+          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 4.702"
         },
         {
           "trader": "Jones",
@@ -35003,9 +35068,9 @@
         "brandt_3d": 4.85,
         "raschke_10d_swing": 4.605,
         "darvas_20d_box": 4.375,
-        "oneil_7pct": 4.729,
-        "dennis_2atr": 4.708,
-        "minervini_5pct": 4.831
+        "oneil_7pct": 4.724,
+        "dennis_2atr": 4.702,
+        "minervini_5pct": 4.826
       },
       "klines": [
         {
@@ -36203,8 +36268,8 @@
           "open": 4.975,
           "high": 5.1,
           "low": 4.965,
-          "close": 5.085,
-          "volume": 788000,
+          "close": 5.08,
+          "volume": 923000,
           "sma20": 4.777,
           "sma50": 4.554
         }
@@ -36220,25 +36285,27 @@
       "sector": "感測器與視覺",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 20.42,
-      "ret_1d": 3.65,
-      "ret_5d": 2.3,
-      "ret_20d": -2.3,
-      "ret_50d": -7.27,
-      "volume": 480000,
-      "sma20": 20.32,
-      "sma50": 20.78,
+      "close": 20.3,
+      "ret_1d": 3.05,
+      "ret_5d": 1.7,
+      "ret_20d": -2.87,
+      "ret_50d": -7.81,
+      "volume": 574000,
+      "vol_ratio": 0.25,
+      "turnover_m": 11.7,
+      "sma20": 20.314,
+      "sma50": 20.778,
       "sma200": 24.099,
       "deduct_50": 22.02,
       "atr20": 0.876,
       "above_sma50": false,
       "high_52w": 33.88,
-      "dist_52w_pct": 39.73,
+      "dist_52w_pct": 40.08,
       "vcp_ratio": 0.31,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
-      "overall_signal": "觀望",
+      "overall_signal": "偏賣出",
       "trader_comments": [
         {
           "trader": "Minervini",
@@ -36252,18 +36319,18 @@
         },
         {
           "trader": "Kullamägi",
-          "status": "持有/短炒",
-          "note": "企穩20日線且短線動能向上，以當日低點 19.760 作防守"
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 19.760 應快速止損"
         },
         {
           "trader": "Brandt",
-          "status": "持有防守",
-          "note": "守住3日低點 19.480，可續抱並隨低點上移追蹤"
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 19.480，注意短線轉弱"
         },
         {
           "trader": "Raschke",
-          "status": "持有/低吸",
-          "note": "波段結構完整，回調不破10日低點 19.310 仍偏多"
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 19.310 代表波段轉弱"
         },
         {
           "trader": "Darvas",
@@ -36273,7 +36340,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 18.667"
+          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 18.547"
         },
         {
           "trader": "Jones",
@@ -36296,9 +36363,9 @@
         "brandt_3d": 19.48,
         "raschke_10d_swing": 19.31,
         "darvas_20d_box": 19.31,
-        "oneil_7pct": 18.991,
-        "dennis_2atr": 18.667,
-        "minervini_5pct": 19.399
+        "oneil_7pct": 18.879,
+        "dennis_2atr": 18.547,
+        "minervini_5pct": 19.285
       },
       "klines": [
         {
@@ -37496,10 +37563,10 @@
           "open": 20.4,
           "high": 20.54,
           "low": 19.76,
-          "close": 20.42,
-          "volume": 480000,
-          "sma20": 20.32,
-          "sma50": 20.78
+          "close": 20.3,
+          "volume": 574000,
+          "sma20": 20.314,
+          "sma50": 20.778
         }
       ]
     },
@@ -37513,20 +37580,22 @@
       "sector": "核心零部件",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 25.98,
-      "ret_1d": 3.92,
-      "ret_5d": 5.1,
-      "ret_20d": 17.13,
-      "ret_50d": 18.09,
-      "volume": 1576695,
-      "sma20": 23.669,
-      "sma50": 23.037,
-      "sma200": 28.474,
+      "close": 25.88,
+      "ret_1d": 3.52,
+      "ret_5d": 4.69,
+      "ret_20d": 16.68,
+      "ret_50d": 17.64,
+      "volume": 1744195,
+      "vol_ratio": 0.47,
+      "turnover_m": 45.1,
+      "sma20": 23.664,
+      "sma50": 23.035,
+      "sma200": 28.473,
       "deduct_50": 22.0,
       "atr20": 1.01,
       "above_sma50": true,
       "high_52w": 46.76,
-      "dist_52w_pct": 44.44,
+      "dist_52w_pct": 44.65,
       "vcp_ratio": 0.75,
       "vol_dry_up": true,
       "stage2": false,
@@ -37566,7 +37635,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.9%，2倍ATR止損約 23.960"
+          "note": "ATR20 佔股價 3.9%，2倍ATR止損約 23.860"
         },
         {
           "trader": "Jones",
@@ -37576,7 +37645,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (23.037) 之上"
+          "note": "守於關鍵技術位 SMA50 (23.035) 之上"
         },
         {
           "trader": "Livermore",
@@ -37589,9 +37658,9 @@
         "brandt_3d": 24.5,
         "raschke_10d_swing": 22.62,
         "darvas_20d_box": 21.34,
-        "oneil_7pct": 24.161,
-        "dennis_2atr": 23.96,
-        "minervini_5pct": 24.681
+        "oneil_7pct": 24.068,
+        "dennis_2atr": 23.86,
+        "minervini_5pct": 24.586
       },
       "klines": [
         {
@@ -38789,10 +38858,10 @@
           "open": 25.1,
           "high": 26.24,
           "low": 25.0,
-          "close": 25.98,
-          "volume": 1576695,
-          "sma20": 23.669,
-          "sma50": 23.037
+          "close": 25.88,
+          "volume": 1744195,
+          "sma20": 23.664,
+          "sma50": 23.035
         }
       ]
     },
@@ -38806,21 +38875,23 @@
       "sector": "感測器與視覺",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 69.6,
-      "ret_1d": 4.66,
-      "ret_5d": 6.75,
-      "ret_20d": 5.94,
-      "ret_50d": 12.99,
-      "volume": 3342722,
-      "sma20": 65.297,
-      "sma50": 64.286,
-      "sma200": 63.954,
+      "close": 69.1,
+      "ret_1d": 3.91,
+      "ret_5d": 5.98,
+      "ret_20d": 5.18,
+      "ret_50d": 12.18,
+      "volume": 4100522,
+      "vol_ratio": 0.56,
+      "turnover_m": 283.3,
+      "sma20": 65.272,
+      "sma50": 64.276,
+      "sma200": 63.952,
       "deduct_50": 61.6,
-      "atr20": 2.265,
+      "atr20": 2.277,
       "above_sma50": true,
       "high_52w": 87.6,
-      "dist_52w_pct": 20.55,
-      "vcp_ratio": 0.36,
+      "dist_52w_pct": 21.12,
+      "vcp_ratio": 0.37,
       "vol_dry_up": true,
       "stage2": true,
       "vcp_pass": false,
@@ -38859,7 +38930,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.3%，2倍ATR止損約 65.070"
+          "note": "ATR20 佔股價 3.3%，2倍ATR止損約 64.545"
         },
         {
           "trader": "Jones",
@@ -38869,7 +38940,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (64.286) 之上"
+          "note": "守於關鍵技術位 SMA50 (64.276) 之上"
         },
         {
           "trader": "Livermore",
@@ -38882,9 +38953,9 @@
         "brandt_3d": 65.55,
         "raschke_10d_swing": 64.5,
         "darvas_20d_box": 60.65,
-        "oneil_7pct": 64.728,
-        "dennis_2atr": 65.07,
-        "minervini_5pct": 66.12
+        "oneil_7pct": 64.263,
+        "dennis_2atr": 64.545,
+        "minervini_5pct": 65.645
       },
       "klines": [
         {
@@ -40080,12 +40151,12 @@
         {
           "date": "2026-12-31",
           "open": 66.5,
-          "high": 69.7,
+          "high": 69.95,
           "low": 66.15,
-          "close": 69.6,
-          "volume": 3342722,
-          "sma20": 65.297,
-          "sma50": 64.286
+          "close": 69.1,
+          "volume": 4100522,
+          "sma20": 65.272,
+          "sma50": 64.276
         }
       ]
     },
@@ -40104,7 +40175,9 @@
       "ret_5d": -3.1,
       "ret_20d": -7.02,
       "ret_50d": -46.18,
-      "volume": 3718000,
+      "volume": 4810000,
+      "vol_ratio": 0.15,
+      "turnover_m": 10.5,
       "sma20": 2.274,
       "sma50": 2.598,
       "sma200": 5.573,
@@ -41373,10 +41446,10 @@
         {
           "date": "2026-12-31",
           "open": 2.205,
-          "high": 2.205,
+          "high": 2.21,
           "low": 2.16,
           "close": 2.185,
-          "volume": 3718000,
+          "volume": 4810000,
           "sma20": 2.274,
           "sma50": 2.598
         }
@@ -41392,20 +41465,22 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 3.695,
-      "ret_1d": 5.72,
-      "ret_5d": 4.53,
-      "ret_20d": 20.95,
-      "ret_50d": -3.4,
-      "volume": 75453277,
-      "sma20": 3.421,
+      "close": 3.66,
+      "ret_1d": 4.72,
+      "ret_5d": 3.54,
+      "ret_20d": 19.8,
+      "ret_50d": -4.31,
+      "volume": 91413877,
+      "vol_ratio": 0.57,
+      "turnover_m": 334.6,
+      "sma20": 3.419,
       "sma50": 3.457,
       "sma200": 4.857,
       "deduct_50": 3.825,
       "atr20": 0.209,
       "above_sma50": true,
       "high_52w": 9.8,
-      "dist_52w_pct": 62.3,
+      "dist_52w_pct": 62.65,
       "vcp_ratio": 0.31,
       "vol_dry_up": true,
       "stage2": false,
@@ -41445,7 +41520,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 3.277"
+          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 3.242"
         },
         {
           "trader": "Jones",
@@ -41468,9 +41543,9 @@
         "brandt_3d": 3.42,
         "raschke_10d_swing": 3.395,
         "darvas_20d_box": 2.98,
-        "oneil_7pct": 3.436,
-        "dennis_2atr": 3.277,
-        "minervini_5pct": 3.51
+        "oneil_7pct": 3.404,
+        "dennis_2atr": 3.242,
+        "minervini_5pct": 3.477
       },
       "klines": [
         {
@@ -42666,11 +42741,11 @@
         {
           "date": "2026-12-31",
           "open": 3.485,
-          "high": 3.71,
+          "high": 3.715,
           "low": 3.435,
-          "close": 3.695,
-          "volume": 75453277,
-          "sma20": 3.421,
+          "close": 3.66,
+          "volume": 91413877,
+          "sma20": 3.419,
           "sma50": 3.457
         }
       ]
@@ -42685,20 +42760,22 @@
       "sector": "跨界生態與巨頭",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 24.48,
-      "ret_1d": 1.49,
-      "ret_5d": -0.89,
-      "ret_20d": -1.77,
-      "ret_50d": -8.66,
-      "volume": 30956040,
-      "sma20": 24.479,
-      "sma50": 26.524,
+      "close": 24.4,
+      "ret_1d": 1.16,
+      "ret_5d": -1.21,
+      "ret_20d": -2.09,
+      "ret_50d": -8.96,
+      "volume": 34895415,
+      "vol_ratio": 0.23,
+      "turnover_m": 851.4,
+      "sma20": 24.475,
+      "sma50": 26.522,
       "sma200": 27.712,
       "deduct_50": 26.8,
       "atr20": 0.796,
       "above_sma50": false,
       "high_52w": 40.6,
-      "dist_52w_pct": 39.7,
+      "dist_52w_pct": 39.9,
       "vcp_ratio": 0.18,
       "vol_dry_up": true,
       "stage2": false,
@@ -42722,13 +42799,13 @@
         },
         {
           "trader": "Brandt",
-          "status": "持有防守",
-          "note": "守住3日低點 23.840，可續抱並隨低點上移追蹤"
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 23.840，注意短線轉弱"
         },
         {
           "trader": "Raschke",
-          "status": "持有/低吸",
-          "note": "波段結構完整，回調不破10日低點 23.820 仍偏多"
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 23.820 代表波段轉弱"
         },
         {
           "trader": "Darvas",
@@ -42738,7 +42815,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.3%，2倍ATR止損約 22.888"
+          "note": "ATR20 佔股價 3.3%，2倍ATR止損約 22.808"
         },
         {
           "trader": "Jones",
@@ -42761,9 +42838,9 @@
         "brandt_3d": 23.84,
         "raschke_10d_swing": 23.82,
         "darvas_20d_box": 23.56,
-        "oneil_7pct": 22.766,
-        "dennis_2atr": 22.888,
-        "minervini_5pct": 23.256
+        "oneil_7pct": 22.692,
+        "dennis_2atr": 22.808,
+        "minervini_5pct": 23.18
       },
       "klines": [
         {
@@ -43961,10 +44038,10 @@
           "open": 23.96,
           "high": 24.64,
           "low": 23.92,
-          "close": 24.48,
-          "volume": 30956040,
-          "sma20": 24.479,
-          "sma50": 26.524
+          "close": 24.4,
+          "volume": 34895415,
+          "sma20": 24.475,
+          "sma50": 26.522
         }
       ]
     },
@@ -43978,20 +44055,22 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 4.435,
-      "ret_1d": 3.62,
-      "ret_5d": -9.3,
-      "ret_20d": -15.36,
-      "ret_50d": -46.66,
-      "volume": 2224300,
-      "sma20": 4.949,
-      "sma50": 5.623,
+      "close": 4.38,
+      "ret_1d": 2.34,
+      "ret_5d": -10.43,
+      "ret_20d": -16.41,
+      "ret_50d": -47.32,
+      "volume": 2632300,
+      "vol_ratio": 0.54,
+      "turnover_m": 11.5,
+      "sma20": 4.946,
+      "sma50": 5.622,
       "sma200": 11.26,
       "deduct_50": 8.315,
       "atr20": 0.286,
       "above_sma50": false,
       "high_52w": 23.36,
-      "dist_52w_pct": 81.01,
+      "dist_52w_pct": 81.25,
       "vcp_ratio": 0.24,
       "vol_dry_up": true,
       "stage2": false,
@@ -44006,7 +44085,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -15.4% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -16.4% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -44031,7 +44110,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.4%，2倍ATR止損約 3.863"
+          "note": "ATR20 佔股價 6.5%，2倍ATR止損約 3.808"
         },
         {
           "trader": "Jones",
@@ -44054,9 +44133,9 @@
         "brandt_3d": 4.215,
         "raschke_10d_swing": 4.215,
         "darvas_20d_box": 4.215,
-        "oneil_7pct": 4.125,
-        "dennis_2atr": 3.863,
-        "minervini_5pct": 4.213
+        "oneil_7pct": 4.073,
+        "dennis_2atr": 3.808,
+        "minervini_5pct": 4.161
       },
       "klines": [
         {
@@ -45254,10 +45333,10 @@
           "open": 4.325,
           "high": 4.45,
           "low": 4.215,
-          "close": 4.435,
-          "volume": 2224300,
-          "sma20": 4.949,
-          "sma50": 5.623
+          "close": 4.38,
+          "volume": 2632300,
+          "sma20": 4.946,
+          "sma50": 5.622
         }
       ]
     },
@@ -45271,12 +45350,14 @@
       "sector": "感測器與視覺",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 13.86,
-      "ret_1d": 6.04,
-      "ret_5d": -0.86,
-      "ret_20d": 4.6,
-      "ret_50d": -6.79,
-      "volume": 1930000,
+      "close": 13.85,
+      "ret_1d": 5.97,
+      "ret_5d": -0.93,
+      "ret_20d": 4.53,
+      "ret_50d": -6.86,
+      "volume": 2285200,
+      "vol_ratio": 0.58,
+      "turnover_m": 31.7,
       "sma20": 13.385,
       "sma50": 13.825,
       "sma200": 22.524,
@@ -45284,7 +45365,7 @@
       "atr20": 0.629,
       "above_sma50": true,
       "high_52w": 41.46,
-      "dist_52w_pct": 66.57,
+      "dist_52w_pct": 66.59,
       "vcp_ratio": 0.32,
       "vol_dry_up": true,
       "stage2": false,
@@ -45324,7 +45405,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.5%，2倍ATR止損約 12.602"
+          "note": "ATR20 佔股價 4.5%，2倍ATR止損約 12.592"
         },
         {
           "trader": "Jones",
@@ -45347,9 +45428,9 @@
         "brandt_3d": 13.02,
         "raschke_10d_swing": 13.02,
         "darvas_20d_box": 12.17,
-        "oneil_7pct": 12.89,
-        "dennis_2atr": 12.602,
-        "minervini_5pct": 13.167
+        "oneil_7pct": 12.881,
+        "dennis_2atr": 12.592,
+        "minervini_5pct": 13.158
       },
       "klines": [
         {
@@ -46547,8 +46628,8 @@
           "open": 13.32,
           "high": 13.91,
           "low": 13.16,
-          "close": 13.86,
-          "volume": 1930000,
+          "close": 13.85,
+          "volume": 2285200,
           "sma20": 13.385,
           "sma50": 13.825
         }
@@ -46564,20 +46645,22 @@
       "sector": "工業自動化",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 17.96,
-      "ret_1d": 0.9,
-      "ret_5d": -0.33,
-      "ret_20d": -0.33,
-      "ret_50d": -20.04,
-      "volume": 1858000,
-      "sma20": 17.896,
+      "close": 17.92,
+      "ret_1d": 0.67,
+      "ret_5d": -0.55,
+      "ret_20d": -0.55,
+      "ret_50d": -20.21,
+      "volume": 2311000,
+      "vol_ratio": 0.29,
+      "turnover_m": 41.4,
+      "sma20": 17.894,
       "sma50": 19.24,
       "sma200": 23.864,
       "deduct_50": 22.46,
-      "atr20": 0.593,
+      "atr20": 0.598,
       "above_sma50": false,
       "high_52w": 36.6,
-      "dist_52w_pct": 50.93,
+      "dist_52w_pct": 51.04,
       "vcp_ratio": 0.2,
       "vol_dry_up": true,
       "stage2": false,
@@ -46617,7 +46700,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.3%，2倍ATR止損約 16.773"
+          "note": "ATR20 佔股價 3.3%，2倍ATR止損約 16.723"
         },
         {
           "trader": "Jones",
@@ -46640,9 +46723,9 @@
         "brandt_3d": 17.59,
         "raschke_10d_swing": 17.59,
         "darvas_20d_box": 16.69,
-        "oneil_7pct": 16.703,
-        "dennis_2atr": 16.773,
-        "minervini_5pct": 17.062
+        "oneil_7pct": 16.666,
+        "dennis_2atr": 16.723,
+        "minervini_5pct": 17.024
       },
       "klines": [
         {
@@ -47838,11 +47921,11 @@
         {
           "date": "2026-12-31",
           "open": 17.59,
-          "high": 17.96,
+          "high": 18.06,
           "low": 17.59,
-          "close": 17.96,
-          "volume": 1858000,
-          "sma20": 17.896,
+          "close": 17.92,
+          "volume": 2311000,
+          "sma20": 17.894,
           "sma50": 19.24
         }
       ]
@@ -47857,30 +47940,32 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 20.22,
-      "ret_1d": 3.8,
-      "ret_5d": -2.98,
-      "ret_20d": 3.43,
-      "ret_50d": -10.13,
-      "volume": 920900,
-      "sma20": 20.285,
-      "sma50": 20.181,
+      "close": 20.16,
+      "ret_1d": 3.49,
+      "ret_5d": -3.26,
+      "ret_20d": 3.12,
+      "ret_50d": -10.4,
+      "volume": 1197700,
+      "vol_ratio": 0.27,
+      "turnover_m": 24.1,
+      "sma20": 20.282,
+      "sma50": 20.179,
       "sma200": 27.952,
       "deduct_50": 22.5,
-      "atr20": 0.944,
-      "above_sma50": true,
+      "atr20": 0.955,
+      "above_sma50": false,
       "high_52w": 61.95,
-      "dist_52w_pct": 67.36,
+      "dist_52w_pct": 67.46,
       "vcp_ratio": 0.28,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
-      "overall_signal": "觀望",
+      "overall_signal": "偏賣出",
       "trader_comments": [
         {
           "trader": "Minervini",
-          "status": "持有防守",
-          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+          "status": "賣出/觀望",
+          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
         },
         {
           "trader": "O'Neil",
@@ -47910,7 +47995,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.7%，2倍ATR止損約 18.332"
+          "note": "ATR20 佔股價 4.7%，2倍ATR止損約 18.250"
         },
         {
           "trader": "Jones",
@@ -47919,8 +48004,8 @@
         },
         {
           "trader": "Kovner",
-          "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (20.181) 之上"
+          "status": "偏空/離場",
+          "note": "關鍵均線技術位失守，等待重上再議"
         },
         {
           "trader": "Livermore",
@@ -47933,9 +48018,9 @@
         "brandt_3d": 19.29,
         "raschke_10d_swing": 19.29,
         "darvas_20d_box": 18.8,
-        "oneil_7pct": 18.805,
-        "dennis_2atr": 18.332,
-        "minervini_5pct": 19.209
+        "oneil_7pct": 18.749,
+        "dennis_2atr": 18.25,
+        "minervini_5pct": 19.152
       },
       "klines": [
         {
@@ -49131,12 +49216,12 @@
         {
           "date": "2026-12-31",
           "open": 19.77,
-          "high": 20.24,
+          "high": 20.46,
           "low": 19.29,
-          "close": 20.22,
-          "volume": 920900,
-          "sma20": 20.285,
-          "sma50": 20.181
+          "close": 20.16,
+          "volume": 1197700,
+          "sma20": 20.282,
+          "sma50": 20.179
         }
       ]
     },
@@ -49150,20 +49235,22 @@
       "sector": "跨界生態與巨頭",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 14.7,
-      "ret_1d": 2.37,
-      "ret_5d": 1.59,
-      "ret_20d": 19.42,
-      "ret_50d": 1.24,
-      "volume": 22995155,
-      "sma20": 13.595,
-      "sma50": 13.655,
+      "close": 14.71,
+      "ret_1d": 2.44,
+      "ret_5d": 1.66,
+      "ret_20d": 19.5,
+      "ret_50d": 1.31,
+      "volume": 26487294,
+      "vol_ratio": 0.63,
+      "turnover_m": 389.6,
+      "sma20": 13.596,
+      "sma50": 13.656,
       "sma200": 17.644,
       "deduct_50": 14.52,
       "atr20": 0.59,
       "above_sma50": true,
       "high_52w": 25.62,
-      "dist_52w_pct": 42.62,
+      "dist_52w_pct": 42.58,
       "vcp_ratio": 0.29,
       "vol_dry_up": true,
       "stage2": false,
@@ -49203,7 +49290,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.0%，2倍ATR止損約 13.519"
+          "note": "ATR20 佔股價 4.0%，2倍ATR止損約 13.529"
         },
         {
           "trader": "Jones",
@@ -49213,7 +49300,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (13.655) 之上"
+          "note": "守於關鍵技術位 SMA50 (13.656) 之上"
         },
         {
           "trader": "Livermore",
@@ -49226,9 +49313,9 @@
         "brandt_3d": 13.87,
         "raschke_10d_swing": 13.58,
         "darvas_20d_box": 11.76,
-        "oneil_7pct": 13.671,
-        "dennis_2atr": 13.519,
-        "minervini_5pct": 13.965
+        "oneil_7pct": 13.68,
+        "dennis_2atr": 13.529,
+        "minervini_5pct": 13.975
       },
       "klines": [
         {
@@ -50426,10 +50513,10 @@
           "open": 14.1,
           "high": 14.87,
           "low": 13.87,
-          "close": 14.7,
-          "volume": 22995155,
-          "sma20": 13.595,
-          "sma50": 13.655
+          "close": 14.71,
+          "volume": 26487294,
+          "sma20": 13.596,
+          "sma50": 13.656
         }
       ]
     },
@@ -50443,20 +50530,22 @@
       "sector": "跨界生態與巨頭",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 48.66,
-      "ret_1d": 0.08,
-      "ret_5d": 0.79,
-      "ret_20d": 5.05,
-      "ret_50d": 6.2,
-      "volume": 2103420,
-      "sma20": 45.616,
-      "sma50": 45.429,
-      "sma200": 53.127,
+      "close": 48.56,
+      "ret_1d": -0.12,
+      "ret_5d": 0.58,
+      "ret_20d": 4.84,
+      "ret_50d": 5.98,
+      "volume": 2396620,
+      "vol_ratio": 0.2,
+      "turnover_m": 116.4,
+      "sma20": 45.611,
+      "sma50": 45.427,
+      "sma200": 53.126,
       "deduct_50": 45.82,
       "atr20": 1.806,
       "above_sma50": true,
       "high_52w": 78.9,
-      "dist_52w_pct": 38.33,
+      "dist_52w_pct": 38.45,
       "vcp_ratio": 0.47,
       "vol_dry_up": true,
       "stage2": false,
@@ -50496,17 +50585,17 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 45.048"
+          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 44.948"
         },
         {
           "trader": "Jones",
-          "status": "持有",
-          "note": "近20日有明確推動力，符合趨勢資金效率"
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
         },
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (45.429) 之上"
+          "note": "守於關鍵技術位 SMA50 (45.427) 之上"
         },
         {
           "trader": "Livermore",
@@ -50519,9 +50608,9 @@
         "brandt_3d": 46.4,
         "raschke_10d_swing": 43.68,
         "darvas_20d_box": 40.7,
-        "oneil_7pct": 45.254,
-        "dennis_2atr": 45.048,
-        "minervini_5pct": 46.227
+        "oneil_7pct": 45.161,
+        "dennis_2atr": 44.948,
+        "minervini_5pct": 46.132
       },
       "klines": [
         {
@@ -51719,10 +51808,10 @@
           "open": 47.02,
           "high": 48.98,
           "low": 47.02,
-          "close": 48.66,
-          "volume": 2103420,
-          "sma20": 45.616,
-          "sma50": 45.429
+          "close": 48.56,
+          "volume": 2396620,
+          "sma20": 45.611,
+          "sma50": 45.427
         }
       ]
     },
@@ -51736,20 +51825,22 @@
       "sector": "跨界生態與巨頭",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 59.55,
-      "ret_1d": 0.51,
-      "ret_5d": 5.31,
-      "ret_20d": 6.82,
-      "ret_50d": -16.3,
-      "volume": 13259289,
-      "sma20": 56.285,
-      "sma50": 62.269,
-      "sma200": 83.253,
+      "close": 59.8,
+      "ret_1d": 0.93,
+      "ret_5d": 5.75,
+      "ret_20d": 7.26,
+      "ret_50d": -15.95,
+      "volume": 15514889,
+      "vol_ratio": 0.57,
+      "turnover_m": 927.8,
+      "sma20": 56.298,
+      "sma50": 62.274,
+      "sma200": 83.254,
       "deduct_50": 71.15,
       "atr20": 2.325,
       "above_sma50": false,
       "high_52w": 113.4,
-      "dist_52w_pct": 47.49,
+      "dist_52w_pct": 47.27,
       "vcp_ratio": 0.23,
       "vol_dry_up": true,
       "stage2": false,
@@ -51789,7 +51880,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.9%，2倍ATR止損約 54.900"
+          "note": "ATR20 佔股價 3.9%，2倍ATR止損約 55.150"
         },
         {
           "trader": "Jones",
@@ -51812,9 +51903,9 @@
         "brandt_3d": 55.5,
         "raschke_10d_swing": 54.5,
         "darvas_20d_box": 52.45,
-        "oneil_7pct": 55.381,
-        "dennis_2atr": 54.9,
-        "minervini_5pct": 56.572
+        "oneil_7pct": 55.614,
+        "dennis_2atr": 55.15,
+        "minervini_5pct": 56.81
       },
       "klines": [
         {
@@ -53012,10 +53103,10 @@
           "open": 58.35,
           "high": 60.45,
           "low": 58.3,
-          "close": 59.55,
-          "volume": 13259289,
-          "sma20": 56.285,
-          "sma50": 62.269
+          "close": 59.8,
+          "volume": 15514889,
+          "sma20": 56.298,
+          "sma50": 62.274
         }
       ]
     },
@@ -53029,12 +53120,14 @@
       "sector": "工業自動化",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 5.69,
-      "ret_1d": 2.06,
-      "ret_5d": 3.08,
-      "ret_20d": 9.74,
-      "ret_50d": 10.7,
-      "volume": 3526102,
+      "close": 5.695,
+      "ret_1d": 2.15,
+      "ret_5d": 3.17,
+      "ret_20d": 9.84,
+      "ret_50d": 10.8,
+      "volume": 4004902,
+      "vol_ratio": 0.76,
+      "turnover_m": 22.8,
       "sma20": 5.39,
       "sma50": 5.254,
       "sma200": 6.765,
@@ -53042,7 +53135,7 @@
       "atr20": 0.137,
       "above_sma50": true,
       "high_52w": 10.67,
-      "dist_52w_pct": 46.67,
+      "dist_52w_pct": 46.63,
       "vcp_ratio": 0.44,
       "vol_dry_up": true,
       "stage2": false,
@@ -53082,7 +53175,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.4%，2倍ATR止損約 5.416"
+          "note": "ATR20 佔股價 2.4%，2倍ATR止損約 5.421"
         },
         {
           "trader": "Jones",
@@ -53105,9 +53198,9 @@
         "brandt_3d": 5.5,
         "raschke_10d_swing": 5.31,
         "darvas_20d_box": 5.08,
-        "oneil_7pct": 5.292,
-        "dennis_2atr": 5.416,
-        "minervini_5pct": 5.406
+        "oneil_7pct": 5.296,
+        "dennis_2atr": 5.421,
+        "minervini_5pct": 5.41
       },
       "klines": [
         {
@@ -54305,8 +54398,8 @@
           "open": 5.55,
           "high": 5.72,
           "low": 5.55,
-          "close": 5.69,
-          "volume": 3526102,
+          "close": 5.695,
+          "volume": 4004902,
           "sma20": 5.39,
           "sma50": 5.254
         }
@@ -54322,20 +54415,22 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 0.935,
-      "ret_1d": 1.08,
-      "ret_5d": -5.56,
-      "ret_20d": -9.66,
-      "ret_50d": -18.7,
-      "volume": 137759000,
+      "close": 0.925,
+      "ret_1d": 0.0,
+      "ret_5d": -6.57,
+      "ret_20d": -10.63,
+      "ret_50d": -19.57,
+      "volume": 175221000,
+      "vol_ratio": 0.43,
+      "turnover_m": 162.1,
       "sma20": 0.988,
       "sma50": 1.051,
       "sma200": 1.441,
       "deduct_50": 1.15,
-      "atr20": 0.041,
+      "atr20": 0.042,
       "above_sma50": false,
       "high_52w": 2.8,
-      "dist_52w_pct": 66.61,
+      "dist_52w_pct": 66.96,
       "vcp_ratio": 0.48,
       "vol_dry_up": true,
       "stage2": false,
@@ -54350,7 +54445,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -9.7% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -10.6% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -54375,7 +54470,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 0.852"
+          "note": "ATR20 佔股價 4.5%，2倍ATR止損約 0.842"
         },
         {
           "trader": "Jones",
@@ -54398,9 +54493,9 @@
         "brandt_3d": 0.905,
         "raschke_10d_swing": 0.905,
         "darvas_20d_box": 0.905,
-        "oneil_7pct": 0.87,
-        "dennis_2atr": 0.852,
-        "minervini_5pct": 0.888
+        "oneil_7pct": 0.86,
+        "dennis_2atr": 0.842,
+        "minervini_5pct": 0.879
       },
       "klines": [
         {
@@ -55596,10 +55691,10 @@
         {
           "date": "2026-12-31",
           "open": 0.92,
-          "high": 0.935,
+          "high": 0.94,
           "low": 0.905,
-          "close": 0.935,
-          "volume": 137759000,
+          "close": 0.925,
+          "volume": 175221000,
           "sma20": 0.988,
           "sma50": 1.051
         }
@@ -55615,20 +55710,22 @@
       "sector": "工業自動化",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 18.21,
-      "ret_1d": -0.27,
-      "ret_5d": 4.36,
-      "ret_20d": 3.82,
-      "ret_50d": 6.24,
-      "volume": 536000,
-      "sma20": 17.589,
+      "close": 18.2,
+      "ret_1d": -0.33,
+      "ret_5d": 4.3,
+      "ret_20d": 3.76,
+      "ret_50d": 6.18,
+      "volume": 598000,
+      "vol_ratio": 0.14,
+      "turnover_m": 10.9,
+      "sma20": 17.588,
       "sma50": 17.475,
       "sma200": 19.264,
       "deduct_50": 17.14,
       "atr20": 0.449,
       "above_sma50": true,
       "high_52w": 26.2,
-      "dist_52w_pct": 30.5,
+      "dist_52w_pct": 30.53,
       "vcp_ratio": 0.78,
       "vol_dry_up": true,
       "stage2": false,
@@ -55668,7 +55765,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.5%，2倍ATR止損約 17.311"
+          "note": "ATR20 佔股價 2.5%，2倍ATR止損約 17.301"
         },
         {
           "trader": "Jones",
@@ -55691,9 +55788,9 @@
         "brandt_3d": 18.0,
         "raschke_10d_swing": 16.82,
         "darvas_20d_box": 16.82,
-        "oneil_7pct": 16.935,
-        "dennis_2atr": 17.311,
-        "minervini_5pct": 17.299
+        "oneil_7pct": 16.926,
+        "dennis_2atr": 17.301,
+        "minervini_5pct": 17.29
       },
       "klines": [
         {
@@ -56891,9 +56988,9 @@
           "open": 18.31,
           "high": 18.38,
           "low": 18.06,
-          "close": 18.21,
-          "volume": 536000,
-          "sma20": 17.589,
+          "close": 18.2,
+          "volume": 598000,
+          "sma20": 17.588,
           "sma50": 17.475
         }
       ]
@@ -56908,20 +57005,22 @@
       "sector": "跨界生態與巨頭",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 36.44,
-      "ret_1d": -1.51,
-      "ret_5d": -5.05,
-      "ret_20d": 10.76,
-      "ret_50d": -1.46,
-      "volume": 3652842,
-      "sma20": 35.222,
-      "sma50": 36.17,
-      "sma200": 49.461,
+      "close": 36.3,
+      "ret_1d": -1.89,
+      "ret_5d": -5.42,
+      "ret_20d": 10.33,
+      "ret_50d": -1.84,
+      "volume": 4267093,
+      "vol_ratio": 0.29,
+      "turnover_m": 154.9,
+      "sma20": 35.215,
+      "sma50": 36.167,
+      "sma200": 49.46,
       "deduct_50": 36.98,
       "atr20": 1.586,
       "above_sma50": true,
       "high_52w": 84.6,
-      "dist_52w_pct": 56.93,
+      "dist_52w_pct": 57.09,
       "vcp_ratio": 0.57,
       "vol_dry_up": true,
       "stage2": false,
@@ -56961,7 +57060,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 33.268"
+          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 33.128"
         },
         {
           "trader": "Jones",
@@ -56971,7 +57070,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (36.170) 之上"
+          "note": "守於關鍵技術位 SMA50 (36.167) 之上"
         },
         {
           "trader": "Livermore",
@@ -56984,9 +57083,9 @@
         "brandt_3d": 35.78,
         "raschke_10d_swing": 33.8,
         "darvas_20d_box": 30.72,
-        "oneil_7pct": 33.889,
-        "dennis_2atr": 33.268,
-        "minervini_5pct": 34.618
+        "oneil_7pct": 33.759,
+        "dennis_2atr": 33.128,
+        "minervini_5pct": 34.485
       },
       "klines": [
         {
@@ -58184,10 +58283,10 @@
           "open": 36.2,
           "high": 36.78,
           "low": 35.78,
-          "close": 36.44,
-          "volume": 3652842,
-          "sma20": 35.222,
-          "sma50": 36.17
+          "close": 36.3,
+          "volume": 4267093,
+          "sma20": 35.215,
+          "sma50": 36.167
         }
       ]
     },
@@ -58208,6 +58307,8 @@
       "ret_20d": 0.0,
       "ret_50d": 0.0,
       "volume": 0,
+      "vol_ratio": null,
+      "turnover_m": 0.0,
       "sma20": 21.18,
       "sma50": 21.18,
       "sma200": 23.62,
@@ -59495,12 +59596,14 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 3.005,
-      "ret_1d": -0.83,
-      "ret_5d": -0.83,
-      "ret_20d": -5.5,
-      "ret_50d": -21.13,
-      "volume": 55100,
+      "close": 3.01,
+      "ret_1d": -0.66,
+      "ret_5d": -0.66,
+      "ret_20d": -5.35,
+      "ret_50d": -21.0,
+      "volume": 70300,
+      "vol_ratio": 0.11,
+      "turnover_m": 0.2,
       "sma20": 3.071,
       "sma50": 3.211,
       "sma200": 3.843,
@@ -59508,7 +59611,7 @@
       "atr20": 0.17,
       "above_sma50": false,
       "high_52w": 7.33,
-      "dist_52w_pct": 59.0,
+      "dist_52w_pct": 58.94,
       "vcp_ratio": 0.44,
       "vol_dry_up": true,
       "stage2": false,
@@ -59548,7 +59651,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 2.665"
+          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 2.669"
         },
         {
           "trader": "Jones",
@@ -59571,9 +59674,9 @@
         "brandt_3d": 2.825,
         "raschke_10d_swing": 2.805,
         "darvas_20d_box": 2.805,
-        "oneil_7pct": 2.795,
-        "dennis_2atr": 2.665,
-        "minervini_5pct": 2.855
+        "oneil_7pct": 2.799,
+        "dennis_2atr": 2.669,
+        "minervini_5pct": 2.859
       },
       "klines": [
         {
@@ -60771,8 +60874,8 @@
           "open": 3.01,
           "high": 3.03,
           "low": 2.975,
-          "close": 3.005,
-          "volume": 55100,
+          "close": 3.01,
+          "volume": 70300,
           "sma20": 3.071,
           "sma50": 3.211
         }
@@ -60788,20 +60891,22 @@
       "sector": "機械人本體",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 21.86,
-      "ret_1d": -0.73,
-      "ret_5d": -13.6,
-      "ret_20d": -13.67,
-      "ret_50d": -31.0,
-      "volume": 78900,
-      "sma20": 24.479,
+      "close": 21.84,
+      "ret_1d": -0.82,
+      "ret_5d": -13.68,
+      "ret_20d": -13.74,
+      "ret_50d": -31.06,
+      "volume": 106000,
+      "vol_ratio": 0.35,
+      "turnover_m": 2.3,
+      "sma20": 24.478,
       "sma50": 26.12,
       "sma200": 38.898,
       "deduct_50": 31.68,
       "atr20": 1.706,
       "above_sma50": false,
       "high_52w": 73.7,
-      "dist_52w_pct": 70.34,
+      "dist_52w_pct": 70.37,
       "vcp_ratio": 0.6,
       "vol_dry_up": true,
       "stage2": false,
@@ -60841,7 +60946,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 7.8%，2倍ATR止損約 18.448"
+          "note": "ATR20 佔股價 7.8%，2倍ATR止損約 18.428"
         },
         {
           "trader": "Jones",
@@ -60864,9 +60969,9 @@
         "brandt_3d": 21.12,
         "raschke_10d_swing": 21.12,
         "darvas_20d_box": 21.12,
-        "oneil_7pct": 20.33,
-        "dennis_2atr": 18.448,
-        "minervini_5pct": 20.767
+        "oneil_7pct": 20.311,
+        "dennis_2atr": 18.428,
+        "minervini_5pct": 20.748
       },
       "klines": [
         {
@@ -62064,9 +62169,9 @@
           "open": 22.58,
           "high": 22.58,
           "low": 21.74,
-          "close": 21.86,
-          "volume": 78900,
-          "sma20": 24.479,
+          "close": 21.84,
+          "volume": 106000,
+          "sma20": 24.478,
           "sma50": 26.12
         }
       ]
@@ -62081,21 +62186,23 @@
       "sector": "機械人本體",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 3.9,
-      "ret_1d": -1.27,
-      "ret_5d": 6.56,
-      "ret_20d": 11.43,
-      "ret_50d": 2.63,
-      "volume": 12800,
-      "sma20": 3.626,
-      "sma50": 3.558,
-      "sma200": 3.779,
+      "close": 4.2,
+      "ret_1d": 6.33,
+      "ret_5d": 14.75,
+      "ret_20d": 20.0,
+      "ret_50d": 10.53,
+      "volume": 52800,
+      "vol_ratio": 3.13,
+      "turnover_m": 0.2,
+      "sma20": 3.641,
+      "sma50": 3.564,
+      "sma200": 3.78,
       "deduct_50": 3.8,
-      "atr20": 0.168,
+      "atr20": 0.181,
       "above_sma50": true,
       "high_52w": 5.25,
-      "dist_52w_pct": 25.71,
-      "vcp_ratio": 0.38,
+      "dist_52w_pct": 20.0,
+      "vcp_ratio": 0.58,
       "vol_dry_up": false,
       "stage2": false,
       "vcp_pass": false,
@@ -62134,7 +62241,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 3.563"
+          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 3.838"
         },
         {
           "trader": "Jones",
@@ -62144,7 +62251,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (3.558) 之上"
+          "note": "守於關鍵技術位 SMA50 (3.564) 之上"
         },
         {
           "trader": "Livermore",
@@ -62157,9 +62264,9 @@
         "brandt_3d": 3.48,
         "raschke_10d_swing": 3.48,
         "darvas_20d_box": 3.315,
-        "oneil_7pct": 3.627,
-        "dennis_2atr": 3.563,
-        "minervini_5pct": 3.705
+        "oneil_7pct": 3.906,
+        "dennis_2atr": 3.838,
+        "minervini_5pct": 3.99
       },
       "klines": [
         {
@@ -63355,12 +63462,12 @@
         {
           "date": "2026-12-31",
           "open": 3.59,
-          "high": 3.59,
+          "high": 4.2,
           "low": 3.59,
-          "close": 3.9,
-          "volume": 12800,
-          "sma20": 3.626,
-          "sma50": 3.558
+          "close": 4.2,
+          "volume": 52800,
+          "sma20": 3.641,
+          "sma50": 3.564
         }
       ]
     },
@@ -63374,20 +63481,22 @@
       "sector": "工業自動化",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 9.58,
-      "ret_1d": 5.68,
-      "ret_5d": 16.05,
-      "ret_20d": 38.34,
-      "ret_50d": 27.99,
-      "volume": 7084622,
-      "sma20": 7.522,
-      "sma50": 7.104,
-      "sma200": 8.595,
+      "close": 9.46,
+      "ret_1d": 4.36,
+      "ret_5d": 14.6,
+      "ret_20d": 36.61,
+      "ret_50d": 26.39,
+      "volume": 7993622,
+      "vol_ratio": 0.75,
+      "turnover_m": 75.6,
+      "sma20": 7.516,
+      "sma50": 7.101,
+      "sma200": 8.594,
       "deduct_50": 7.485,
       "atr20": 0.417,
       "above_sma50": true,
       "high_52w": 16.24,
-      "dist_52w_pct": 41.01,
+      "dist_52w_pct": 41.75,
       "vcp_ratio": 0.66,
       "vol_dry_up": false,
       "stage2": false,
@@ -63427,7 +63536,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 8.745"
+          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 8.625"
         },
         {
           "trader": "Jones",
@@ -63437,7 +63546,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (7.104) 之上"
+          "note": "守於關鍵技術位 SMA50 (7.101) 之上"
         },
         {
           "trader": "Livermore",
@@ -63450,9 +63559,9 @@
         "brandt_3d": 8.135,
         "raschke_10d_swing": 7.01,
         "darvas_20d_box": 6.505,
-        "oneil_7pct": 8.909,
-        "dennis_2atr": 8.745,
-        "minervini_5pct": 9.101
+        "oneil_7pct": 8.798,
+        "dennis_2atr": 8.625,
+        "minervini_5pct": 8.987
       },
       "klines": [
         {
@@ -64650,10 +64759,10 @@
           "open": 9.065,
           "high": 9.62,
           "low": 9.0,
-          "close": 9.58,
-          "volume": 7084622,
-          "sma20": 7.522,
-          "sma50": 7.104
+          "close": 9.46,
+          "volume": 7993622,
+          "sma20": 7.516,
+          "sma50": 7.101
         }
       ]
     },
@@ -64667,20 +64776,22 @@
       "sector": "AI晶片與算法",
       "hsbio_weight_pct": null,
       "date": "2026-12-31",
-      "close": 4.345,
-      "ret_1d": 1.28,
-      "ret_5d": -22.41,
-      "ret_20d": -57.02,
-      "ret_50d": -75.73,
-      "volume": 5461000,
-      "sma20": 6.494,
-      "sma50": 10.073,
+      "close": 4.29,
+      "ret_1d": 0.0,
+      "ret_5d": -23.39,
+      "ret_20d": -57.57,
+      "ret_50d": -76.03,
+      "volume": 6170000,
+      "vol_ratio": 0.51,
+      "turnover_m": 26.5,
+      "sma20": 6.491,
+      "sma50": 10.072,
       "sma200": null,
       "deduct_50": 17.9,
       "atr20": 0.907,
       "above_sma50": false,
       "high_52w": 40.6,
-      "dist_52w_pct": 89.3,
+      "dist_52w_pct": 89.43,
       "vcp_ratio": 0.37,
       "vol_dry_up": false,
       "stage2": false,
@@ -64695,7 +64806,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -57.0% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -57.6% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -64720,7 +64831,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 20.9%，2倍ATR止損約 2.532"
+          "note": "ATR20 佔股價 21.1%，2倍ATR止損約 2.477"
         },
         {
           "trader": "Jones",
@@ -64743,9 +64854,9 @@
         "brandt_3d": 4.18,
         "raschke_10d_swing": 4.18,
         "darvas_20d_box": 4.18,
-        "oneil_7pct": 4.041,
-        "dennis_2atr": 2.532,
-        "minervini_5pct": 4.128
+        "oneil_7pct": 3.99,
+        "dennis_2atr": 2.477,
+        "minervini_5pct": 4.075
       },
       "klines": [
         {
@@ -65943,10 +66054,10 @@
           "open": 4.44,
           "high": 4.44,
           "low": 4.18,
-          "close": 4.345,
-          "volume": 5461000,
-          "sma20": 6.494,
-          "sma50": 10.073
+          "close": 4.29,
+          "volume": 6170000,
+          "sma20": 6.491,
+          "sma50": 10.072
         }
       ]
     },
@@ -65965,15 +66076,17 @@
       "ret_5d": 2.35,
       "ret_20d": 7.48,
       "ret_50d": 20.4,
-      "volume": 482433,
+      "volume": 631694,
+      "vol_ratio": 0.17,
+      "turnover_m": 176.0,
       "sma20": 269.44,
       "sma50": 251.748,
       "sma200": 207.416,
       "deduct_50": 231.4,
-      "atr20": 6.79,
+      "atr20": 6.82,
       "above_sma50": true,
-      "high_52w": 279.6,
-      "dist_52w_pct": 0.36,
+      "high_52w": 280.2,
+      "dist_52w_pct": 0.57,
       "vcp_ratio": 0.18,
       "vol_dry_up": true,
       "stage2": true,
@@ -65988,7 +66101,7 @@
         {
           "trader": "O'Neil",
           "status": "偏買入",
-          "note": "距52W高點僅 0.4%，強者恆強，虧損嚴守7%"
+          "note": "距52W高點僅 0.6%，強者恆強，虧損嚴守7%"
         },
         {
           "trader": "Kullamägi",
@@ -66013,7 +66126,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.4%，2倍ATR止損約 265.020"
+          "note": "ATR20 佔股價 2.4%，2倍ATR止損約 264.960"
         },
         {
           "trader": "Jones",
@@ -66037,7 +66150,7 @@
         "raschke_10d_swing": 263.4,
         "darvas_20d_box": 257.8,
         "oneil_7pct": 259.098,
-        "dennis_2atr": 265.02,
+        "dennis_2atr": 264.96,
         "minervini_5pct": 264.67
       },
       "klines": [
@@ -67234,10 +67347,10 @@
         {
           "date": "2026-12-31",
           "open": 274.6,
-          "high": 279.6,
+          "high": 280.2,
           "low": 274.6,
           "close": 278.6,
-          "volume": 482433,
+          "volume": 631694,
           "sma20": 269.44,
           "sma50": 251.748
         }
@@ -67253,21 +67366,23 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 10.85,
       "date": "2026-12-31",
-      "close": 208.6,
-      "ret_1d": 2.56,
-      "ret_5d": 5.14,
-      "ret_20d": 7.92,
-      "ret_50d": 6.43,
-      "volume": 1738576,
-      "sma20": 194.76,
-      "sma50": 192.358,
-      "sma200": 166.73,
+      "close": 209.6,
+      "ret_1d": 3.05,
+      "ret_5d": 5.65,
+      "ret_20d": 8.43,
+      "ret_50d": 6.94,
+      "volume": 2225510,
+      "vol_ratio": 0.36,
+      "turnover_m": 466.5,
+      "sma20": 194.81,
+      "sma50": 192.378,
+      "sma200": 166.735,
       "deduct_50": 196.0,
-      "atr20": 7.155,
+      "atr20": 7.215,
       "above_sma50": true,
       "high_52w": 219.2,
-      "dist_52w_pct": 4.84,
-      "vcp_ratio": 0.43,
+      "dist_52w_pct": 4.38,
+      "vcp_ratio": 0.45,
       "vol_dry_up": true,
       "stage2": true,
       "vcp_pass": true,
@@ -67281,7 +67396,7 @@
         {
           "trader": "O'Neil",
           "status": "偏買入",
-          "note": "距52W高點僅 4.8%，強者恆強，虧損嚴守7%"
+          "note": "距52W高點僅 4.4%，強者恆強，虧損嚴守7%"
         },
         {
           "trader": "Kullamägi",
@@ -67306,7 +67421,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.4%，2倍ATR止損約 194.290"
+          "note": "ATR20 佔股價 3.4%，2倍ATR止損約 195.170"
         },
         {
           "trader": "Jones",
@@ -67316,7 +67431,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (192.358) 之上"
+          "note": "守於關鍵技術位 SMA50 (192.378) 之上"
         },
         {
           "trader": "Livermore",
@@ -67329,9 +67444,9 @@
         "brandt_3d": 198.2,
         "raschke_10d_swing": 187.5,
         "darvas_20d_box": 179.4,
-        "oneil_7pct": 193.998,
-        "dennis_2atr": 194.29,
-        "minervini_5pct": 198.17
+        "oneil_7pct": 194.928,
+        "dennis_2atr": 195.17,
+        "minervini_5pct": 199.12
       },
       "klines": [
         {
@@ -68527,12 +68642,12 @@
         {
           "date": "2026-12-31",
           "open": 203.2,
-          "high": 209.2,
+          "high": 210.4,
           "low": 203.0,
-          "close": 208.6,
-          "volume": 1738576,
-          "sma20": 194.76,
-          "sma50": 192.358
+          "close": 209.6,
+          "volume": 2225510,
+          "sma20": 194.81,
+          "sma50": 192.378
         }
       ]
     },
@@ -68546,21 +68661,23 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 9.87,
       "date": "2026-12-31",
-      "close": 54.65,
-      "ret_1d": 4.0,
-      "ret_5d": 7.9,
-      "ret_20d": 18.03,
-      "ret_50d": 10.63,
-      "volume": 11113172,
-      "sma20": 48.212,
-      "sma50": 46.538,
+      "close": 54.6,
+      "ret_1d": 3.9,
+      "ret_5d": 7.8,
+      "ret_20d": 17.93,
+      "ret_50d": 10.53,
+      "volume": 13291610,
+      "vol_ratio": 0.44,
+      "turnover_m": 725.7,
+      "sma20": 48.209,
+      "sma50": 46.537,
       "sma200": 41.735,
       "deduct_50": 49.4,
-      "atr20": 2.213,
+      "atr20": 2.218,
       "above_sma50": true,
       "high_52w": 58.0,
-      "dist_52w_pct": 5.78,
-      "vcp_ratio": 0.43,
+      "dist_52w_pct": 5.86,
+      "vcp_ratio": 0.44,
       "vol_dry_up": true,
       "stage2": true,
       "vcp_pass": true,
@@ -68574,7 +68691,7 @@
         {
           "trader": "O'Neil",
           "status": "偏買入",
-          "note": "距52W高點僅 5.8%，強者恆強，虧損嚴守7%"
+          "note": "距52W高點僅 5.9%，強者恆強，虧損嚴守7%"
         },
         {
           "trader": "Kullamägi",
@@ -68599,7 +68716,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.0%，2倍ATR止損約 50.224"
+          "note": "ATR20 佔股價 4.1%，2倍ATR止損約 50.164"
         },
         {
           "trader": "Jones",
@@ -68609,7 +68726,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (46.538) 之上"
+          "note": "守於關鍵技術位 SMA50 (46.537) 之上"
         },
         {
           "trader": "Livermore",
@@ -68622,9 +68739,9 @@
         "brandt_3d": 50.9,
         "raschke_10d_swing": 46.04,
         "darvas_20d_box": 43.0,
-        "oneil_7pct": 50.825,
-        "dennis_2atr": 50.224,
-        "minervini_5pct": 51.918
+        "oneil_7pct": 50.778,
+        "dennis_2atr": 50.164,
+        "minervini_5pct": 51.87
       },
       "klines": [
         {
@@ -69820,12 +69937,12 @@
         {
           "date": "2026-12-31",
           "open": 53.0,
-          "high": 54.65,
+          "high": 54.75,
           "low": 52.25,
-          "close": 54.65,
-          "volume": 11113172,
-          "sma20": 48.212,
-          "sma50": 46.538
+          "close": 54.6,
+          "volume": 13291610,
+          "sma20": 48.209,
+          "sma50": 46.537
         }
       ]
     },
@@ -69839,20 +69956,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 9.68,
       "date": "2026-12-31",
-      "close": 82.65,
-      "ret_1d": 0.79,
-      "ret_5d": -2.48,
-      "ret_20d": -6.93,
-      "ret_50d": -7.24,
-      "volume": 3014707,
-      "sma20": 86.882,
-      "sma50": 85.249,
+      "close": 82.5,
+      "ret_1d": 0.61,
+      "ret_5d": -2.65,
+      "ret_20d": -7.09,
+      "ret_50d": -7.41,
+      "volume": 3420207,
+      "vol_ratio": 0.34,
+      "turnover_m": 282.2,
+      "sma20": 86.875,
+      "sma50": 85.246,
       "sma200": 88.115,
       "deduct_50": 89.1,
-      "atr20": 2.817,
+      "atr20": 2.84,
       "above_sma50": false,
       "high_52w": 112.7,
-      "dist_52w_pct": 26.66,
+      "dist_52w_pct": 26.8,
       "vcp_ratio": 0.38,
       "vol_dry_up": true,
       "stage2": false,
@@ -69866,8 +69985,8 @@
         },
         {
           "trader": "O'Neil",
-          "status": "中性觀察",
-          "note": "等待接近新高區或放量突破再作決定"
+          "status": "賣出警示",
+          "note": "近20日回撤 -7.1% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -69892,7 +70011,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.4%，2倍ATR止損約 77.015"
+          "note": "ATR20 佔股價 3.4%，2倍ATR止損約 76.820"
         },
         {
           "trader": "Jones",
@@ -69915,9 +70034,9 @@
         "brandt_3d": 79.75,
         "raschke_10d_swing": 79.75,
         "darvas_20d_box": 79.75,
-        "oneil_7pct": 76.865,
-        "dennis_2atr": 77.015,
-        "minervini_5pct": 78.518
+        "oneil_7pct": 76.725,
+        "dennis_2atr": 76.82,
+        "minervini_5pct": 78.375
       },
       "klines": [
         {
@@ -71113,12 +71232,12 @@
         {
           "date": "2026-12-31",
           "open": 80.5,
-          "high": 82.65,
+          "high": 83.1,
           "low": 80.5,
-          "close": 82.65,
-          "volume": 3014707,
-          "sma20": 86.882,
-          "sma50": 85.249
+          "close": 82.5,
+          "volume": 3420207,
+          "sma20": 86.875,
+          "sma50": 85.246
         }
       ]
     },
@@ -71132,20 +71251,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 6.99,
       "date": "2026-12-31",
-      "close": 8.105,
-      "ret_1d": 2.08,
-      "ret_5d": -1.4,
-      "ret_20d": -5.2,
-      "ret_50d": -6.84,
-      "volume": 15906700,
+      "close": 8.09,
+      "ret_1d": 1.89,
+      "ret_5d": -1.58,
+      "ret_20d": -5.38,
+      "ret_50d": -7.01,
+      "volume": 19568700,
+      "vol_ratio": 0.28,
+      "turnover_m": 158.3,
       "sma20": 8.312,
       "sma50": 8.216,
       "sma200": 8.439,
       "deduct_50": 8.7,
-      "atr20": 0.251,
+      "atr20": 0.252,
       "above_sma50": false,
       "high_52w": 10.96,
-      "dist_52w_pct": 26.05,
+      "dist_52w_pct": 26.19,
       "vcp_ratio": 0.32,
       "vol_dry_up": true,
       "stage2": false,
@@ -71185,7 +71306,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.1%，2倍ATR止損約 7.603"
+          "note": "ATR20 佔股價 3.1%，2倍ATR止損約 7.585"
         },
         {
           "trader": "Jones",
@@ -71208,9 +71329,9 @@
         "brandt_3d": 7.8,
         "raschke_10d_swing": 7.8,
         "darvas_20d_box": 7.8,
-        "oneil_7pct": 7.538,
-        "dennis_2atr": 7.603,
-        "minervini_5pct": 7.7
+        "oneil_7pct": 7.524,
+        "dennis_2atr": 7.585,
+        "minervini_5pct": 7.686
       },
       "klines": [
         {
@@ -72406,10 +72527,10 @@
         {
           "date": "2026-12-31",
           "open": 7.9,
-          "high": 8.105,
+          "high": 8.135,
           "low": 7.845,
-          "close": 8.105,
-          "volume": 15906700,
+          "close": 8.09,
+          "volume": 19568700,
           "sma20": 8.312,
           "sma50": 8.216
         }
@@ -72425,20 +72546,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 5.32,
       "date": "2026-12-31",
-      "close": 32.94,
-      "ret_1d": 1.48,
-      "ret_5d": -3.74,
-      "ret_20d": -4.85,
-      "ret_50d": -4.19,
-      "volume": 2268513,
-      "sma20": 34.869,
-      "sma50": 33.862,
+      "close": 33.02,
+      "ret_1d": 1.73,
+      "ret_5d": -3.51,
+      "ret_20d": -4.62,
+      "ret_50d": -3.96,
+      "volume": 2678513,
+      "vol_ratio": 0.26,
+      "turnover_m": 88.4,
+      "sma20": 34.873,
+      "sma50": 33.864,
       "sma200": 33.697,
       "deduct_50": 34.38,
-      "atr20": 1.216,
+      "atr20": 1.222,
       "above_sma50": false,
       "high_52w": 44.22,
-      "dist_52w_pct": 25.51,
+      "dist_52w_pct": 25.33,
       "vcp_ratio": 0.75,
       "vol_dry_up": true,
       "stage2": false,
@@ -72478,7 +72601,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 30.508"
+          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 30.576"
         },
         {
           "trader": "Jones",
@@ -72501,9 +72624,9 @@
         "brandt_3d": 32.1,
         "raschke_10d_swing": 32.1,
         "darvas_20d_box": 32.1,
-        "oneil_7pct": 30.634,
-        "dennis_2atr": 30.508,
-        "minervini_5pct": 31.293
+        "oneil_7pct": 30.709,
+        "dennis_2atr": 30.576,
+        "minervini_5pct": 31.369
       },
       "klines": [
         {
@@ -73699,12 +73822,12 @@
         {
           "date": "2026-12-31",
           "open": 32.16,
-          "high": 32.94,
+          "high": 33.06,
           "low": 32.16,
-          "close": 32.94,
-          "volume": 2268513,
-          "sma20": 34.869,
-          "sma50": 33.862
+          "close": 33.02,
+          "volume": 2678513,
+          "sma20": 34.873,
+          "sma50": 33.864
         }
       ]
     },
@@ -73718,20 +73841,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 4.66,
       "date": "2026-12-31",
-      "close": 38.68,
-      "ret_1d": 3.04,
-      "ret_5d": 4.71,
-      "ret_20d": 23.26,
-      "ret_50d": 12.7,
-      "volume": 7919788,
-      "sma20": 33.754,
-      "sma50": 32.563,
-      "sma200": 23.88,
+      "close": 38.44,
+      "ret_1d": 2.4,
+      "ret_5d": 4.06,
+      "ret_20d": 22.5,
+      "ret_50d": 12.0,
+      "volume": 9339788,
+      "vol_ratio": 0.29,
+      "turnover_m": 359.0,
+      "sma20": 33.742,
+      "sma50": 32.558,
+      "sma200": 23.879,
       "deduct_50": 34.32,
       "atr20": 2.51,
       "above_sma50": true,
       "high_52w": 49.46,
-      "dist_52w_pct": 21.8,
+      "dist_52w_pct": 22.28,
       "vcp_ratio": 0.33,
       "vol_dry_up": true,
       "stage2": true,
@@ -73771,7 +73896,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.5%，2倍ATR止損約 33.660"
+          "note": "ATR20 佔股價 6.5%，2倍ATR止損約 33.420"
         },
         {
           "trader": "Jones",
@@ -73781,7 +73906,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (32.563) 之上"
+          "note": "守於關鍵技術位 SMA50 (32.558) 之上"
         },
         {
           "trader": "Livermore",
@@ -73794,9 +73919,9 @@
         "brandt_3d": 35.7,
         "raschke_10d_swing": 32.7,
         "darvas_20d_box": 27.36,
-        "oneil_7pct": 35.972,
-        "dennis_2atr": 33.66,
-        "minervini_5pct": 36.746
+        "oneil_7pct": 35.749,
+        "dennis_2atr": 33.42,
+        "minervini_5pct": 36.518
       },
       "klines": [
         {
@@ -74994,10 +75119,10 @@
           "open": 37.56,
           "high": 39.14,
           "low": 36.9,
-          "close": 38.68,
-          "volume": 7919788,
-          "sma20": 33.754,
-          "sma50": 32.563
+          "close": 38.44,
+          "volume": 9339788,
+          "sma20": 33.742,
+          "sma50": 32.558
         }
       ]
     },
@@ -75011,20 +75136,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 4.45,
       "date": "2026-12-31",
-      "close": 77.8,
-      "ret_1d": 1.3,
-      "ret_5d": -4.72,
-      "ret_20d": -3.77,
-      "ret_50d": -16.16,
-      "volume": 2046000,
-      "sma20": 83.628,
-      "sma50": 78.051,
-      "sma200": 99.576,
+      "close": 77.55,
+      "ret_1d": 0.98,
+      "ret_5d": -5.02,
+      "ret_20d": -4.08,
+      "ret_50d": -16.43,
+      "volume": 2382000,
+      "vol_ratio": 0.17,
+      "turnover_m": 184.7,
+      "sma20": 83.615,
+      "sma50": 78.046,
+      "sma200": 99.575,
       "deduct_50": 92.8,
       "atr20": 3.615,
       "above_sma50": false,
       "high_52w": 156.0,
-      "dist_52w_pct": 50.13,
+      "dist_52w_pct": 50.29,
       "vcp_ratio": 0.13,
       "vol_dry_up": true,
       "stage2": false,
@@ -75064,7 +75191,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.6%，2倍ATR止損約 70.570"
+          "note": "ATR20 佔股價 4.7%，2倍ATR止損約 70.320"
         },
         {
           "trader": "Jones",
@@ -75087,9 +75214,9 @@
         "brandt_3d": 75.6,
         "raschke_10d_swing": 75.6,
         "darvas_20d_box": 75.6,
-        "oneil_7pct": 72.354,
-        "dennis_2atr": 70.57,
-        "minervini_5pct": 73.91
+        "oneil_7pct": 72.122,
+        "dennis_2atr": 70.32,
+        "minervini_5pct": 73.673
       },
       "klines": [
         {
@@ -76287,10 +76414,10 @@
           "open": 76.1,
           "high": 78.3,
           "low": 76.1,
-          "close": 77.8,
-          "volume": 2046000,
-          "sma20": 83.628,
-          "sma50": 78.051
+          "close": 77.55,
+          "volume": 2382000,
+          "sma20": 83.615,
+          "sma50": 78.046
         }
       ]
     },
@@ -76304,30 +76431,32 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 3.38,
       "date": "2026-12-31",
-      "close": 438.4,
-      "ret_1d": 2.1,
-      "ret_5d": -0.32,
-      "ret_20d": 2.14,
-      "ret_50d": -7.35,
-      "volume": 151172,
-      "sma20": 445.37,
-      "sma50": 439.696,
-      "sma200": 462.173,
+      "close": 440.2,
+      "ret_1d": 2.52,
+      "ret_5d": 0.09,
+      "ret_20d": 2.56,
+      "ret_50d": -6.97,
+      "volume": 226472,
+      "vol_ratio": 0.29,
+      "turnover_m": 99.7,
+      "sma20": 445.46,
+      "sma50": 439.732,
+      "sma200": 462.183,
       "deduct_50": 473.2,
-      "atr20": 16.67,
-      "above_sma50": false,
+      "atr20": 16.83,
+      "above_sma50": true,
       "high_52w": 562.5,
-      "dist_52w_pct": 22.06,
+      "dist_52w_pct": 21.74,
       "vcp_ratio": 0.31,
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
-      "overall_signal": "偏賣出",
+      "overall_signal": "觀望",
       "trader_comments": [
         {
           "trader": "Minervini",
-          "status": "賣出/觀望",
-          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
         },
         {
           "trader": "O'Neil",
@@ -76357,7 +76486,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.8%，2倍ATR止損約 405.060"
+          "note": "ATR20 佔股價 3.8%，2倍ATR止損約 406.540"
         },
         {
           "trader": "Jones",
@@ -76366,8 +76495,8 @@
         },
         {
           "trader": "Kovner",
-          "status": "偏空/離場",
-          "note": "關鍵均線技術位失守，等待重上再議"
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (439.732) 之上"
         },
         {
           "trader": "Livermore",
@@ -76380,9 +76509,9 @@
         "brandt_3d": 424.0,
         "raschke_10d_swing": 424.0,
         "darvas_20d_box": 424.0,
-        "oneil_7pct": 407.712,
-        "dennis_2atr": 405.06,
-        "minervini_5pct": 416.48
+        "oneil_7pct": 409.386,
+        "dennis_2atr": 406.54,
+        "minervini_5pct": 418.19
       },
       "klines": [
         {
@@ -77578,12 +77707,12 @@
         {
           "date": "2026-12-31",
           "open": 425.8,
-          "high": 438.4,
+          "high": 441.6,
           "low": 425.8,
-          "close": 438.4,
-          "volume": 151172,
-          "sma20": 445.37,
-          "sma50": 439.696
+          "close": 440.2,
+          "volume": 226472,
+          "sma20": 445.46,
+          "sma50": 439.732
         }
       ]
     },
@@ -77597,20 +77726,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 2.87,
       "date": "2026-12-31",
-      "close": 12.92,
-      "ret_1d": 0.86,
-      "ret_5d": -5.62,
-      "ret_20d": -12.23,
-      "ret_50d": -9.59,
-      "volume": 3108059,
-      "sma20": 14.099,
-      "sma50": 13.973,
+      "close": 12.88,
+      "ret_1d": 0.55,
+      "ret_5d": -5.92,
+      "ret_20d": -12.5,
+      "ret_50d": -9.87,
+      "volume": 3435059,
+      "vol_ratio": 0.18,
+      "turnover_m": 44.2,
+      "sma20": 14.097,
+      "sma50": 13.972,
       "sma200": 17.365,
       "deduct_50": 14.29,
-      "atr20": 0.575,
+      "atr20": 0.574,
       "above_sma50": false,
       "high_52w": 29.3,
-      "dist_52w_pct": 55.9,
+      "dist_52w_pct": 56.04,
       "vcp_ratio": 0.34,
       "vol_dry_up": true,
       "stage2": false,
@@ -77625,7 +77756,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -12.2% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -12.5% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -77650,7 +77781,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.5%，2倍ATR止損約 11.770"
+          "note": "ATR20 佔股價 4.5%，2倍ATR止損約 11.731"
         },
         {
           "trader": "Jones",
@@ -77673,9 +77804,9 @@
         "brandt_3d": 12.61,
         "raschke_10d_swing": 12.61,
         "darvas_20d_box": 12.61,
-        "oneil_7pct": 12.016,
-        "dennis_2atr": 11.77,
-        "minervini_5pct": 12.274
+        "oneil_7pct": 11.978,
+        "dennis_2atr": 11.731,
+        "minervini_5pct": 12.236
       },
       "klines": [
         {
@@ -78871,12 +79002,12 @@
         {
           "date": "2026-12-31",
           "open": 12.72,
-          "high": 12.99,
+          "high": 12.98,
           "low": 12.7,
-          "close": 12.92,
-          "volume": 3108059,
-          "sma20": 14.099,
-          "sma50": 13.973
+          "close": 12.88,
+          "volume": 3435059,
+          "sma20": 14.097,
+          "sma50": 13.972
         }
       ]
     },
@@ -78895,12 +79026,14 @@
       "ret_5d": 5.53,
       "ret_20d": 17.74,
       "ret_50d": -8.47,
-      "volume": 983500,
+      "volume": 1176500,
+      "vol_ratio": 0.23,
+      "turnover_m": 82.0,
       "sma20": 63.81,
       "sma50": 65.187,
       "sma200": 63.054,
       "deduct_50": 76.15,
-      "atr20": 3.025,
+      "atr20": 3.03,
       "above_sma50": true,
       "high_52w": 85.6,
       "dist_52w_pct": 18.57,
@@ -78943,7 +79076,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 63.650"
+          "note": "ATR20 佔股價 4.3%，2倍ATR止損約 63.640"
         },
         {
           "trader": "Jones",
@@ -78967,7 +79100,7 @@
         "raschke_10d_swing": 63.1,
         "darvas_20d_box": 58.1,
         "oneil_7pct": 64.821,
-        "dennis_2atr": 63.65,
+        "dennis_2atr": 63.64,
         "minervini_5pct": 66.215
       },
       "klines": [
@@ -80164,10 +80297,10 @@
         {
           "date": "2026-12-31",
           "open": 66.7,
-          "high": 69.7,
+          "high": 69.8,
           "low": 66.65,
           "close": 69.7,
-          "volume": 983500,
+          "volume": 1176500,
           "sma20": 63.81,
           "sma50": 65.187
         }
@@ -80183,20 +80316,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 2.2,
       "date": "2026-12-31",
-      "close": 18.24,
-      "ret_1d": -0.55,
-      "ret_5d": -2.09,
-      "ret_20d": 0.61,
-      "ret_50d": -7.79,
-      "volume": 714067,
-      "sma20": 18.944,
+      "close": 18.28,
+      "ret_1d": -0.33,
+      "ret_5d": -1.88,
+      "ret_20d": 0.83,
+      "ret_50d": -7.58,
+      "volume": 987267,
+      "vol_ratio": 0.22,
+      "turnover_m": 18.0,
+      "sma20": 18.946,
       "sma50": 18.579,
       "sma200": 17.171,
       "deduct_50": 19.78,
       "atr20": 0.683,
       "above_sma50": false,
       "high_52w": 21.5,
-      "dist_52w_pct": 15.16,
+      "dist_52w_pct": 14.98,
       "vcp_ratio": 0.32,
       "vol_dry_up": true,
       "stage2": false,
@@ -80236,7 +80371,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 16.874"
+          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 16.914"
         },
         {
           "trader": "Jones",
@@ -80259,9 +80394,9 @@
         "brandt_3d": 18.01,
         "raschke_10d_swing": 18.01,
         "darvas_20d_box": 18.01,
-        "oneil_7pct": 16.963,
-        "dennis_2atr": 16.874,
-        "minervini_5pct": 17.328
+        "oneil_7pct": 17.0,
+        "dennis_2atr": 16.914,
+        "minervini_5pct": 17.366
       },
       "klines": [
         {
@@ -81459,9 +81594,9 @@
           "open": 18.34,
           "high": 18.34,
           "low": 18.01,
-          "close": 18.24,
-          "volume": 714067,
-          "sma20": 18.944,
+          "close": 18.28,
+          "volume": 987267,
+          "sma20": 18.946,
           "sma50": 18.579
         }
       ]
@@ -81476,20 +81611,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 2.06,
       "date": "2026-12-31",
-      "close": 36.96,
-      "ret_1d": -0.11,
-      "ret_5d": 0.43,
-      "ret_20d": 6.33,
-      "ret_50d": -5.04,
-      "volume": 1285885,
-      "sma20": 36.04,
-      "sma50": 37.132,
+      "close": 36.9,
+      "ret_1d": -0.27,
+      "ret_5d": 0.27,
+      "ret_20d": 6.16,
+      "ret_50d": -5.19,
+      "volume": 1441285,
+      "vol_ratio": 0.13,
+      "turnover_m": 53.2,
+      "sma20": 36.037,
+      "sma50": 37.131,
       "sma200": 39.44,
       "deduct_50": 38.92,
       "atr20": 1.153,
       "above_sma50": false,
       "high_52w": 71.7,
-      "dist_52w_pct": 48.45,
+      "dist_52w_pct": 48.54,
       "vcp_ratio": 0.16,
       "vol_dry_up": true,
       "stage2": false,
@@ -81529,7 +81666,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.1%，2倍ATR止損約 34.654"
+          "note": "ATR20 佔股價 3.1%，2倍ATR止損約 34.594"
         },
         {
           "trader": "Jones",
@@ -81552,9 +81689,9 @@
         "brandt_3d": 36.0,
         "raschke_10d_swing": 35.5,
         "darvas_20d_box": 33.54,
-        "oneil_7pct": 34.373,
-        "dennis_2atr": 34.654,
-        "minervini_5pct": 35.112
+        "oneil_7pct": 34.317,
+        "dennis_2atr": 34.594,
+        "minervini_5pct": 35.055
       },
       "klines": [
         {
@@ -82752,10 +82889,10 @@
           "open": 36.46,
           "high": 37.38,
           "low": 36.46,
-          "close": 36.96,
-          "volume": 1285885,
-          "sma20": 36.04,
-          "sma50": 37.132
+          "close": 36.9,
+          "volume": 1441285,
+          "sma20": 36.037,
+          "sma50": 37.131
         }
       ]
     },
@@ -82769,20 +82906,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 1.82,
       "date": "2026-12-31",
-      "close": 6.375,
-      "ret_1d": 7.5,
-      "ret_5d": 23.07,
-      "ret_20d": 26.74,
-      "ret_50d": 4.42,
-      "volume": 102296000,
-      "sma20": 5.106,
-      "sma50": 5.407,
+      "close": 6.335,
+      "ret_1d": 6.83,
+      "ret_5d": 22.3,
+      "ret_20d": 25.94,
+      "ret_50d": 3.77,
+      "volume": 109872000,
+      "vol_ratio": 1.91,
+      "turnover_m": 696.0,
+      "sma20": 5.104,
+      "sma50": 5.406,
       "sma200": 7.324,
       "deduct_50": 6.105,
       "atr20": 0.344,
       "above_sma50": true,
       "high_52w": 14.28,
-      "dist_52w_pct": 55.36,
+      "dist_52w_pct": 55.64,
       "vcp_ratio": 0.42,
       "vol_dry_up": false,
       "stage2": false,
@@ -82822,7 +82961,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.4%，2倍ATR止損約 5.687"
+          "note": "ATR20 佔股價 5.4%，2倍ATR止損約 5.647"
         },
         {
           "trader": "Jones",
@@ -82832,7 +82971,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (5.407) 之上"
+          "note": "守於關鍵技術位 SMA50 (5.406) 之上"
         },
         {
           "trader": "Livermore",
@@ -82845,9 +82984,9 @@
         "brandt_3d": 5.08,
         "raschke_10d_swing": 4.78,
         "darvas_20d_box": 4.625,
-        "oneil_7pct": 5.929,
-        "dennis_2atr": 5.687,
-        "minervini_5pct": 6.056
+        "oneil_7pct": 5.892,
+        "dennis_2atr": 5.647,
+        "minervini_5pct": 6.018
       },
       "klines": [
         {
@@ -84045,10 +84184,10 @@
           "open": 5.93,
           "high": 6.515,
           "low": 5.915,
-          "close": 6.375,
-          "volume": 102296000,
-          "sma20": 5.106,
-          "sma50": 5.407
+          "close": 6.335,
+          "volume": 109872000,
+          "sma20": 5.104,
+          "sma50": 5.406
         }
       ]
     },
@@ -84062,20 +84201,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 1.6,
       "date": "2026-12-31",
-      "close": 28.36,
-      "ret_1d": 8.0,
-      "ret_5d": -5.84,
-      "ret_20d": -15.7,
-      "ret_50d": -26.53,
-      "volume": 7149839,
-      "sma20": 31.196,
-      "sma50": 33.732,
+      "close": 28.3,
+      "ret_1d": 7.77,
+      "ret_5d": -6.04,
+      "ret_20d": -15.87,
+      "ret_50d": -26.68,
+      "volume": 8205339,
+      "vol_ratio": 0.85,
+      "turnover_m": 232.2,
+      "sma20": 31.193,
+      "sma50": 33.731,
       "sma200": 45.657,
       "deduct_50": 38.6,
-      "atr20": 2.113,
+      "atr20": 2.116,
       "above_sma50": false,
       "high_52w": 80.9,
-      "dist_52w_pct": 64.94,
+      "dist_52w_pct": 65.02,
       "vcp_ratio": 0.42,
       "vol_dry_up": true,
       "stage2": false,
@@ -84090,7 +84231,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -15.7% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -15.9% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -84115,7 +84256,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 7.5%，2倍ATR止損約 24.134"
+          "note": "ATR20 佔股價 7.5%，2倍ATR止損約 24.068"
         },
         {
           "trader": "Jones",
@@ -84138,9 +84279,9 @@
         "brandt_3d": 25.58,
         "raschke_10d_swing": 25.06,
         "darvas_20d_box": 25.06,
-        "oneil_7pct": 26.375,
-        "dennis_2atr": 24.134,
-        "minervini_5pct": 26.942
+        "oneil_7pct": 26.319,
+        "dennis_2atr": 24.068,
+        "minervini_5pct": 26.885
       },
       "klines": [
         {
@@ -85336,12 +85477,12 @@
         {
           "date": "2026-12-31",
           "open": 26.26,
-          "high": 28.44,
+          "high": 28.5,
           "low": 26.14,
-          "close": 28.36,
-          "volume": 7149839,
-          "sma20": 31.196,
-          "sma50": 33.732
+          "close": 28.3,
+          "volume": 8205339,
+          "sma20": 31.193,
+          "sma50": 33.731
         }
       ]
     },
@@ -85360,12 +85501,14 @@
       "ret_5d": -2.05,
       "ret_20d": -4.65,
       "ret_50d": -20.13,
-      "volume": 932500,
+      "volume": 1101500,
+      "vol_ratio": 0.21,
+      "turnover_m": 11.1,
       "sma20": 10.38,
       "sma50": 10.858,
       "sma200": 12.772,
       "deduct_50": 12.57,
-      "atr20": 0.338,
+      "atr20": 0.34,
       "above_sma50": false,
       "high_52w": 16.2,
       "dist_52w_pct": 38.02,
@@ -85408,7 +85551,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.4%，2倍ATR止損約 9.364"
+          "note": "ATR20 佔股價 3.4%，2倍ATR止損約 9.360"
         },
         {
           "trader": "Jones",
@@ -85432,7 +85575,7 @@
         "raschke_10d_swing": 9.79,
         "darvas_20d_box": 9.79,
         "oneil_7pct": 9.337,
-        "dennis_2atr": 9.364,
+        "dennis_2atr": 9.36,
         "minervini_5pct": 9.538
       },
       "klines": [
@@ -86629,10 +86772,10 @@
         {
           "date": "2026-12-31",
           "open": 9.9,
-          "high": 10.05,
+          "high": 10.09,
           "low": 9.88,
           "close": 10.04,
-          "volume": 932500,
+          "volume": 1101500,
           "sma20": 10.38,
           "sma50": 10.858
         }
@@ -86653,12 +86796,14 @@
       "ret_5d": -1.98,
       "ret_20d": 2.98,
       "ret_50d": -10.73,
-      "volume": 642000,
+      "volume": 763000,
+      "vol_ratio": 0.16,
+      "turnover_m": 7.0,
       "sma20": 9.194,
       "sma50": 9.526,
       "sma200": 11.204,
       "deduct_50": 10.25,
-      "atr20": 0.253,
+      "atr20": 0.254,
       "above_sma50": false,
       "high_52w": 15.52,
       "dist_52w_pct": 41.04,
@@ -86701,7 +86846,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 8.643"
+          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 8.642"
         },
         {
           "trader": "Jones",
@@ -86725,7 +86870,7 @@
         "raschke_10d_swing": 9.03,
         "darvas_20d_box": 8.705,
         "oneil_7pct": 8.509,
-        "dennis_2atr": 8.643,
+        "dennis_2atr": 8.642,
         "minervini_5pct": 8.692
       },
       "klines": [
@@ -87922,10 +88067,10 @@
         {
           "date": "2026-12-31",
           "open": 9.065,
-          "high": 9.15,
+          "high": 9.155,
           "low": 9.03,
           "close": 9.15,
-          "volume": 642000,
+          "volume": 763000,
           "sma20": 9.194,
           "sma50": 9.526
         }
@@ -87941,24 +88086,26 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 1.15,
       "date": "2026-12-31",
-      "close": 17.85,
-      "ret_1d": -0.67,
-      "ret_5d": 0.62,
-      "ret_20d": 2.47,
-      "ret_50d": 13.91,
-      "volume": 700897,
-      "sma20": 17.627,
-      "sma50": 17.03,
-      "sma200": 17.246,
+      "close": 17.9,
+      "ret_1d": -0.39,
+      "ret_5d": 0.9,
+      "ret_20d": 2.76,
+      "ret_50d": 14.23,
+      "volume": 837697,
+      "vol_ratio": 0.17,
+      "turnover_m": 15.0,
+      "sma20": 17.63,
+      "sma50": 17.031,
+      "sma200": 17.247,
       "deduct_50": 15.67,
       "atr20": 0.376,
       "above_sma50": true,
       "high_52w": 22.34,
-      "dist_52w_pct": 20.1,
+      "dist_52w_pct": 19.87,
       "vcp_ratio": 0.2,
       "vol_dry_up": true,
       "stage2": false,
-      "vcp_pass": false,
+      "vcp_pass": true,
       "overall_signal": "觀望",
       "trader_comments": [
         {
@@ -87994,7 +88141,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 17.099"
+          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 17.149"
         },
         {
           "trader": "Jones",
@@ -88004,7 +88151,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (17.030) 之上"
+          "note": "守於關鍵技術位 SMA50 (17.031) 之上"
         },
         {
           "trader": "Livermore",
@@ -88017,9 +88164,9 @@
         "brandt_3d": 17.53,
         "raschke_10d_swing": 17.36,
         "darvas_20d_box": 17.0,
-        "oneil_7pct": 16.601,
-        "dennis_2atr": 17.099,
-        "minervini_5pct": 16.958
+        "oneil_7pct": 16.647,
+        "dennis_2atr": 17.149,
+        "minervini_5pct": 17.005
       },
       "klines": [
         {
@@ -89217,10 +89364,10 @@
           "open": 17.97,
           "high": 17.99,
           "low": 17.72,
-          "close": 17.85,
-          "volume": 700897,
-          "sma20": 17.627,
-          "sma50": 17.03
+          "close": 17.9,
+          "volume": 837697,
+          "sma20": 17.63,
+          "sma50": 17.031
         }
       ]
     },
@@ -89234,20 +89381,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.94,
       "date": "2026-12-31",
-      "close": 9.38,
-      "ret_1d": 0.91,
-      "ret_5d": -1.57,
-      "ret_20d": -9.46,
-      "ret_50d": -13.71,
-      "volume": 1264000,
-      "sma20": 10.134,
+      "close": 9.41,
+      "ret_1d": 1.24,
+      "ret_5d": -1.26,
+      "ret_20d": -9.17,
+      "ret_50d": -13.43,
+      "volume": 1676000,
+      "vol_ratio": 0.32,
+      "turnover_m": 15.8,
+      "sma20": 10.135,
       "sma50": 10.344,
       "sma200": 11.277,
       "deduct_50": 10.87,
-      "atr20": 0.392,
+      "atr20": 0.394,
       "above_sma50": false,
       "high_52w": 14.28,
-      "dist_52w_pct": 34.31,
+      "dist_52w_pct": 34.1,
       "vcp_ratio": 1.26,
       "vol_dry_up": true,
       "stage2": false,
@@ -89262,7 +89411,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -9.5% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -9.2% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -89287,7 +89436,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 4.2%，2倍ATR止損約 8.596"
+          "note": "ATR20 佔股價 4.2%，2倍ATR止損約 8.622"
         },
         {
           "trader": "Jones",
@@ -89310,9 +89459,9 @@
         "brandt_3d": 9.19,
         "raschke_10d_swing": 8.9,
         "darvas_20d_box": 8.9,
-        "oneil_7pct": 8.723,
-        "dennis_2atr": 8.596,
-        "minervini_5pct": 8.911
+        "oneil_7pct": 8.751,
+        "dennis_2atr": 8.622,
+        "minervini_5pct": 8.939
       },
       "klines": [
         {
@@ -90508,11 +90657,11 @@
         {
           "date": "2026-12-31",
           "open": 9.28,
-          "high": 9.405,
+          "high": 9.44,
           "low": 9.24,
-          "close": 9.38,
-          "volume": 1264000,
-          "sma20": 10.134,
+          "close": 9.41,
+          "volume": 1676000,
+          "sma20": 10.135,
           "sma50": 10.344
         }
       ]
@@ -90527,20 +90676,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.94,
       "date": "2026-12-31",
-      "close": 30.44,
-      "ret_1d": 2.15,
-      "ret_5d": -2.69,
-      "ret_20d": -0.2,
-      "ret_50d": -2.62,
-      "volume": 684000,
-      "sma20": 31.369,
-      "sma50": 29.137,
-      "sma200": 35.279,
+      "close": 30.82,
+      "ret_1d": 3.42,
+      "ret_5d": -1.47,
+      "ret_20d": 1.05,
+      "ret_50d": -1.41,
+      "volume": 890230,
+      "vol_ratio": 0.37,
+      "turnover_m": 27.4,
+      "sma20": 31.388,
+      "sma50": 29.144,
+      "sma200": 35.281,
       "deduct_50": 31.26,
-      "atr20": 1.753,
+      "atr20": 1.774,
       "above_sma50": true,
       "high_52w": 57.6,
-      "dist_52w_pct": 47.15,
+      "dist_52w_pct": 46.49,
       "vcp_ratio": 0.3,
       "vol_dry_up": true,
       "stage2": false,
@@ -90580,7 +90731,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 5.8%，2倍ATR止損約 26.934"
+          "note": "ATR20 佔股價 5.8%，2倍ATR止損約 27.272"
         },
         {
           "trader": "Jones",
@@ -90590,7 +90741,7 @@
         {
           "trader": "Kovner",
           "status": "偏多防守",
-          "note": "守於關鍵技術位 SMA50 (29.137) 之上"
+          "note": "守於關鍵技術位 SMA50 (29.144) 之上"
         },
         {
           "trader": "Livermore",
@@ -90603,9 +90754,9 @@
         "brandt_3d": 29.48,
         "raschke_10d_swing": 29.48,
         "darvas_20d_box": 28.98,
-        "oneil_7pct": 28.309,
-        "dennis_2atr": 26.934,
-        "minervini_5pct": 28.918
+        "oneil_7pct": 28.663,
+        "dennis_2atr": 27.272,
+        "minervini_5pct": 29.279
       },
       "klines": [
         {
@@ -91801,12 +91952,12 @@
         {
           "date": "2026-12-31",
           "open": 29.8,
-          "high": 30.48,
+          "high": 30.9,
           "low": 29.48,
-          "close": 30.44,
-          "volume": 684000,
-          "sma20": 31.369,
-          "sma50": 29.137
+          "close": 30.82,
+          "volume": 890230,
+          "sma20": 31.388,
+          "sma50": 29.144
         }
       ]
     },
@@ -91820,12 +91971,14 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.89,
       "date": "2026-12-31",
-      "close": 2.695,
-      "ret_1d": -0.19,
-      "ret_5d": -2.88,
-      "ret_20d": 1.32,
-      "ret_50d": -8.18,
-      "volume": 10078901,
+      "close": 2.69,
+      "ret_1d": -0.37,
+      "ret_5d": -3.06,
+      "ret_20d": 1.13,
+      "ret_50d": -8.35,
+      "volume": 11042901,
+      "vol_ratio": 0.14,
+      "turnover_m": 29.7,
       "sma20": 2.719,
       "sma50": 2.783,
       "sma200": 3.447,
@@ -91833,7 +91986,7 @@
       "atr20": 0.077,
       "above_sma50": false,
       "high_52w": 7.91,
-      "dist_52w_pct": 65.93,
+      "dist_52w_pct": 65.99,
       "vcp_ratio": 0.29,
       "vol_dry_up": true,
       "stage2": false,
@@ -91873,7 +92026,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 2.541"
+          "note": "ATR20 佔股價 2.9%，2倍ATR止損約 2.537"
         },
         {
           "trader": "Jones",
@@ -91896,9 +92049,9 @@
         "brandt_3d": 2.66,
         "raschke_10d_swing": 2.66,
         "darvas_20d_box": 2.585,
-        "oneil_7pct": 2.506,
-        "dennis_2atr": 2.541,
-        "minervini_5pct": 2.56
+        "oneil_7pct": 2.502,
+        "dennis_2atr": 2.537,
+        "minervini_5pct": 2.556
       },
       "klines": [
         {
@@ -93096,8 +93249,8 @@
           "open": 2.7,
           "high": 2.705,
           "low": 2.665,
-          "close": 2.695,
-          "volume": 10078901,
+          "close": 2.69,
+          "volume": 11042901,
           "sma20": 2.719,
           "sma50": 2.783
         }
@@ -93113,20 +93266,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.85,
       "date": "2026-12-31",
-      "close": 4.835,
-      "ret_1d": -0.72,
-      "ret_5d": 3.2,
-      "ret_20d": 6.73,
-      "ret_50d": 6.73,
-      "volume": 3419500,
-      "sma20": 4.602,
+      "close": 4.85,
+      "ret_1d": -0.41,
+      "ret_5d": 3.52,
+      "ret_20d": 7.06,
+      "ret_50d": 7.06,
+      "volume": 4216000,
+      "vol_ratio": 0.72,
+      "turnover_m": 20.4,
+      "sma20": 4.603,
       "sma50": 4.547,
       "sma200": 4.769,
       "deduct_50": 4.53,
       "atr20": 0.103,
       "above_sma50": true,
       "high_52w": 6.53,
-      "dist_52w_pct": 25.96,
+      "dist_52w_pct": 25.73,
       "vcp_ratio": 0.72,
       "vol_dry_up": false,
       "stage2": false,
@@ -93166,7 +93321,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 4.629"
+          "note": "ATR20 佔股價 2.1%，2倍ATR止損約 4.644"
         },
         {
           "trader": "Jones",
@@ -93189,9 +93344,9 @@
         "brandt_3d": 4.64,
         "raschke_10d_swing": 4.515,
         "darvas_20d_box": 4.355,
-        "oneil_7pct": 4.497,
-        "dennis_2atr": 4.629,
-        "minervini_5pct": 4.593
+        "oneil_7pct": 4.51,
+        "dennis_2atr": 4.644,
+        "minervini_5pct": 4.607
       },
       "klines": [
         {
@@ -94389,9 +94544,9 @@
           "open": 4.88,
           "high": 4.895,
           "low": 4.795,
-          "close": 4.835,
-          "volume": 3419500,
-          "sma20": 4.602,
+          "close": 4.85,
+          "volume": 4216000,
+          "sma20": 4.603,
           "sma50": 4.547
         }
       ]
@@ -94406,20 +94561,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.83,
       "date": "2026-12-31",
-      "close": 6.745,
-      "ret_1d": 0.0,
-      "ret_5d": -0.88,
-      "ret_20d": -3.23,
-      "ret_50d": -6.58,
-      "volume": 550353,
-      "sma20": 6.8,
+      "close": 6.74,
+      "ret_1d": -0.07,
+      "ret_5d": -0.96,
+      "ret_20d": -3.3,
+      "ret_50d": -6.65,
+      "volume": 678353,
+      "vol_ratio": 0.16,
+      "turnover_m": 4.6,
+      "sma20": 6.799,
       "sma50": 7.005,
       "sma200": 8.453,
       "deduct_50": 7.22,
       "atr20": 0.195,
       "above_sma50": false,
       "high_52w": 13.72,
-      "dist_52w_pct": 50.84,
+      "dist_52w_pct": 50.87,
       "vcp_ratio": 0.23,
       "vol_dry_up": true,
       "stage2": false,
@@ -94459,7 +94616,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 2.9%，2倍ATR止損約 6.354"
+          "note": "ATR20 佔股價 2.9%，2倍ATR止損約 6.349"
         },
         {
           "trader": "Jones",
@@ -94482,9 +94639,9 @@
         "brandt_3d": 6.63,
         "raschke_10d_swing": 6.58,
         "darvas_20d_box": 6.555,
-        "oneil_7pct": 6.273,
-        "dennis_2atr": 6.354,
-        "minervini_5pct": 6.408
+        "oneil_7pct": 6.268,
+        "dennis_2atr": 6.349,
+        "minervini_5pct": 6.403
       },
       "klines": [
         {
@@ -95682,9 +95839,9 @@
           "open": 6.68,
           "high": 6.835,
           "low": 6.665,
-          "close": 6.745,
-          "volume": 550353,
-          "sma20": 6.8,
+          "close": 6.74,
+          "volume": 678353,
+          "sma20": 6.799,
           "sma50": 7.005
         }
       ]
@@ -95705,6 +95862,8 @@
       "ret_20d": 0.0,
       "ret_50d": 0.0,
       "volume": 0,
+      "vol_ratio": null,
+      "turnover_m": 0.0,
       "sma20": 6.075,
       "sma50": 6.075,
       "sma200": 7.021,
@@ -96992,20 +97151,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.76,
       "date": "2026-12-31",
-      "close": 3.595,
-      "ret_1d": -0.96,
-      "ret_5d": -1.64,
-      "ret_20d": 17.68,
-      "ret_50d": 13.05,
-      "volume": 981866,
-      "sma20": 3.423,
+      "close": 3.585,
+      "ret_1d": -1.24,
+      "ret_5d": -1.92,
+      "ret_20d": 17.35,
+      "ret_50d": 12.74,
+      "volume": 1236666,
+      "vol_ratio": 0.07,
+      "turnover_m": 4.4,
+      "sma20": 3.422,
       "sma50": 3.298,
       "sma200": 3.431,
       "deduct_50": 3.18,
       "atr20": 0.133,
       "above_sma50": true,
       "high_52w": 5.68,
-      "dist_52w_pct": 36.71,
+      "dist_52w_pct": 36.88,
       "vcp_ratio": 0.63,
       "vol_dry_up": true,
       "stage2": false,
@@ -97045,7 +97206,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 3.330"
+          "note": "ATR20 佔股價 3.7%，2倍ATR止損約 3.320"
         },
         {
           "trader": "Jones",
@@ -97068,9 +97229,9 @@
         "brandt_3d": 3.575,
         "raschke_10d_swing": 3.39,
         "darvas_20d_box": 3.0,
-        "oneil_7pct": 3.343,
-        "dennis_2atr": 3.33,
-        "minervini_5pct": 3.415
+        "oneil_7pct": 3.334,
+        "dennis_2atr": 3.32,
+        "minervini_5pct": 3.406
       },
       "klines": [
         {
@@ -98268,9 +98429,9 @@
           "open": 3.63,
           "high": 3.655,
           "low": 3.575,
-          "close": 3.595,
-          "volume": 981866,
-          "sma20": 3.423,
+          "close": 3.585,
+          "volume": 1236666,
+          "sma20": 3.422,
           "sma50": 3.298
         }
       ]
@@ -98285,20 +98446,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.7,
       "date": "2026-12-31",
-      "close": 88.35,
-      "ret_1d": 3.82,
-      "ret_5d": -7.29,
-      "ret_20d": -16.02,
-      "ret_50d": -47.97,
-      "volume": 169672,
-      "sma20": 97.208,
-      "sma50": 101.804,
-      "sma200": 190.918,
+      "close": 87.8,
+      "ret_1d": 3.17,
+      "ret_5d": -7.87,
+      "ret_20d": -16.54,
+      "ret_50d": -48.29,
+      "volume": 205272,
+      "vol_ratio": 0.22,
+      "turnover_m": 18.0,
+      "sma20": 97.18,
+      "sma50": 101.793,
+      "sma200": 190.915,
       "deduct_50": 169.8,
-      "atr20": 5.58,
+      "atr20": 5.598,
       "above_sma50": false,
       "high_52w": 376.8,
-      "dist_52w_pct": 76.55,
+      "dist_52w_pct": 76.7,
       "vcp_ratio": 0.15,
       "vol_dry_up": true,
       "stage2": false,
@@ -98313,7 +98476,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -16.0% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -16.5% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -98338,7 +98501,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 6.3%，2倍ATR止損約 77.190"
+          "note": "ATR20 佔股價 6.4%，2倍ATR止損約 76.605"
         },
         {
           "trader": "Jones",
@@ -98361,9 +98524,9 @@
         "brandt_3d": 84.0,
         "raschke_10d_swing": 84.0,
         "darvas_20d_box": 84.0,
-        "oneil_7pct": 82.165,
-        "dennis_2atr": 77.19,
-        "minervini_5pct": 83.932
+        "oneil_7pct": 81.654,
+        "dennis_2atr": 76.605,
+        "minervini_5pct": 83.41
       },
       "klines": [
         {
@@ -99559,12 +99722,12 @@
         {
           "date": "2026-12-31",
           "open": 85.0,
-          "high": 88.5,
+          "high": 88.85,
           "low": 84.0,
-          "close": 88.35,
-          "volume": 169672,
-          "sma20": 97.208,
-          "sma50": 101.804
+          "close": 87.8,
+          "volume": 205272,
+          "sma20": 97.18,
+          "sma50": 101.793
         }
       ]
     },
@@ -99578,12 +99741,14 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.66,
       "date": "2026-12-31",
-      "close": 4.3,
-      "ret_1d": 0.82,
-      "ret_5d": 0.82,
-      "ret_20d": 5.26,
-      "ret_50d": -6.01,
-      "volume": 1503000,
+      "close": 4.29,
+      "ret_1d": 0.59,
+      "ret_5d": 0.59,
+      "ret_20d": 5.02,
+      "ret_50d": -6.23,
+      "volume": 1877500,
+      "vol_ratio": 0.36,
+      "turnover_m": 8.1,
       "sma20": 4.207,
       "sma50": 4.235,
       "sma200": 5.18,
@@ -99591,7 +99756,7 @@
       "atr20": 0.135,
       "above_sma50": true,
       "high_52w": 8.18,
-      "dist_52w_pct": 47.43,
+      "dist_52w_pct": 47.56,
       "vcp_ratio": 0.39,
       "vol_dry_up": false,
       "stage2": false,
@@ -99631,7 +99796,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 3.2%，2倍ATR止損約 4.029"
+          "note": "ATR20 佔股價 3.2%，2倍ATR止損約 4.019"
         },
         {
           "trader": "Jones",
@@ -99654,9 +99819,9 @@
         "brandt_3d": 4.23,
         "raschke_10d_swing": 4.11,
         "darvas_20d_box": 3.915,
-        "oneil_7pct": 3.999,
-        "dennis_2atr": 4.029,
-        "minervini_5pct": 4.085
+        "oneil_7pct": 3.99,
+        "dennis_2atr": 4.019,
+        "minervini_5pct": 4.075
       },
       "klines": [
         {
@@ -100854,8 +101019,8 @@
           "open": 4.23,
           "high": 4.33,
           "low": 4.23,
-          "close": 4.3,
-          "volume": 1503000,
+          "close": 4.29,
+          "volume": 1877500,
           "sma20": 4.207,
           "sma50": 4.235
         }
@@ -100871,20 +101036,22 @@
       "sector": "醫療保健業",
       "hsbio_weight_pct": 0.07,
       "date": "2026-12-31",
-      "close": 31.96,
-      "ret_1d": -4.25,
-      "ret_5d": -33.97,
-      "ret_20d": -62.02,
-      "ret_50d": -85.73,
-      "volume": 670600,
-      "sma20": 56.543,
-      "sma50": 92.016,
+      "close": 31.48,
+      "ret_1d": -5.69,
+      "ret_5d": -34.96,
+      "ret_20d": -62.59,
+      "ret_50d": -85.95,
+      "volume": 762650,
+      "vol_ratio": 0.73,
+      "turnover_m": 24.0,
+      "sma20": 56.519,
+      "sma50": 92.006,
       "sma200": null,
       "deduct_50": 224.0,
       "atr20": 8.014,
       "above_sma50": false,
       "high_52w": 765.5,
-      "dist_52w_pct": 95.82,
+      "dist_52w_pct": 95.89,
       "vcp_ratio": 0.22,
       "vol_dry_up": false,
       "stage2": false,
@@ -100899,7 +101066,7 @@
         {
           "trader": "O'Neil",
           "status": "賣出警示",
-          "note": "近20日回撤 -62.0% 已觸及固定比例風控警戒"
+          "note": "近20日回撤 -62.6% 已觸及固定比例風控警戒"
         },
         {
           "trader": "Kullamägi",
@@ -100924,7 +101091,7 @@
         {
           "trader": "Dennis",
           "status": "風控計算",
-          "note": "ATR20 佔股價 25.1%，2倍ATR止損約 15.932"
+          "note": "ATR20 佔股價 25.5%，2倍ATR止損約 15.452"
         },
         {
           "trader": "Jones",
@@ -100947,9 +101114,9 @@
         "brandt_3d": 30.6,
         "raschke_10d_swing": 30.6,
         "darvas_20d_box": 30.6,
-        "oneil_7pct": 29.723,
-        "dennis_2atr": 15.932,
-        "minervini_5pct": 30.362
+        "oneil_7pct": 29.276,
+        "dennis_2atr": 15.452,
+        "minervini_5pct": 29.906
       },
       "klines": [
         {
@@ -102147,10 +102314,10 @@
           "open": 34.1,
           "high": 34.76,
           "low": 30.6,
-          "close": 31.96,
-          "volume": 670600,
-          "sma20": 56.543,
-          "sma50": 92.016
+          "close": 31.48,
+          "volume": 762650,
+          "sma20": 56.519,
+          "sma50": 92.006
         }
       ]
     }
