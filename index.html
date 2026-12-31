@@ -40,6 +40,27 @@
       padding: 14px;
       margin-bottom: 16px;
     }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.active {
+      background: var(--up);
+      color: #06221f;
+      border-color: var(--up);
+      font-weight: 700;
+    }
     #chart { width: 100%; height: 420px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -122,11 +143,17 @@
   </div>
 
   <div class="card table-wrap">
+    <div class="toolbar">
+      <button class="btn active" data-filter="all">全部</button>
+      <button class="btn" data-filter="core">核心觀察</button>
+      <button class="btn" data-filter="hsbio">HSBio 成份股</button>
+    </div>
     <table>
       <thead>
         <tr>
           <th>代碼</th>
           <th>名稱</th>
+          <th>HSBio權重%</th>
           <th>綜合狀況</th>
           <th>收市價</th>
           <th>1D%</th>
@@ -152,6 +179,7 @@
   <script>
     const chart = echarts.init(document.getElementById("chart"));
     let allStocks = [];
+    let currentFilter = "all";
 
     const fmt = (v, suffix = "") => (v === null || v === undefined ? "-" : `${v}${suffix}`);
     const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
@@ -237,21 +265,18 @@
         : `<div class="comment-note">尚未生成評論，請重跑 GitHub Actions。</div>`;
     }
 
-    async function init() {
-      const res = await fetch("./data/latest.json?t=" + Date.now());
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} (${res.url})`);
-      }
-      const data = await res.json();
-      allStocks = data.stocks || [];
-      document.getElementById("meta").textContent =
-        `更新時間：${data.updated_at_hkt} ｜ 股票數：${data.count}`;
+    function renderTable() {
+      const filtered = allStocks.filter(s => {
+        if (currentFilter === "all") return true;
+        return Array.isArray(s.groups) && s.groups.includes(currentFilter);
+      });
 
       const tbody = document.getElementById("tbody");
-      tbody.innerHTML = allStocks.map((s, idx) => `
-        <tr class="stock-row ${idx === 0 ? "active" : ""}" data-idx="${idx}">
+      tbody.innerHTML = filtered.map((s, idx) => `
+        <tr class="stock-row ${idx === 0 ? "active" : ""}" data-code="${s.code}">
           <td>${s.code}</td>
           <td>${s.name}</td>
+          <td>${fmt(s.hsbio_weight_pct, "%")}</td>
           <td><span class="badge ${sigClass(s.overall_signal)}">${s.overall_signal || "-"}</span></td>
           <td>${fmt(s.close)}</td>
           <td class="${cls(s.ret_1d)}">${fmt(s.ret_1d, "%")}</td>
@@ -275,11 +300,32 @@
         tr.addEventListener("click", () => {
           tbody.querySelectorAll("tr.stock-row").forEach(r => r.classList.remove("active"));
           tr.classList.add("active");
-          renderChart(allStocks[Number(tr.dataset.idx)]);
+          const found = filtered.find(x => x.code === tr.dataset.code);
+          if (found) renderChart(found);
         });
       });
 
-      if (allStocks.length > 0) renderChart(allStocks[0]);
+      if (filtered.length > 0) renderChart(filtered[0]);
+    }
+
+    async function init() {
+      const res = await fetch("./data/latest.json?t=" + Date.now());
+      if (!res.ok) throw new Error(`HTTP ${res.status} (${res.url})`);
+      const data = await res.json();
+      allStocks = data.stocks || [];
+      document.getElementById("meta").textContent =
+        `更新時間：${data.updated_at_hkt} ｜ 股票數：${data.count}`;
+
+      document.querySelectorAll(".toolbar .btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".toolbar .btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          renderTable();
+        });
+      });
+
+      renderTable();
       window.addEventListener("resize", () => chart.resize());
     }
 
