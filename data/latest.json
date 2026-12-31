@@ -1,5 +1,5 @@
 {
-  "updated_at_hkt": "2026-12-31 09:02:06 HKT",
+  "updated_at_hkt": "2026-12-31 09:12:19 HKT",
   "count": 12,
   "stocks": [
     {
@@ -25,6 +25,59 @@
       "vol_dry_up": true,
       "stage2": true,
       "vcp_pass": true,
+      "overall_signal": "持有觀察",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "買入觀察",
+          "note": "Stage 2 + VCP收縮 + 量縮，可等突破樞紐位分批試單"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 5.910 應快速止損"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 5.910，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 5.800 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 5.800"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 3.0%，2倍ATR止損約 5.785"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (5.614) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 5.91,
         "brandt_3d": 5.91,
@@ -1260,6 +1313,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 1.380 應快速止損"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 1.320，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 1.320 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 1.200"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 3.2%，2倍ATR止損約 1.307"
+        },
+        {
+          "trader": "Jones",
+          "status": "持有",
+          "note": "近20日有明確推動力，符合趨勢資金效率"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (1.258) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 1.38,
         "brandt_3d": 1.32,
@@ -2495,6 +2601,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 51.450 作防守"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 51.100，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 49.080 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 49.080"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 1.7%，2倍ATR止損約 50.831"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (50.980) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 51.45,
         "brandt_3d": 51.1,
@@ -3730,6 +3889,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "偏賣出",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "賣出/觀望",
+          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "賣出警示",
+          "note": "近20日回撤 -8.2% 已觸及固定比例風控警戒"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 28.220 應快速止損"
+        },
+        {
+          "trader": "Brandt",
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 28.220，注意短線轉弱"
+        },
+        {
+          "trader": "Raschke",
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 28.220 代表波段轉弱"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 28.220"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 5.9%，2倍ATR止損約 25.514"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏空/離場",
+          "note": "關鍵均線技術位失守，等待重上再議"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 28.22,
         "brandt_3d": 28.22,
@@ -4965,6 +5177,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "賣出/觀望",
+          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 345.800 作防守"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 345.800，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 337.600 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 334.200"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 2.8%，2倍ATR止損約 333.160"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏空/離場",
+          "note": "關鍵均線技術位失守，等待重上再議"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 345.8,
         "brandt_3d": 345.8,
@@ -6200,6 +6465,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 68.250 應快速止損"
+        },
+        {
+          "trader": "Brandt",
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 68.250，注意短線轉弱"
+        },
+        {
+          "trader": "Raschke",
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 68.250 代表波段轉弱"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 58.450"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 6.8%，2倍ATR止損約 59.255"
+        },
+        {
+          "trader": "Jones",
+          "status": "持有",
+          "note": "近20日有明確推動力，符合趨勢資金效率"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (67.015) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 68.25,
         "brandt_3d": 68.25,
@@ -7435,6 +7753,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "偏賣出",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "賣出/觀望",
+          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 33.020 應快速止損"
+        },
+        {
+          "trader": "Brandt",
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 33.020，注意短線轉弱"
+        },
+        {
+          "trader": "Raschke",
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 33.020 代表波段轉弱"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 33.020"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 5.7%，2倍ATR止損約 30.564"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏空/離場",
+          "note": "關鍵均線技術位失守，等待重上再議"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 33.02,
         "brandt_3d": 33.02,
@@ -8670,6 +9041,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": true,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "賣出/觀望",
+          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 22.640 作防守"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 22.500，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 21.880 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 21.880"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 1.4%，2倍ATR止損約 22.042"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏空/離場",
+          "note": "關鍵均線技術位失守，等待重上再議"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 22.64,
         "brandt_3d": 22.5,
@@ -9905,6 +10329,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "偏賣出",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "賣出/觀望",
+          "note": "跌破 SMA50 失去強勢結構，不宜戀戰"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "觀望/離場",
+          "note": "短線動能未啟動，若跌破當日低點 3.436 應快速止損"
+        },
+        {
+          "trader": "Brandt",
+          "status": "偏賣出",
+          "note": "貼近或失守3日低點 3.410，注意短線轉弱"
+        },
+        {
+          "trader": "Raschke",
+          "status": "謹慎/賣出",
+          "note": "若有效跌破10日回調低點 3.410 代表波段轉弱"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 3.364"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 2.6%，2倍ATR止損約 3.266"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏空/離場",
+          "note": "關鍵均線技術位失守，等待重上再議"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 3.436,
         "brandt_3d": 3.41,
@@ -11140,6 +11617,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 1.170 作防守"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 1.135，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 1.110 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 1.110"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 2.0%，2倍ATR止損約 1.157"
+        },
+        {
+          "trader": "Jones",
+          "status": "觀察",
+          "note": "若短期內未見動能突破，考慮換股"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (1.165) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 1.17,
         "brandt_3d": 1.135,
@@ -12375,6 +12905,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 5.445 作防守"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 5.235，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 4.905 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 4.905"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 2.2%，2倍ATR止損約 5.341"
+        },
+        {
+          "trader": "Jones",
+          "status": "持有",
+          "note": "近20日有明確推動力，符合趨勢資金效率"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (5.094) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 5.445,
         "brandt_3d": 5.235,
@@ -13610,6 +14193,59 @@
       "vol_dry_up": true,
       "stage2": false,
       "vcp_pass": false,
+      "overall_signal": "觀望",
+      "trader_comments": [
+        {
+          "trader": "Minervini",
+          "status": "持有防守",
+          "note": "結構尚可但未出現理想收縮，設緊硬性止損"
+        },
+        {
+          "trader": "O'Neil",
+          "status": "中性觀察",
+          "note": "等待接近新高區或放量突破再作決定"
+        },
+        {
+          "trader": "Kullamägi",
+          "status": "持有/短炒",
+          "note": "企穩20日線且短線動能向上，以當日低點 41.180 作防守"
+        },
+        {
+          "trader": "Brandt",
+          "status": "持有防守",
+          "note": "守住3日低點 40.160，可續抱並隨低點上移追蹤"
+        },
+        {
+          "trader": "Raschke",
+          "status": "持有/低吸",
+          "note": "波段結構完整，回調不破10日低點 35.600 仍偏多"
+        },
+        {
+          "trader": "Darvas",
+          "status": "箱體觀察",
+          "note": "處於20日箱體內震盪，防守位 33.400"
+        },
+        {
+          "trader": "Dennis",
+          "status": "風控計算",
+          "note": "ATR20 佔股價 4.4%，2倍ATR止損約 37.624"
+        },
+        {
+          "trader": "Jones",
+          "status": "持有",
+          "note": "近20日有明確推動力，符合趨勢資金效率"
+        },
+        {
+          "trader": "Kovner",
+          "status": "偏多防守",
+          "note": "守於關鍵技術位 SMA50 (36.137) 之上"
+        },
+        {
+          "trader": "Livermore",
+          "status": "耐心等待",
+          "note": "未到關鍵樞紐確認點，不輕易提前重倉"
+        }
+      ],
       "stops": {
         "kullamagi_lod": 41.18,
         "brandt_3d": 40.16,
