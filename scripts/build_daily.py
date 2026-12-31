@@ -25,6 +25,53 @@ CORE_WATCHLIST = [
     ("01651", "津上機床中國"),
 ]
 
+# 新增 43 隻機械人 / AI 生態股 (代碼, 名稱, 細分板塊)
+ROBOTICS_WATCHLIST = [
+    ("03952", "來福諧波", "核心零部件"),
+    ("02590", "極智嘉-W", "機械人本體"),
+    ("02432", "越疆", "機械人本體"),
+    ("09880", "優必選", "機械人本體"),
+    ("00179", "德昌電機控股", "核心零部件"),
+    ("01651", "津上機床中國", "工業自動化"),
+    ("02050", "三花智控", "核心零部件"),
+    ("02692", "兆威機電", "核心零部件"),
+    ("00558", "力勁科技", "核心零部件"),
+    ("01286", "鷹普精密", "核心零部件"),
+    ("02525", "禾賽-W", "感測器與視覺"),
+    ("00992", "聯想集團", "跨界生態與巨頭"),
+    ("00068", "群核科技", "AI晶片與算法"),
+    ("02018", "瑞聲科技", "感測器與視覺"),
+    ("06600", "臥安機械人", "機械人本體"),
+    ("01478", "丘鈦科技", "感測器與視覺"),
+    ("06810", "商米科技-W", "AI晶片與算法"),
+    ("01316", "耐世特", "核心零部件"),
+    ("01415", "高偉電子", "感測器與視覺"),
+    ("00425", "敏實集團", "核心零部件"),
+    ("02382", "舜宇光學科技", "感測器與視覺"),
+    ("06088", "鴻騰精密", "感測器與視覺"),
+    ("09660", "地平線機器人-W", "AI晶片與算法"),
+    ("01810", "小米集團-W", "跨界生態與巨頭"),
+    ("02533", "黑芝麻智能", "AI晶片與算法"),
+    ("02498", "速騰聚創", "感測器與視覺"),
+    ("00285", "比亞迪電子", "工業自動化"),
+    ("06682", "第四範式", "AI晶片與算法"),
+    ("00175", "吉利汽車", "跨界生態與巨頭"),
+    ("02015", "理想汽車-W", "跨界生態與巨頭"),
+    ("00697", "首程控股", "跨界生態與巨頭"),
+    ("01211", "比亞迪股份", "跨界生態與巨頭"),
+    ("01157", "中聯重科", "工業自動化"),
+    ("00020", "商湯-W", "AI晶片與算法"),
+    ("01882", "海天國際", "工業自動化"),
+    ("09868", "小鵬汽車-W", "跨界生態與巨頭"),
+    ("02252", "微創機器人-B", "機械人本體"),
+    ("02121", "創新奇智", "AI晶片與算法"),
+    ("02675", "精鋒醫療-B", "機械人本體"),
+    ("03275", "微億智造", "機械人本體"),
+    ("02563", "樂動機器人", "機械人本體"),
+    ("00631", "三一國際", "工業自動化"),
+    ("01392", "海清智元", "AI晶片與算法"),
+]
+
 CSV_FILENAME = "hsbio_constituents_20261130.csv"
 
 
@@ -74,15 +121,34 @@ def find_csv_candidates() -> list[Path]:
 def load_universe() -> list[dict]:
     universe: dict[str, dict] = {}
 
+    # 1. 核心觀察股
     for code, name in CORE_WATCHLIST:
         c5 = norm_code5(code)
         universe[c5] = {
             "code": c5,
             "name": name,
             "groups": ["core"],
+            "sector": None,
             "hsbio_weight_pct": None,
         }
 
+    # 2. 機械人 / AI 板塊股（與核心股重複者會自動合併標籤）
+    for code, name, sector in ROBOTICS_WATCHLIST:
+        c5 = norm_code5(code)
+        if c5 in universe:
+            if "robotics" not in universe[c5]["groups"]:
+                universe[c5]["groups"].append("robotics")
+            universe[c5]["sector"] = sector
+        else:
+            universe[c5] = {
+                "code": c5,
+                "name": name,
+                "groups": ["robotics"],
+                "sector": sector,
+                "hsbio_weight_pct": None,
+            }
+
+    # 3. HSBio 成份股（自動支援 JSON 或 CSV）
     candidates = find_csv_candidates()
     csv_path = candidates[0] if candidates else None
     loaded_rows = 0
@@ -132,6 +198,7 @@ def load_universe() -> list[dict]:
                     "code": c5,
                     "name": name,
                     "groups": ["hsbio"],
+                    "sector": "醫療保健業",
                     "hsbio_weight_pct": weight_val,
                 }
 
@@ -435,6 +502,7 @@ def main() -> None:
                     "ticker": ticker,
                     "name": name,
                     "groups": item["groups"],
+                    "sector": item.get("sector"),
                     "hsbio_weight_pct": item["hsbio_weight_pct"],
                     **metrics,
                 }
