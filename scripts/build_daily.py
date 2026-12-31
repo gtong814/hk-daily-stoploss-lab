@@ -1,3 +1,55 @@
+import json
+import os
+from datetime import datetime, timezone, timedelta
+
+import numpy as np
+import pandas as pd
+import yfinance as yf
+
+HKT = timezone(timedelta(hours=8))
+
+WATCHLIST = [
+    ("01177", "中國生物製藥"),
+    ("00697", "首程控股"),
+    ("02318", "中國平安"),
+    ("06693", "赤峰黃金"),
+    ("00700", "騰訊控股"),
+    ("09880", "優必選"),
+    ("02276", "康耐特光學"),
+    ("02800", "盈富基金"),
+    ("03033", "南方恒生科技"),
+    ("01508", "中國再保險"),
+    ("01339", "中國人民保險集團"),
+    ("01651", "津上機床中國"),
+]
+
+
+def to_hk_ticker(code: str) -> str:
+    digits = "".join(ch for ch in str(code) if ch.isdigit())
+    return f"{int(digits):04d}.HK"
+
+
+def normalize_df(raw: pd.DataFrame) -> pd.DataFrame:
+    if raw is None or raw.empty:
+        return pd.DataFrame()
+    df = raw.copy()
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
+    df = df.rename(columns=str.lower)
+    needed = {"open", "high", "low", "close", "volume"}
+    if not needed.issubset(set(df.columns)):
+        return pd.DataFrame()
+    df = df.dropna(subset=["open", "high", "low", "close"]).copy()
+    df.index = pd.to_datetime(df.index).tz_localize(None)
+    return df.sort_index()
+
+
+def safe_round(val, digits=3):
+    if val is None or pd.isna(val) or not np.isfinite(val):
+        return None
+    return round(float(val), digits)
+
+
 def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
     df = df.copy()
 
@@ -28,11 +80,11 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
     low_today = float(last["low"])
     atr20 = float(last["atr20"]) if pd.notna(last["atr20"]) else None
 
-    # === 52 週新高距離 ===
+    # 52 週新高距離
     high_52w = float(df["high"].tail(252).max())
     dist_52w_pct = (high_52w - close) / high_52w * 100.0 if high_52w > 0 else None
 
-    # === VCP 波幅收窄（近 10 日振幅 / 前 50 日基準振幅）===
+    # VCP 波幅收窄（近 10 日振幅 / 前 50 日基準振幅）
     short_df = df.tail(10)
     base_df = df.iloc[-60:-10] if len(df) >= 60 else df.iloc[:-10]
 
@@ -62,14 +114,14 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
         and (sma200_prev5 is None or sma200_val >= sma200_prev5)
     )
 
-    # 綜合 VCP 觀察標記（距 52W 高點 <= 20% 且波幅收縮 <= 0.65 且量縮）
+    # 綜合 VCP 觀察標記
     vcp_pass = (
         dist_52w_pct is not None and dist_52w_pct <= 20.0
         and vcp_ratio is not None and vcp_ratio <= 0.65
         and bool(vol_dry_up)
     )
 
-    # 經典止損位參考（以最新收市為基準價）
+    # 經典止損位參考
     low_3d = float(df["low"].tail(3).min())
     low_10d = float(df["low"].tail(10).min())
     low_20d = float(df["low"].tail(20).min())
@@ -123,3 +175,51 @@ def compute_indicators_and_stops(df: pd.DataFrame) -> dict:
         "stops": stops,
         "klines": klines,
     }
+
+
+def main():
+    os.makedirs("data", exist_ok=True)
+    items = []
+
+    for code5, name in WATCHLIST:
+        ticker = to_hk_ticker(code5)
+        try:
+            raw = yf.download(
+                ticker,
+                period="1y",
+                interval="1d",
+                auto_adjust=False,
+                progress=False,
+            )
+            df = normalize_df(raw)
+            if len(df) < 25:
+                print(f"[SKIP] {code5} ({ticker}): insufficient rows ({len(df)})")
+                continue
+
+            metrics = compute_indicators_and_stops(df)
+            items.append(
+                {
+                    "code": code5,
+                    "ticker": ticker,
+                    "name": name,
+                    **metrics,
+                }
+            )
+            print(f"[OK] {code5} {name} close={metrics['close']} date={metrics['date']}")
+        except Exception as e:
+            print(f"[ERR] {code5} ({ticker}): {e}")
+
+    payload = {
+        "updated_at_hkt": datetime.now(HKT).strftime("%Y-%m-%d %H:%M:%S HKT"),
+        "count": len(items),
+        "stocks": items,
+    }
+
+    with open("data/latest.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    print(f"Saved data/latest.json with {len(items)} stocks.")
+
+
+if __name__ == "__main__":
+    main()
