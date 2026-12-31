@@ -13,6 +13,7 @@
       --muted: #94a3b8;
       --up: #26a69a;    /* 綠升 */
       --down: #ef5350;  /* 紅跌 */
+      --warn: #f59e0b;
       --border: #334155;
     }
     body {
@@ -55,6 +56,17 @@
     tr.stock-row.active { background: #1d3557; }
     .up { color: var(--up); font-weight: 600; }
     .down { color: var(--down); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-buy { background: rgba(38,166,154,0.2); color: var(--up); }
+    .badge-sell { background: rgba(239,83,80,0.2); color: var(--down); }
+    .badge-hold { background: rgba(245,158,11,0.2); color: var(--warn); }
     .stops-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -69,6 +81,27 @@
     }
     .stop-box .label { font-size: 12px; color: var(--muted); }
     .stop-box .val { font-size: 16px; font-weight: 700; margin-top: 4px; }
+    .comments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .comment-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .comment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .comment-note { font-size: 12px; color: #cbd5e1; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -83,12 +116,18 @@
     <div class="stops-grid" id="stopsGrid"></div>
   </div>
 
+  <div class="card">
+    <div style="font-weight:700;margin-bottom:4px;">10 位著名交易員買入／賣出狀況評論</div>
+    <div class="comments-grid" id="commentsGrid"></div>
+  </div>
+
   <div class="card table-wrap">
     <table>
       <thead>
         <tr>
           <th>代碼</th>
           <th>名稱</th>
+          <th>綜合狀況</th>
           <th>收市價</th>
           <th>1D%</th>
           <th>5D%</th>
@@ -116,10 +155,16 @@
 
     const fmt = (v, suffix = "") => (v === null || v === undefined ? "-" : `${v}${suffix}`);
     const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+    const sigClass = (s) => {
+      if (!s) return "badge-hold";
+      if (s.includes("買入") || s.includes("突破")) return "badge-buy";
+      if (s.includes("賣出") || s.includes("離場") || s.includes("偏空") || s.includes("警示")) return "badge-sell";
+      return "badge-hold";
+    };
 
     function renderChart(stock) {
       document.getElementById("chartTitle").textContent =
-        `${stock.code} ${stock.name} — 最新收市 ${stock.close} (${stock.date})`;
+        `${stock.code} ${stock.name} — 最新收市 ${stock.close} (${stock.date}) ｜ 綜合：${stock.overall_signal || "-"}`;
 
       const dates = stock.klines.map(d => d.date);
       const ohlc = stock.klines.map(d => [d.open, d.close, d.low, d.high]);
@@ -177,6 +222,19 @@
       document.getElementById("stopsGrid").innerHTML = cards
         .map(([k, v]) => `<div class="stop-box"><div class="label">${k}</div><div class="val">${fmt(v)}</div></div>`)
         .join("");
+
+      const comments = stock.trader_comments || [];
+      document.getElementById("commentsGrid").innerHTML = comments.length
+        ? comments.map(c => `
+            <div class="comment-box">
+              <div class="comment-head">
+                <span>${c.trader}</span>
+                <span class="badge ${sigClass(c.status)}">${c.status}</span>
+              </div>
+              <div class="comment-note">${c.note}</div>
+            </div>
+          `).join("")
+        : `<div class="comment-note">尚未生成評論，請重跑 GitHub Actions。</div>`;
     }
 
     async function init() {
@@ -194,6 +252,7 @@
         <tr class="stock-row ${idx === 0 ? "active" : ""}" data-idx="${idx}">
           <td>${s.code}</td>
           <td>${s.name}</td>
+          <td><span class="badge ${sigClass(s.overall_signal)}">${s.overall_signal || "-"}</span></td>
           <td>${fmt(s.close)}</td>
           <td class="${cls(s.ret_1d)}">${fmt(s.ret_1d, "%")}</td>
           <td class="${cls(s.ret_5d)}">${fmt(s.ret_5d, "%")}</td>
